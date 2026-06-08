@@ -1,0 +1,37 @@
+//
+// Created by user on 6/7/2026.
+//
+
+#ifndef JOCKEYENGINECROSS_DEFAULTSHADER_H
+#define JOCKEYENGINECROSS_DEFAULTSHADER_H
+#include "Shader.h"
+#include "core/ResourceManager.h"
+
+namespace JE::Default {
+    inline std::shared_ptr<Shader> GetTest1Shader() {
+        static auto Test1Shader = std::make_shared<Shader>(
+        "#version 460 core\n"
+        "layout (location = 0) in vec3 aPos;\n"
+        "layout (location = 1) in vec3 aColor;\n"
+        "\n"
+        "out vec3 color;\n"
+        "\n"
+        "void main(){\n"
+        "gl_Position = vec4(aPos, 1.0);\n"
+        "color = aColor;}\n"
+        , "#version 460 core\n"
+        "out vec4 FragColor;\n"
+        "in vec3 color;\n"
+        "void main()\n"
+        "{\n"
+            "FragColor = vec4(color, 1.0f);\n"
+        "}");
+        return Test1Shader;
+    }
+
+    inline void LoadDefaultShaders() {
+        ResourceManager::GetInstance().AddResource("test1Shader",GetTest1Shader());
+    }
+} // JE::Default
+
+#endif //JOCKEYENGINECROSS_DEFAULTSHADER_H

@@ -1,0 +1,36 @@
+//
+// Created by user on 6/7/2026.
+//
+
+#ifndef JOCKEYENGINECROSS_WINDOWHANDLER_H
+#define JOCKEYENGINECROSS_WINDOWHANDLER_H
+#include <memory>
+
+#include "glad/glad.h"
+#include "GLFW/glfw3.h"
+#include <JEngineDLL.h>
+
+namespace JE {
+    class JE_API WindowHandler {
+    private:
+        GLFWwindow* m_window = nullptr;
+
+        bool m_initialized = false;
+    public:
+        WindowHandler();
+        bool Initialize(int width, int height, const char* title);
+        void Terminate();
+
+        void BeginFrame(float r, float g, float b, float a);
+        void EndFrame();
+        void PollEvents() { glfwPollEvents(); }
+
+        bool WindowShouldClose() { return glfwWindowShouldClose(m_window); }
+
+        ~WindowHandler();
+
+        GLFWwindow* GetWindow() const { return m_window; }
+    };
+} // JE
+
+#endif //JOCKEYENGINECROSS_WINDOWHANDLER_H
