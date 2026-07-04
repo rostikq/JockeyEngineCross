@@ -20,7 +20,17 @@ src/core/Engine.cpp
         src/core/ResourceManager.h
         src/resource/Shader.h
         src/resource/Shader.cpp
-        src/resource/DefaultShader.h)
+        src/resource/DefaultShader.h
+        src/world/World.cpp
+        src/world/World.h
+        src/world/Entity.cpp
+        src/world/Entity.h
+        src/misc/Vector.h
+        src/world/Component.h
+        src/world/components/ModelComponent.cpp
+        src/world/components/ModelComponent.h
+        src/core/Logger.cpp
+        src/core/Logger.h)
 
 set_target_properties(
         JockeyEngine PROPERTIES
@@ -28,13 +38,16 @@ set_target_properties(
         PREFIX ""
         DEBUG_POSTFIX "_d"
 )
+find_package(assimp CONFIG REQUIRED)
+
 
 target_include_directories(JockeyEngine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/)
 target_include_directories(JockeyEngine PUBLIC ${CMAKE_SOURCE_DIR}/libs/include)
 
 target_link_directories(JockeyEngine PUBLIC ${CMAKE_SOURCE_DIR}/libs/libs)
 target_link_libraries(JockeyEngine PUBLIC glfw3)
-target_link_libraries(JockeyEngine PUBLIC GladGL)
+target_link_libraries(JockeyEngine PRIVATE GladGL)
+target_link_libraries(JockeyEngine PUBLIC assimp::assimp)
 
 target_compile_definitions(JockeyEngine PRIVATE JE_EXPORTS)
 
