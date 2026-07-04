@@ -15,6 +15,7 @@ namespace JE {
         ~Logger() = default;
 
         static std::ofstream m_logFile;
+        static std::mutex m_logFileMutex;
 
         static bool m_logging;
 
@@ -26,6 +27,7 @@ namespace JE {
         template<typename... Args>
         static void Log(Args&&... args) {
             if (!m_logging) return;
+            std::lock_guard lock(m_logFileMutex);
 
             std::chrono::system_clock::time_point now = std::chrono::system_clock::now();
             std::time_t time_now = std::chrono::system_clock::to_time_t(now);

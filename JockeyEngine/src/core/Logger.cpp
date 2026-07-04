@@ -8,6 +8,7 @@
 namespace JE {
     bool Logger::m_logging = false;
     std::ofstream Logger::m_logFile;
+    std::mutex Logger::m_logFileMutex;
 
     void Logger::StartLogging(const std::string &filename) {
         if (m_logging) return;
