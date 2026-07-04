@@ -11,6 +11,7 @@
 #include <memory>
 #include <utility>
 
+#include "Logger.h"
 #include "resource/IResource.h"
 
 namespace JE {
@@ -30,24 +31,25 @@ namespace JE {
 
         template<typename T, typename... Args>
         void LoadResource(const std::string& name, Args&&... args) {
-            if (m_resources.find(name) != m_resources.end()) {
-                std::cout << "[ResourceManager] Resource already exists: " << name << std::endl;
-                return;
-            }
-            m_resources[name] = std::make_shared<T>(std::forward<Args>(args)...);
+            AddResource(std::make_shared<T>(std::forward<Args>(args)...));
         }
 
         void AddResource(const std::string& name, std::shared_ptr<IResource> resource) {
+            if (m_resources.find(name) != m_resources.end()) {
+                Logger::Log("[ResourceManager] Resource already exists: ", name);
+                return;
+            }
             m_resources[name] = std::move(resource);
+            Logger::Log("[ResourceManager] Resource added: " , name );
         }
 
         template<typename T>
-        std::shared_ptr<IResource> GetResource(const std::string& name) {
+        std::shared_ptr<T> GetResource(const std::string& name) {
             if (m_resources.find(name) == m_resources.end()) {
-                std::cout << "[ResourceManager] Resource not found: " << name << std::endl;
+                Logger::Log("[ResourceManager] Resource " , name , " has been not found");
                 return nullptr;
             }
-            return m_resources[name];
+            return std::dynamic_pointer_cast<T>(m_resources[name]);
         }
 
 

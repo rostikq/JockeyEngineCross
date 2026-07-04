@@ -6,6 +6,7 @@
 
 #include <iostream>
 
+#include "Logger.h"
 #include "ResourceManager.h"
 
 JE::Engine::Engine(int width, int height, const char *title) :
@@ -23,13 +24,18 @@ void JE::Engine::Init() {
     }
 
 
+    Logger::StartLogging("JEsession.log");
+
+
     ResourceManager::GetInstance();
     JE::Default::LoadDefaultShaders();
+    Logger::Log("Jockey Engine initialized");
 }
 
 void JE::Engine::Terminate() {
     std::cout << "[Engine] Termination" << std::endl;
     m_windowHandler.Terminate();
+    Logger::TerminateLogging();
 }
 
 JE::Engine::~Engine() {
