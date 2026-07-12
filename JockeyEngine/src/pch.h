@@ -1,9 +1,13 @@
 //
-// Created by user on 6/5/2026.
+// Created by rostikq on 6/5/2026.
 //
 
 #ifndef JOCKEYENGINE_PCH_H
 #define JOCKEYENGINE_PCH_H
+
+#define GLM_ENABLE_EXPERIMENTAL
+#include <glm/glm.hpp>
+#include <glm/gtx/norm.hpp>
 
 #include <iostream>
 #include <string>
