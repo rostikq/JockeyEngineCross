@@ -1,5 +1,5 @@
 //
-// Created by user on 6/5/2026.
+// Created by rostikq on 6/5/2026.
 //
 
 #include <core/Engine.h>

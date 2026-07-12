@@ -1,5 +1,5 @@
 //
-// Created by user on 6/7/2026.
+// Created by rostikq on 6/7/2026.
 //
 
 #ifndef JOCKEYENGINECROSS_IRESOURCE_H
