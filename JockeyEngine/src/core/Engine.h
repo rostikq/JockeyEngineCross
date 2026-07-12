@@ -1,5 +1,5 @@
 //
-// Created by user on 6/5/2026.
+// Created by rostikq on 6/5/2026.
 //
 
 #ifndef JOCKEYENGINECROSS_ENGINE_H
@@ -11,7 +11,9 @@
 #include "GLFW/glfw3.h"
 #include <glm/glm.hpp>
 
+#include "InputHandler.h"
 #include "State.h"
+#include "Timer.h"
 #include "WindowHandler.h"
 
 #include "resource/DefaultShader.h"
@@ -19,7 +21,7 @@
 
 namespace JE {
 
-    class JE_API Engine {
+    class JE_API Engine : public IListener {
     private:
         int m_width = 0, m_height = 0;
         std::string m_title;
@@ -28,6 +30,13 @@ namespace JE {
         bool m_isRunning = false;
 
         std::unique_ptr<State> m_state;
+
+        InputHandler m_inputHandler;
+        EventManager m_eventManager;
+
+        Timer m_timer;
+
+        float m_elapsedTime = 0.0f;
 
         WindowHandler m_windowHandler;
     public:
@@ -40,6 +49,8 @@ namespace JE {
         void SetState(std::unique_ptr<State>&& state) {
             m_state = std::move(state);
         }
+
+        void OnEvent(const Event& event) override;
     };
 }
 

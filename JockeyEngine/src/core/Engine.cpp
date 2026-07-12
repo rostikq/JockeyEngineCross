@@ -1,5 +1,5 @@
 //
-// Created by user on 6/5/2026.
+// Created by rostikq on 6/5/2026.
 //
 
 #include "Engine.h"
@@ -8,6 +8,8 @@
 
 #include "Logger.h"
 #include "ResourceManager.h"
+#include "events/sysEvents/ViewportChangedEvent.h"
+#include "resource/Texture.h"
 
 JE::Engine::Engine(int width, int height, const char *title) :
 m_width(width), m_height(height), m_title(title) {
@@ -26,6 +28,10 @@ void JE::Engine::Init() {
 
     Logger::StartLogging("JEsession.log");
 
+    m_inputHandler.Initialize(m_windowHandler.GetWindow(), &m_eventManager);
+
+    m_eventManager.AddListener(this);
+
 
     ResourceManager::GetInstance();
     JE::Default::LoadDefaultShaders();
@@ -33,7 +39,11 @@ void JE::Engine::Init() {
 }
 
 void JE::Engine::Terminate() {
-    std::cout << "[Engine] Termination" << std::endl;
+    Logger::Log("[Engine] Termination");
+    Logger::Log("[Engine] Engine has been running for ", m_elapsedTime, " seconds!");
+
+    m_eventManager.RemoveListener(this);
+
     m_windowHandler.Terminate();
     Logger::TerminateLogging();
 }
@@ -49,14 +59,35 @@ void JE::Engine::Run() {
 
     m_isRunning = true;
 
+    double deltaTime = 0.0f;
+
     while (!m_windowHandler.WindowShouldClose() && m_isRunning) {
+        m_timer.Start();
+
+        deltaTime = m_timer.GetElapsedTime();
+        m_elapsedTime += deltaTime;
+
         m_windowHandler.PollEvents();
+        m_eventManager.DispatchAllEvents();
+
         m_windowHandler.BeginFrame(0.1f, 0.1f, 0.1f, 1.0f);
+
         if (m_state != nullptr) {
             if (!m_state->IsInitialized()) m_state->Initialize();
             m_state->Update();
             m_state->Render();
         }
         m_windowHandler.EndFrame();
+
+        m_timer.Stop();
+    }
+}
+
+void JE::Engine::OnEvent(const Event& event) {
+
+    if (event.GetType() == EventType::VIEWPORT_CHANGE_EVENT) {
+        const auto* vcEvent =  static_cast<const ViewportChangedEvent*>(&event);
+        m_windowHandler.SetViewportSize(vcEvent->width, vcEvent->height);
+        Logger::Log("[Engine] Viewport changed");
     }
 }
