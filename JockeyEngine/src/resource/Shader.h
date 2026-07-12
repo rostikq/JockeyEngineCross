@@ -1,5 +1,5 @@
 //
-// Created by user on 6/7/2026.
+// Created by rostikq on 6/7/2026.
 //
 
 #ifndef JOCKEYENGINECROSS_SHADER_H
@@ -42,6 +42,10 @@ namespace JE {
 
         void SetUniformVec3(const std::string& name, Vector3 value) {
             glUniform3f(GetUniformLocation(name), value.x, value.y, value.z);
+        }
+
+        void SetUniformVec4(const std::string& name, Vector4 value) {
+            glUniform4f(GetUniformLocation(name), value.x, value.y, value.z, value.w);
         }
 
         void SetUniformMat4x4(const std::string& name, Matrix4x4 value) {
