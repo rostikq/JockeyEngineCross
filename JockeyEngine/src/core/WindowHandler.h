@@ -1,5 +1,5 @@
 //
-// Created by user on 6/7/2026.
+// Created by rostikq on 6/7/2026.
 //
 
 #ifndef JOCKEYENGINECROSS_WINDOWHANDLER_H
@@ -24,6 +24,10 @@ namespace JE {
         void BeginFrame(float r, float g, float b, float a);
         void EndFrame();
         void PollEvents() { glfwPollEvents(); }
+
+        void SetViewportSize(int width, int height) {
+            glViewport(0, 0, width, height);
+        }
 
         bool WindowShouldClose() { return glfwWindowShouldClose(m_window); }
 
