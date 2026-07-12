@@ -26,11 +26,25 @@ src/core/Engine.cpp
         src/world/Entity.cpp
         src/world/Entity.h
         src/misc/Vector.h
-        src/world/Component.h
-        src/world/components/ModelComponent.cpp
-        src/world/components/ModelComponent.h
         src/core/Logger.cpp
-        src/core/Logger.h)
+        src/core/Logger.h
+        src/resource/Texture.cpp
+        src/resource/Texture.h
+        src/misc/stb_image.cpp
+        src/core/Timer.cpp
+        src/core/Timer.h
+        src/core/Event.h
+        src/core/IListener.h
+        src/core/InputHandler.cpp
+        src/core/InputHandler.h
+        src/core/EventManager.cpp
+        src/core/EventManager.h
+        src/core/events/sysEvents/ViewportChangedEvent.h
+        src/world/Camera.cpp
+        src/world/Camera.h
+        src/core/RenderContext.h
+        src/core/events/EventType.h
+)
 
 set_target_properties(
         JockeyEngine PROPERTIES
@@ -39,10 +53,12 @@ set_target_properties(
         DEBUG_POSTFIX "_d"
 )
 find_package(assimp CONFIG REQUIRED)
+find_package(Stb REQUIRED)
 
 
 target_include_directories(JockeyEngine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/)
 target_include_directories(JockeyEngine PUBLIC ${CMAKE_SOURCE_DIR}/libs/include)
+target_include_directories(JockeyEngine PRIVATE ${Stb_INCLUDE_DIR})
 
 target_link_directories(JockeyEngine PUBLIC ${CMAKE_SOURCE_DIR}/libs/libs)
 target_link_libraries(JockeyEngine PUBLIC glfw3)
