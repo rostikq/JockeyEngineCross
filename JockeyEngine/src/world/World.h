@@ -21,6 +21,8 @@ namespace JE {
         size_t m_addEntityId = 0;
         std::map<size_t, std::shared_ptr<Entity> > m_entities;
         std::map<std::string, size_t> m_labelIdDictionary;
+
+        double m_elapsedTime = 0;
     public:
         World() = default;
         ~World() = default;
@@ -38,14 +40,14 @@ namespace JE {
         }
 
         template <typename T, typename... Args>
-        std::shared_ptr<T> CreateEntity(Args&&... args) {
+        std::weak_ptr<T> CreateEntity(Args&&... args) {
             auto entity = std::make_shared<T>(std::forward<Args>(args)...);
             AddEntity(entity);
             return entity;
         }
 
         template <typename T, typename... Args>
-        std::shared_ptr<T> CreateEntityLabeled(std::string label,Args&&... args) {
+        std::weak_ptr<T> CreateEntityLabeled(std::string label,Args&&... args) {
             auto entity = std::make_shared<T>(std::forward<Args>(args)...);
             AddEntityLabeled(entity, label);
             return entity;
@@ -84,6 +86,8 @@ namespace JE {
             m_entities.clear();
             m_labelIdDictionary.clear();
         }
+
+        void Update(double deltaTime) { m_elapsedTime += deltaTime; }
 
         void Render(Camera& camera);
     };
