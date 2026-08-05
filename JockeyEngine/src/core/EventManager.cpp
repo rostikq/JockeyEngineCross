@@ -5,6 +5,7 @@
 //
 
 #include "EventManager.h"
+#include <algorithm>
 
 namespace JE {
     void EventManager::AddListener(IListener *listener) {
