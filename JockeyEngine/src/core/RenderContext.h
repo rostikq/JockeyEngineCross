@@ -8,11 +8,17 @@
 
 #include <JEngineDLL.h>
 
+#include <memory>
+#include "../resource/Shader.h"
+
 #include "misc/Vector.h"
 
 namespace JE {
     struct JE_API RenderContext {
         Matrix4x4 projectionMatrix;
         Matrix4x4 viewMatrix;
+        Matrix4x4 modelMatrix;
+        std::shared_ptr<Shader> shader;
+        float time;
     };
 } // JE
