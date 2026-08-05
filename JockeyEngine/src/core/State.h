@@ -20,7 +20,7 @@ namespace JE {
         virtual void Initialize() {
             m_initialized = true;
         }
-        virtual void Update() = 0 ;
+        virtual void Update(double deltaTime) = 0 ;
         virtual void Render() = 0;
 
         bool IsInitialized() const { return m_initialized; }
