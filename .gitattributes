@@ -1,2 +1,3 @@
 libs/** linguist-vendored
+JockeyEngine/src/misc/glad.c linguist-vendored
 *.h linguist-language=C++
