@@ -42,7 +42,7 @@ namespace JE {
         try {
             if (auto image = stbi_load(filename, &width, &height, &channels, 4)) {
                 uint32_t format = (channels == 4) ? GL_RGBA : GL_RGB;
-                auto texture = std::make_shared<Texture>((uint32_t*)image, width, height, format);
+                auto texture = std::make_shared<Texture>((uint32_t*)image, width, height, GL_RGBA);
 
                 stbi_image_free(image); // Free memory
 

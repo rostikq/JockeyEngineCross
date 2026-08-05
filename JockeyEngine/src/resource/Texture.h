@@ -18,5 +18,10 @@ namespace JE {
         ~Texture();
 
         static std::shared_ptr<Texture> LoadFromFile(const char *filename, bool isFlipped = true);
+
+        void Use(unsigned int id = 0) {
+            glActiveTexture(GL_TEXTURE0 + id);
+            glBindTexture(GL_TEXTURE_2D, m_id);
+        }
     };
 }
