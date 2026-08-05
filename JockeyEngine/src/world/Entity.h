@@ -50,23 +50,27 @@ namespace JE {
             ClearFlags(m_flags);
         }
 
-        void Move(Vector3 offset) {
+        bool HasFlags(int flags) {
+            return (m_flags & flags);
+        }
+
+        virtual void Move(Vector3 offset) {
             if (SqrLength(offset) < 1e-5f ) return;
             m_position += offset;
             SetFlags(ENTITY_DIRTY_TRANSFORM);
         }
 
-        void SetRotation(Vector3 rotation) {
+        virtual void SetRotation(Vector3 rotation) {
             Rotate(rotation - m_rotation);
         }
 
-        void Rotate(Vector3 rotation) {
+        virtual void Rotate(Vector3 rotation) {
             if (SqrLength(rotation) < 1e-5f) return;
             m_rotation += rotation;
             SetFlags(ENTITY_DIRTY_TRANSFORM);
         }
 
-        void SetSize(Vector3 size) {
+        virtual void SetSize(Vector3 size) {
             m_size = size;
             SetFlags(ENTITY_DIRTY_TRANSFORM);
         }
