@@ -40,6 +40,10 @@ namespace JE {
             glUniform1f(GetUniformLocation(name), value);
         }
 
+        void SetUniformVec2(const std::string& name, Vector2 value) {
+            glUniform2f(GetUniformLocation(name), value.x, value.y);
+        }
+
         void SetUniformVec3(const std::string& name, Vector3 value) {
             glUniform3f(GetUniformLocation(name), value.x, value.y, value.z);
         }
@@ -51,6 +55,7 @@ namespace JE {
         void SetUniformMat4x4(const std::string& name, Matrix4x4 value) {
             glUniformMatrix4fv(GetUniformLocation(name), 1, false, &value[0][0]);
         }
+
 
         void Use() const;
 
