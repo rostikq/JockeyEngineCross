@@ -44,7 +44,28 @@ src/core/Engine.cpp
         src/world/Camera.h
         src/core/RenderContext.h
         src/core/events/EventType.h
+        src/resource/Model.cpp
+        src/resource/Model.h
+        src/resource/Mesh.cpp
+        src/resource/Mesh.h
+        src/world/entities/MeshObject.cpp
+        src/world/entities/MeshObject.h
+        src/world/IRenderable.h
+        src/resource/DefaultModel.h
+        src/resource/Font.cpp
+        src/resource/Font.h
+        src/ui/Canvas.cpp
+        src/ui/Canvas.h
+        src/ui/UIElement.cpp
+        src/ui/UIElement.h
+        src/misc/stb_truetype.cpp
+        src/ui/Sprite.cpp
+        src/ui/Sprite.h
+        src/resource/DefaultTexture.h
+        src/world/IUpdatable.h
 )
+
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")
 
 set_target_properties(
         JockeyEngine PROPERTIES
@@ -52,8 +73,8 @@ set_target_properties(
         PREFIX ""
         DEBUG_POSTFIX "_d"
 )
-find_package(assimp CONFIG REQUIRED)
 find_package(Stb REQUIRED)
+find_package(assimp CONFIG REQUIRED)
 
 
 target_include_directories(JockeyEngine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/)
@@ -64,7 +85,11 @@ target_link_directories(JockeyEngine PUBLIC ${CMAKE_SOURCE_DIR}/libs/libs)
 target_link_libraries(JockeyEngine PUBLIC glfw3)
 target_link_libraries(JockeyEngine PRIVATE GladGL)
 target_link_libraries(JockeyEngine PUBLIC assimp::assimp)
-
 target_compile_definitions(JockeyEngine PRIVATE JE_EXPORTS)
 
 target_precompile_headers(JockeyEngine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/pch.h)
+
+add_custom_command(
+        TARGET JockeyEngine POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:JockeyEngine> "C:/Projects/Game Engines/JockeyEngineCross/cmake-build-debug/Resurrection"
+)
