@@ -50,6 +50,8 @@ namespace JE {
             m_state = std::move(state);
         }
 
+        EventManager& GetEventManager() { return m_eventManager; }
+
         void OnEvent(const Event& event) override;
     };
 }

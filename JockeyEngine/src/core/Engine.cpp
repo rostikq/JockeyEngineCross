@@ -9,7 +9,8 @@
 #include "Logger.h"
 #include "ResourceManager.h"
 #include "events/sysEvents/ViewportChangedEvent.h"
-#include "resource/Texture.h"
+#include "resource/DefaultModel.h"
+#include "resource/DefaultTexture.h"
 
 JE::Engine::Engine(int width, int height, const char *title) :
 m_width(width), m_height(height), m_title(title) {
@@ -35,6 +36,8 @@ void JE::Engine::Init() {
 
     ResourceManager::GetInstance();
     JE::Default::LoadDefaultShaders();
+    Default::LoadDefaultTextures();
+    Default::LoadDefaultModels();
     Logger::Log("Jockey Engine initialized");
 }
 
@@ -74,7 +77,7 @@ void JE::Engine::Run() {
 
         if (m_state != nullptr) {
             if (!m_state->IsInitialized()) m_state->Initialize();
-            m_state->Update();
+            m_state->Update(deltaTime);
             m_state->Render();
         }
         m_windowHandler.EndFrame();
