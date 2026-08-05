@@ -5,6 +5,8 @@
 //
 
 #pragma once
+#include <algorithm>
+
 #include "misc/Vector.h"
 #include <JEngineDLL.h>
 
@@ -39,13 +41,6 @@ namespace JE {
             m_rotation = rotation;
             m_rotation.x = std::clamp(m_rotation.x, -360.0f, 360.0f);
             m_rotation.y = std::clamp(m_rotation.y, -89.0f, 89.0f);
-
-            float yRad = glm::radians(m_rotation.y);
-            float xRad = glm::radians(m_rotation.x);
-
-            m_cameraDirectionVec.z = glm::cos(xRad) * glm::cos(yRad);
-            m_cameraDirectionVec.y = glm::sin(yRad);
-            m_cameraDirectionVec.x = glm::sin(xRad) * glm::cos(yRad);
 
             RecalculateViewMatrix();
         }
