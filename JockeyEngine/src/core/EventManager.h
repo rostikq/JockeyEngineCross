@@ -8,11 +8,12 @@
 #include <map>
 #include <queue>
 #include <typeindex>
+#include <JEngineDLL.h>
 
 #include "IListener.h"
 
 namespace JE {
-    class EventManager {
+    class JE_API EventManager {
     private:
         std::vector<IListener*> m_listeners;
         std::queue<std::shared_ptr<Event>> m_events;
