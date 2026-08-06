@@ -24,10 +24,7 @@ namespace JE {
 
     public:
 
-        static ResourceManager& GetInstance() {
-            static ResourceManager instance;
-            return instance;
-        }
+        static ResourceManager& GetInstance();
 
         template<typename T, typename... Args>
         void LoadResource(const std::string& name, Args&&... args) {

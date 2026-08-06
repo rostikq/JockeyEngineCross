@@ -4,6 +4,12 @@
 
 #include "ResourceManager.h"
 
+JE::ResourceManager &JE::ResourceManager::GetInstance() {
+    static ResourceManager instance;
+    return instance;
+}
+
+
 JE::ResourceManager::ResourceManager() {
     std::cout << "ResourceManager initialized" << std::endl;
 }
