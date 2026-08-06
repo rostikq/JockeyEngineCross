@@ -8,4 +8,8 @@
 
 
 struct PlayerInput {
+public:
+    Vector3 moveInput;
+    Vector2 mouseInput;
+    bool spacePressed;
 };
