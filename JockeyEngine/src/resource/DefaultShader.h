@@ -30,15 +30,21 @@ namespace JE::Default {
     }
 
     inline void LoadDefaultShaders() {
+        auto& r_m = ResourceManager::GetInstance();
         ResourceManager::GetInstance().AddResource("test1Shader",GetTest1Shader());
         ResourceManager::GetInstance().AddResource("default_lit",
             Shader::LoadFromFile("resources/shaders/default_lit_vert.glsl",
                 "resources/shaders/default_lit_frag.glsl"));
+        ResourceManager::GetInstance().AddResource("default_unlit",
+            Shader::LoadFromFile("resources/shaders/default_unlit_vert.glsl",
+                "resources/shaders/default_unlit_frag.glsl"));
         ResourceManager::GetInstance().AddResource("none_shader",
             Shader::LoadFromFile("resources/shaders/none_vert.glsl",
                 "resources/shaders/none_frag.glsl"));
         ResourceManager::GetInstance().AddResource("default_sprite", Shader::LoadFromFile("resources/shaders/default_sprite_vert.glsl",
             "resources/shaders/default_sprite_frag.glsl"));
+        ResourceManager::GetInstance().AddResource("s_string", Shader::LoadFromFile("resources/shaders/default_string_vert.glsl",
+            "resources/shaders/default_string_frag.glsl"));
     }
 } // JE::Default
 
