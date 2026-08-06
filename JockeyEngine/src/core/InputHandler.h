@@ -13,7 +13,15 @@ namespace JE {
         GLFWwindow* m_window = nullptr;
         EventManager *m_eventManager = nullptr;
 
+        double m_windowX = 640.0f;
+        double m_windowY = 480.0f;
+
+        double m_lastMouseX = -1.0f;
+        double m_lastMouseY = -1.0f;
+
         static void ViewportChangeCallback(GLFWwindow* window, int width, int height);
+        static void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
+        static void CursorPosCallback(GLFWwindow* window, double xpos, double ypos);
     public:
         InputHandler() = default;
         ~InputHandler() = default;
