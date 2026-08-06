@@ -30,7 +30,7 @@ namespace JE {
         void RecalculateViewMatrix();
         void RecalculateProjectionMatrix();
     public:
-        Camera(Vector3 position, float aspectRatio = 4.0f/3.0f, float fov = 75.0f, float zNear = 0.01f, float zFar = 1000.0f);
+        Camera(Vector3 position, float aspectRatio = 4.0f/3.0f, float fov = 75.0f, float zNear = 0.01f, float zFar = 100.0f);
         ~Camera();
 
         void SetPosition(Vector3 position) {
@@ -39,8 +39,8 @@ namespace JE {
         }
         void SetRotation(Vector3 rotation) {
             m_rotation = rotation;
-            m_rotation.x = std::clamp(m_rotation.x, -360.0f, 360.0f);
-            m_rotation.y = std::clamp(m_rotation.y, -89.0f, 89.0f);
+            m_rotation.x = std::clamp(m_rotation.x, -89.0f, 89.0f);
+            //m_rotation.y = std::clamp(m_rotation.y, -89.0f, 89.0f);
 
             RecalculateViewMatrix();
         }
@@ -48,6 +48,8 @@ namespace JE {
         void SetAspectRatio(float aspectRatio) { m_aspectRatio = aspectRatio; RecalculateProjectionMatrix(); };
         void SetZNear(float zNear) { m_zNear = zNear; RecalculateProjectionMatrix(); };
         void SetZFar(float zFar) { m_zFar = zFar; RecalculateProjectionMatrix(); };
+
+        Vector3 GetCameraDirection() { return m_cameraDirectionVec; };
 
         Matrix4x4 GetViewMatrix() const { return m_viewMatrix; };
         Matrix4x4 GetProjectionMatrix() const { return m_projectionMatrix; };
