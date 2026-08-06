@@ -28,14 +28,17 @@ namespace JE {
         }
 
         glfwMakeContextCurrent(m_window);
+        glfwSwapInterval(0);
 
         if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
             std::cout << "[WindowHandler] Failed to initialize GLAD" << std::endl;
             return false;
         }
 
-        glViewport(0, 0, width, height);
+        std::cout << glGetString(GL_RENDERER) << '\n';
+        std::cout << glGetString(GL_VENDOR) << '\n';
 
+        glViewport(0, 0, width, height);
         glEnable(GL_DEPTH_TEST);
         m_initialized = true;
         return true;
@@ -49,8 +52,8 @@ namespace JE {
 
     void WindowHandler::BeginFrame(float r, float g, float b, float a) {
         if (!m_initialized) return;
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         glClearColor(r, g, b, a);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     }
 
     void WindowHandler::EndFrame() {
