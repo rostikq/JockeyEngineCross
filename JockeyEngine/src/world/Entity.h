@@ -55,7 +55,6 @@ namespace JE {
         }
 
         virtual void Move(Vector3 offset) {
-            if (SqrLength(offset) < 1e-5f ) return;
             m_position += offset;
             SetFlags(ENTITY_DIRTY_TRANSFORM);
         }
@@ -65,7 +64,6 @@ namespace JE {
         }
 
         virtual void Rotate(Vector3 rotation) {
-            if (SqrLength(rotation) < 1e-5f) return;
             m_rotation += rotation;
             SetFlags(ENTITY_DIRTY_TRANSFORM);
         }
