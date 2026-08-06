@@ -21,22 +21,20 @@ namespace JE {
 
     void MeshObject::Move(Vector3 offset) {
         Entity::Move(offset);
-        if (SqrLength(offset) > 1e-6) RecalculateModelMatrix();
     }
 
     void MeshObject::Rotate(Vector3 rotation) {
         Entity::Rotate(rotation);
-        if (SqrLength(rotation) > 1e-6) RecalculateModelMatrix();
     }
 
     void MeshObject::RecalculateModelMatrix() {
         m_modelMatrix = glm::identity<Matrix4x4>();
 
-        m_modelMatrix = glm::scale(m_modelMatrix, m_size);
+        m_modelMatrix = glm::translate(m_modelMatrix, m_position);
         m_modelMatrix = rotate(m_modelMatrix, glm::radians(m_rotation.y), Vector3(0, 1, 0));
         m_modelMatrix = rotate(m_modelMatrix, glm::radians(m_rotation.x), Vector3(1, 0, 0));
         m_modelMatrix = rotate(m_modelMatrix, glm::radians(m_rotation.z), Vector3(0, 0, 1));
-        m_modelMatrix = glm::translate(m_modelMatrix, m_position);
+        m_modelMatrix = glm::scale(m_modelMatrix, m_size);
     }
 
     void MeshObject::Render(RenderContext &ctx) {
