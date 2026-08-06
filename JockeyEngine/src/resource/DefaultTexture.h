@@ -12,6 +12,7 @@
 namespace JE::Default {
     inline void LoadDefaultTextures() {
         ResourceManager::GetInstance().AddResource("t_placeholder_sprite",Texture::LoadFromFile("resources/textures/placeholder_sprite.png"));
+        ResourceManager::GetInstance().AddResource("t_dev",Texture::LoadFromFile("resources/textures/dev.png"));
     }
 }
 
