@@ -22,6 +22,12 @@ private:
     PlayerInput m_input{};
 
     void inline UpdateCameraPosition();
+
+    void inline UpdatePosition(double deltaTime);
+    void inline UpdateRotation(double deltaTime);
+    void inline UpdatePhysics(double deltaTime);
+
+    float ySpeed = 0.0f;
 public:
     FPSController(Vector3 position, JE::World* world, JE::Camera* camera);
 
@@ -30,7 +36,7 @@ public:
 
     void Update(double deltaTime) override;
 
-    void UpdateInput(PlayerInput input) override;
+    void UpdateInput(const PlayerInput& input) override;
 
     void OnEvent(const JE::Event &event) override;
 };
