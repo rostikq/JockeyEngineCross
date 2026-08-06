@@ -42,6 +42,5 @@ namespace JE::Default {
 
         inline void LoadDefaultModels() {
                 ResourceManager::GetInstance().AddResource("none_model", Model::LoadFromFile("resources/models/none.fbx"));
-                ResourceManager::GetInstance().GetResource<Model>("none_model")->Init();
         }
 } // JE
