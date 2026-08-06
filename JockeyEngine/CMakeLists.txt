@@ -3,7 +3,8 @@ project(JockeyEngine CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_library(GladGL STATIC src/misc/glad.c)
+add_library(GladGL STATIC src/misc/glad.c
+        src/core/events/sysEvents/CursorPosCallback.h)
 target_include_directories(GladGL PUBLIC ${CMAKE_SOURCE_DIR}/libs/include)
 
 
@@ -63,6 +64,9 @@ src/core/Engine.cpp
         src/ui/Sprite.h
         src/resource/DefaultTexture.h
         src/world/IUpdatable.h
+        src/ui/UIString.cpp
+        src/ui/UIString.h
+        src/core/events/sysEvents/KeyChangedEvent.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")
@@ -86,6 +90,10 @@ target_link_libraries(JockeyEngine PUBLIC glfw3)
 target_link_libraries(JockeyEngine PRIVATE GladGL)
 target_link_libraries(JockeyEngine PUBLIC assimp::assimp)
 target_compile_definitions(JockeyEngine PRIVATE JE_EXPORTS)
+
+target_compile_definitions(JockeyEngine PRIVATE GLAD_GLAPI_EXPORT GLAD_GLAPI_EXPORT_BUILD)
+
+target_compile_definitions(JockeyEngine INTERFACE GLAD_GLAPI_EXPORT)
 
 target_precompile_headers(JockeyEngine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/pch.h)
 

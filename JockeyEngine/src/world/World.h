@@ -87,7 +87,7 @@ namespace JE {
             m_labelIdDictionary.clear();
         }
 
-        void Update(double deltaTime) { m_elapsedTime += deltaTime; }
+        void Update(double deltaTime);
 
         void Render(Camera& camera);
     };

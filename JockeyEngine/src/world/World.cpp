@@ -8,6 +8,7 @@
 
 #include "Camera.h"
 #include "IRenderable.h"
+#include "IUpdatable.h"
 
 namespace JE {
     void World::Render(Camera &camera) {
@@ -19,6 +20,15 @@ namespace JE {
         for (auto &entity: m_entities | std::views::values) {
             if (auto* renderable = dynamic_cast<IRenderable*>(entity.get())) {
                 renderable->Render(ctx);
+            }
+        }
+    }
+
+    void World::Update(double deltaTime) {
+        { m_elapsedTime += deltaTime; }
+        for (auto& entity: m_entities | std::views::values) {
+            if (auto* updatable = dynamic_cast<IUpdatable*>(entity.get())) {
+                updatable->Update(deltaTime);
             }
         }
     }
