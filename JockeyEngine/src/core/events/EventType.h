@@ -12,5 +12,7 @@ namespace JE {
     enum class EventType {
         GENERIC_EVENT,
         VIEWPORT_CHANGE_EVENT,
+        KEY_CHANGE_EVENT,
+        CURSOR_POS_CHANGE_EVENT,
     };
 } // JE
