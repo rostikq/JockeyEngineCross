@@ -8,6 +8,7 @@
 
 #include "Logger.h"
 #include "ResourceManager.h"
+#include "events/sysEvents/KeyChangedEvent.h"
 #include "events/sysEvents/ViewportChangedEvent.h"
 #include "resource/DefaultModel.h"
 #include "resource/DefaultTexture.h"
@@ -34,7 +35,7 @@ void JE::Engine::Init() {
     m_eventManager.AddListener(this);
 
 
-    ResourceManager::GetInstance();
+    m_resourceManager =  &ResourceManager::GetInstance();
     JE::Default::LoadDefaultShaders();
     Default::LoadDefaultTextures();
     Default::LoadDefaultModels();
@@ -92,5 +93,12 @@ void JE::Engine::OnEvent(const Event& event) {
         const auto* vcEvent =  static_cast<const ViewportChangedEvent*>(&event);
         m_windowHandler.SetViewportSize(vcEvent->width, vcEvent->height);
         Logger::Log("[Engine] Viewport changed");
+    }
+    if (event.GetType() == EventType::KEY_CHANGE_EVENT) {
+        const auto* keyEvent = static_cast<const KeyChangedEvent*>(&event);
+        if (keyEvent->Action == GLFW_PRESS && keyEvent->Key == GLFW_KEY_ESCAPE) {
+            m_mouseLocked = !m_mouseLocked;
+            m_windowHandler.ToggleMouseLock(m_mouseLocked);
+        }
     }
 }

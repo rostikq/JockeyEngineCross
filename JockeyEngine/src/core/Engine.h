@@ -28,11 +28,13 @@ namespace JE {
 
         bool m_isInitialized = false;
         bool m_isRunning = false;
+        bool m_mouseLocked = true;
 
         std::unique_ptr<State> m_state;
 
         InputHandler m_inputHandler;
         EventManager m_eventManager;
+        ResourceManager* m_resourceManager = nullptr;
 
         Timer m_timer;
 
