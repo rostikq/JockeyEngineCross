@@ -13,5 +13,5 @@ class IControllable {
 public:
     virtual ~IControllable() = default;
 
-    virtual void UpdateInput(PlayerInput input) = 0;
+    virtual void UpdateInput(const PlayerInput& input) = 0;
 };
