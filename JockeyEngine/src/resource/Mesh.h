@@ -7,6 +7,7 @@
 #pragma once
 
 #include "Shader.h"
+#include <JEngineDLL.h>
 #include "Texture.h"
 #include "core/RenderContext.h"
 #include "misc/Vector.h"
@@ -18,7 +19,7 @@ namespace JE {
         Vector2 uv;
     };
 
-    class Mesh {
+    class JE_API Mesh {
     private:
         std::vector<Vertex> vertices;
         std::vector<unsigned int> indices;
@@ -26,7 +27,6 @@ namespace JE {
         unsigned int vao;
 
         std::shared_ptr<Texture> m_texture;
-
     public:
         Mesh(std::vector<Vertex> verticess, std::vector<unsigned int> indicess) :
         vertices(std::move(verticess)), indices(std::move(indicess)) {
