@@ -31,6 +31,10 @@ namespace JE {
 
         bool WindowShouldClose() { return glfwWindowShouldClose(m_window); }
 
+        void ToggleMouseLock(bool lock) {
+            glfwSetInputMode(m_window, GLFW_CURSOR, (lock ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL));
+        }
+
         ~WindowHandler();
 
         GLFWwindow* GetWindow() const { return m_window; }
