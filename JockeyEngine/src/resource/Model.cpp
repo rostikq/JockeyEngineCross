@@ -35,6 +35,8 @@ namespace JE {
 
         Logger::Log("Model ", fileName, " loaded with ", model->m_meshes.size(), " meshes");
 
+        model->Init();
+
         return model;
     }
 

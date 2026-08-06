@@ -11,9 +11,10 @@
 #include <assimp/Importer.hpp>
 #include <assimp/scene.h>
 #include <assimp/postprocess.h>
+#include <JEngineDLL.h>
 
 namespace JE {
-    class Model : public IResource {
+    class JE_API Model : public IResource {
     private:
         std::vector<std::shared_ptr<Mesh>> m_meshes;
     public:
