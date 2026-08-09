@@ -11,6 +11,8 @@
 #include "world/Entity.h"
 #include "world/IUpdatable.h"
 #include "../input/PlayerInput.h"
+#include "world/AudioListener.h"
+#include "world/AudioSource.h"
 
 
 class FPSController final :
@@ -19,13 +21,24 @@ public IControllable{
 private:
     JE::Camera* m_camera = nullptr;
 
+    std::shared_ptr<JE::AudioListener> m_audioListener = nullptr;
+    std::shared_ptr<JE::AudioSource> m_stepSound = nullptr;
+
+    std::shared_ptr<JE::AudioSource> m_stepSound2 = nullptr;
+    float m_stepTimer = 0.0f;
+
+    bool m_isGrounded = false;
+
+    bool m_walkSpeed = 0.5f;
+
     PlayerInput m_input{};
 
-    void inline UpdateCameraPosition();
+    void UpdateCameraPosition();
 
-    void inline UpdatePosition(double deltaTime);
-    void inline UpdateRotation(double deltaTime);
-    void inline UpdatePhysics(double deltaTime);
+    void UpdatePosition(double deltaTime);
+    void UpdateRotation(double deltaTime);
+    void UpdatePhysics(double deltaTime);
+    void UpdateAudioListener(double deltaTime);
 
     float ySpeed = 0.0f;
 public:
@@ -35,6 +48,8 @@ public:
 
 
     void Update(double deltaTime) override;
+
+    void SetAudioListener(std::shared_ptr<JE::AudioListener> audioListener){ m_audioListener = audioListener; }
 
     void UpdateInput(const PlayerInput& input) override;
 
