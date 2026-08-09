@@ -8,6 +8,7 @@
 #include <set>
 
 
+#include "Component.h"
 #include "misc/Vector.h"
 
 #define ENTITY_DIRTY_TRANSFORM (1 << 0)
@@ -26,6 +27,8 @@ namespace JE {
 
         int m_flags = 0;
 
+        std::set<std::shared_ptr<Component>, Component::Compare> m_components;
+
     public:
         size_t id{};
 
@@ -34,7 +37,7 @@ namespace JE {
         }
         virtual ~Entity() = default;
 
-        void SetPosition(Vector3 position) {
+        virtual void SetPosition(Vector3 position) {
             Move(position - m_position);
         }
 
@@ -72,6 +75,37 @@ namespace JE {
             m_size = size;
             SetFlags(ENTITY_DIRTY_TRANSFORM);
         }
+
+        template<typename T, typename ... Args>
+        std::weak_ptr<T> CreateComponent(Args&&... args) {
+            std::shared_ptr<T> component = std::make_shared<T>(this, std::forward<Args>(args)...);
+
+            m_components.insert(component);
+            return component;
+        }
+
+        template<typename T>
+        std::weak_ptr<T> GetComponent() {
+            for (auto& component : m_components) {
+                if (auto ptr = std::dynamic_pointer_cast<T>(component)) {
+                    return ptr;
+                }
+            }
+            return std::weak_ptr<T>();
+        }
+
+        template<typename T>
+        void RemoveComponent() {
+            for (auto& component : m_components ) {
+                if (typeid(*component.get()) == typeid(T)) {
+                    m_components.erase(component);
+                }
+            }
+        }
+
+        std::set<std::shared_ptr<Component>, Component::Compare>& GetComponents() { return m_components; }
+
+        World* GetWorld() const { return m_world; }
 
 
         Vector3 GetPosition() const { return m_position; }
