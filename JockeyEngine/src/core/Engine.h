@@ -11,6 +11,7 @@
 #include "GLFW/glfw3.h"
 #include <glm/glm.hpp>
 
+#include "AudioSystem.h"
 #include "InputHandler.h"
 #include "State.h"
 #include "Timer.h"
@@ -35,6 +36,7 @@ namespace JE {
         InputHandler m_inputHandler;
         EventManager m_eventManager;
         ResourceManager* m_resourceManager = nullptr;
+        AudioSystem* m_audioSystem = nullptr;
 
         Timer m_timer;
 
