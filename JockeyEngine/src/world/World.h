@@ -9,6 +9,7 @@
 #include <map>
 
 #include "Entity.h"
+#include "core/physics/PhysicsSystem.h"
 
 namespace JE {
     class Camera;
@@ -22,9 +23,11 @@ namespace JE {
         std::map<size_t, std::shared_ptr<Entity> > m_entities;
         std::map<std::string, size_t> m_labelIdDictionary;
 
+        PhysicsSystem& m_physicsSystem;
+
         double m_elapsedTime = 0;
     public:
-        World() = default;
+        World(PhysicsSystem& physicsSystem);
         ~World() = default;
 
 
@@ -81,6 +84,8 @@ namespace JE {
                 }
             }
         }
+
+        PhysicsSystem& GetPhysicsSystem() { return  m_physicsSystem; }
 
         void RemoveAllEntities() {
             m_entities.clear();

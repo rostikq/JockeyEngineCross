@@ -11,6 +11,10 @@
 #include "IUpdatable.h"
 
 namespace JE {
+    World::World(PhysicsSystem &physicsSystem) : m_physicsSystem(physicsSystem) {
+
+    }
+
     void World::Render(Camera &camera) {
         RenderContext ctx;
         ctx.projectionMatrix = camera.GetProjectionMatrix();
@@ -27,6 +31,10 @@ namespace JE {
     void World::Update(double deltaTime) {
         { m_elapsedTime += deltaTime; }
         for (auto& entity: m_entities | std::views::values) {
+            for (auto& component : entity.get()->GetComponents()) {
+                component->Initialize();
+                component->Update(deltaTime);
+            }
             if (auto* updatable = dynamic_cast<IUpdatable*>(entity.get())) {
                 updatable->Update(deltaTime);
             }

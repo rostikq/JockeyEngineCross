@@ -67,6 +67,26 @@ src/core/Engine.cpp
         src/ui/UIString.cpp
         src/ui/UIString.h
         src/core/events/sysEvents/KeyChangedEvent.h
+        src/core/AudioSystem.cpp
+        src/core/AudioSystem.h
+        src/resource/AudioSample.cpp
+        src/resource/AudioSample.h
+        src/misc/dr_wav.cpp
+        src/world/AudioListener.cpp
+        src/world/AudioListener.h
+        src/world/AudioSource.cpp
+        src/world/AudioSource.h
+        src/core/physics/PhysicsSystem.cpp
+        src/core/physics/PhysicsSystem.h
+        src/core/physics/PhysicsTrace.h
+        src/core/physics/AssertFailed.h
+        src/core/physics/PhysicsLayers.h
+        src/world/Component.h
+        src/world/components/Rigidbody.cpp
+        src/world/components/Rigidbody.h
+        src/world/components/BoxCollider.cpp
+        src/world/components/BoxCollider.h
+        src/world/components/Collider.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")
@@ -79,6 +99,8 @@ set_target_properties(
 )
 find_package(Stb REQUIRED)
 find_package(assimp CONFIG REQUIRED)
+find_package(OpenAL CONFIG REQUIRED)
+find_package(Jolt CONFIG REQUIRED)
 
 
 target_include_directories(JockeyEngine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/)
@@ -89,6 +111,8 @@ target_link_directories(JockeyEngine PUBLIC ${CMAKE_SOURCE_DIR}/libs/libs)
 target_link_libraries(JockeyEngine PUBLIC glfw3)
 target_link_libraries(JockeyEngine PRIVATE GladGL)
 target_link_libraries(JockeyEngine PUBLIC assimp::assimp)
+target_link_libraries(JockeyEngine PRIVATE OpenAL::OpenAL)
+target_link_libraries(JockeyEngine PRIVATE Jolt::Jolt)
 target_compile_definitions(JockeyEngine PRIVATE JE_EXPORTS)
 
 target_compile_definitions(JockeyEngine PRIVATE GLAD_GLAPI_EXPORT GLAD_GLAPI_EXPORT_BUILD)
