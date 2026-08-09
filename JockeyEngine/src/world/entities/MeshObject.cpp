@@ -21,10 +21,12 @@ namespace JE {
 
     void MeshObject::Move(Vector3 offset) {
         Entity::Move(offset);
+        RecalculateModelMatrix();
     }
 
     void MeshObject::Rotate(Vector3 rotation) {
         Entity::Rotate(rotation);
+        RecalculateModelMatrix();
     }
 
     void MeshObject::RecalculateModelMatrix() {
