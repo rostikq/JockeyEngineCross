@@ -36,6 +36,7 @@ void JE::Engine::Init() {
 
 
     m_resourceManager =  &ResourceManager::GetInstance();
+    m_audioSystem = &AudioSystem::Get();
     JE::Default::LoadDefaultShaders();
     Default::LoadDefaultTextures();
     Default::LoadDefaultModels();
