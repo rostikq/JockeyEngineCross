@@ -35,6 +35,9 @@ namespace JE::Default {
         ResourceManager::GetInstance().AddResource("default_lit",
             Shader::LoadFromFile("resources/shaders/default_lit_vert.glsl",
                 "resources/shaders/default_lit_frag.glsl"));
+        ResourceManager::GetInstance().AddResource("default_shadowmap",
+            Shader::LoadFromFile("resources/shaders/default_shadowmap_vert.glsl",
+                "resources/shaders/default_shadowmap_frag.glsl"));
         ResourceManager::GetInstance().AddResource("default_unlit",
             Shader::LoadFromFile("resources/shaders/default_unlit_vert.glsl",
                 "resources/shaders/default_unlit_frag.glsl"));
