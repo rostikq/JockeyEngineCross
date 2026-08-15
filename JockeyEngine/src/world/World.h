@@ -8,6 +8,7 @@
 #include <JEngineDLL.h>
 #include <map>
 
+#include "DirectionalLight.h"
 #include "Entity.h"
 #include "core/physics/PhysicsSystem.h"
 
@@ -26,6 +27,7 @@ namespace JE {
         PhysicsSystem& m_physicsSystem;
 
         double m_elapsedTime = 0;
+        DirectionalLight m_directionalLight;
     public:
         World(PhysicsSystem& physicsSystem);
         ~World() = default;
@@ -91,6 +93,8 @@ namespace JE {
             m_entities.clear();
             m_labelIdDictionary.clear();
         }
+
+        void Initialize();
 
         void Update(double deltaTime);
 

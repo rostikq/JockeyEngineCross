@@ -87,6 +87,11 @@ src/core/Engine.cpp
         src/world/components/BoxCollider.cpp
         src/world/components/BoxCollider.h
         src/world/components/Collider.h
+        src/core/physics/PhysicsContactListener.cpp
+        src/core/physics/PhysicsContactListener.h
+        src/core/physics/CollisionInfo.h
+        src/world/DirectionalLight.cpp
+        src/world/DirectionalLight.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")
