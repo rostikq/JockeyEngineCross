@@ -28,6 +28,8 @@ namespace JE {
             JPH::Quat::sIdentity(),  (m_isDynamic) ? JPH::EMotionType::Dynamic : JPH::EMotionType::Static,
             m_layer);
 
+        bodyCreationSettings.mFriction = m_friction;
+
         if (m_hasFrozenAngles) {
             bodyCreationSettings.mAllowedDOFs = JPH::EAllowedDOFs::TranslationX | JPH::EAllowedDOFs::TranslationY | JPH::EAllowedDOFs::TranslationZ;
         }
@@ -63,11 +65,25 @@ namespace JE {
         std::cout << m_physicsSystem.GetBodyInterface().GetPosition(m_bodyID).GetX() << std::endl;
     }
 
+    void Rigidbody::SetVelocity(Vector3 velocity) {
+        m_physicsSystem.GetBodyInterface().SetLinearVelocity(m_bodyID,
+            JPH::Vec3(velocity.x, velocity.y, velocity.z));
+    }
+
+    Vector3 Rigidbody::GetVelocity() {
+        auto vec = m_physicsSystem.GetBodyInterface().GetLinearVelocity(m_bodyID);
+        return Vector3(vec.GetX(), vec.GetY(), vec.GetZ());
+    }
+
     void Rigidbody::AddImpulse(Vector3 direction) {
         m_physicsSystem.GetBodyInterface().AddImpulse(m_bodyID, JPH::Vec3(direction.x, direction.y, direction.z));
     }
 
     void Rigidbody::FreezeRotation(bool freeze) {
         m_hasFrozenAngles = freeze;
+    }
+
+    void Rigidbody::SetFriction(float friction) {
+        m_friction = friction;
     }
 } // JE
