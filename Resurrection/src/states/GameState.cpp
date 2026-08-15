@@ -22,7 +22,7 @@
 #include "world/entities/MeshObject.h"
 
 GameState::GameState(JE::Engine &engine) : State(engine),
-                                           m_canvas(m_engine.GetEventManager()), m_physicsSystem(),
+                                           m_canvas(m_engine.GetEventManager()), m_physicsSystem(100),
 m_camera(Vector3(0,0,-5)),
 m_eventManager(m_engine.GetEventManager()), m_world(m_physicsSystem){
     std::cout << "Resurrection GameState has constructed\n";
@@ -45,6 +45,8 @@ void GameState::Initialize() {
     r_m.AddResource("t_rock", JE::Texture::LoadFromFile("resources/textures/rocks.jpg"));
     r_m.AddResource("t_wood", JE::Texture::LoadFromFile("resources/textures/wood.jpg"));
     r_m.AddResource("t_skybox", JE::Texture::LoadFromFile("resources/textures/skybox.jpg"));
+    r_m.AddResource("t_crate", JE::Texture::LoadFromFile("resources/textures/crate.jpg"));
+    r_m.AddResource("t_rem", JE::Texture::LoadFromFile("resources/textures/rem.png", false));
 
 
     JE::ResourceManager::GetInstance().AddResource("m_grassdemo", JE::Model::LoadFromFile("resources/models/grass_demo.fbx"));
@@ -54,6 +56,11 @@ void GameState::Initialize() {
     JE::ResourceManager::GetInstance().AddResource("m_planeTest", JE::Model::LoadFromFile("resources/models/planeTest.fbx"));
     r_m.GetResource<JE::Model>("m_planeTest")->SetTextureForAllMeshes(
         r_m.GetResource<JE::Texture>("t_mud"));
+
+    JE::ResourceManager::GetInstance().AddResource("m_rem", JE::Model::LoadFromFile("resources/models/rem.fbx"));
+    r_m.GetResource<JE::Model>("m_rem")->SetTextureForAllMeshes(
+        r_m.GetResource<JE::Texture>("t_rem"));
+
 
     JE::ResourceManager::GetInstance().AddResource("m_gravedemo", JE::Model::LoadFromFile("resources/models/grave_demo.fbx"));
 
@@ -74,7 +81,7 @@ void GameState::Initialize() {
 
     JE::ResourceManager::GetInstance().AddResource("m_box", JE::Model::LoadFromFile("resources/models/cube.fbx"));
     r_m.GetResource<JE::Model>("m_box")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_dev"));
+        r_m.GetResource<JE::Texture>("t_crate"));
 
     r_m.AddResource("f_galafera",std::make_shared<JE::Font>("resources/fonts/Galafera.ttf"));
 
@@ -96,7 +103,8 @@ void GameState::Initialize() {
         JE::ResourceManager::GetInstance().GetResource<JE::Model>("m_gravedemo"), r_m.GetResource<JE::Shader>("default_lit"));
 
     m_world.CreateEntity<JE::MeshObject>(Vector3(0,-10,0), &m_world,
-        JE::ResourceManager::GetInstance().GetResource<JE::Model>("m_planeTest"), r_m.GetResource<JE::Shader>("default_lit"));
+        JE::ResourceManager::GetInstance().GetResource<JE::Model>("m_planeTest"), r_m.GetResource<JE::Shader>("default_lit")).lock().get()->SetSize(
+            Vector3(20,20,20));
 
 
     m_controller = m_world.CreateEntity<FPSController>(Vector3(0,10,0), &m_world, &m_camera);
@@ -111,7 +119,9 @@ void GameState::Initialize() {
 
 
     m_world.CreateEntity<JE::MeshObject>(Vector3(0,0,0), &m_world,
-       JE::ResourceManager::GetInstance().GetResource<JE::Model>("m_skybox"), r_m.GetResource<JE::Shader>("default_unlit"));
+       JE::ResourceManager::GetInstance().GetResource<JE::Model>("m_skybox"), r_m.GetResource<JE::Shader>("default_unlit")).lock()->SetSize(
+           Vector3(5,5,5));
+    m_world.GetEntity(8).lock()->SetDropsShadow(false);
 
     m_audioListener = std::make_shared<JE::AudioListener>(&m_world,Vector3(0,0,0));
     static_cast<FPSController*>(m_controller.lock().get())->SetAudioListener(m_audioListener);
@@ -128,7 +138,7 @@ void GameState::Initialize() {
         JE::ResourceManager::GetInstance().GetResource<JE::Texture>("t_jockey_logo"));
     m_canvas.AddElement(sprite);
 
-    auto string = std::make_shared<JE::UIString>(m_eventManager, Vector2(50, 450), "je 0.0.04",
+    auto string = std::make_shared<JE::UIString>(m_eventManager, Vector2(50, 450), "je 0.0.07: shadow update!",
         r_m.GetResource<JE::Font>("f_galafera"), 0.5);
     string->SetColor(Vector4(1.0,1.0,1.0, 1));
     m_canvas.AddElement(string);
@@ -147,12 +157,12 @@ void GameState::Initialize() {
     m_box2.lock()->CreateComponent<JE::BoxCollider>(Vector3(1,1,1));
     auto rigidbody2 = m_box2.lock()->CreateComponent<JE::Rigidbody>(JE::PhysicsLayers::DYNAMIC, true, true);
 
-    for (int testCubesCount = 50; testCubesCount > 0; testCubesCount--) {
+    for (int testCubesCount = 100; testCubesCount > 0; testCubesCount--) {
 
         Vector3 randomPosition = Vector3(
-            -(float)(rand() % 100)/5.0f+10.0f,
+            -(float)(rand() % 100)/1.0f+50.0f,
             -(float)(rand() % 100)/20.0f+10.0f
-        ,-(float)(rand() % 100)/5.0f+10.0f);
+        ,-(float)(rand() % 100)/1.0f+50.0f);
 
 
         auto box = m_world.CreateEntity<JE::MeshObject>(randomPosition, &m_world,
@@ -164,8 +174,15 @@ void GameState::Initialize() {
 
     m_physicsSystem.SetGravity(Vector3(0,-1,0));
 
-    m_physicsSystem.CreateBoxBody(Vector3(0,-10,0), Vector3(10, 0.01, 10), false, 0);
+    m_physicsSystem.CreateBoxBody(Vector3(0,-10,0), Vector3(200, 0.01, 200), false, 0);
 
+    m_world.CreateEntity<JE::MeshObject>(Vector3(0,0,50), &m_world,
+       JE::ResourceManager::GetInstance().GetResource<JE::Model>("m_rem"), r_m.GetResource<JE::Shader>("default_lit")).lock()->SetSize(
+           Vector3(0.1,0.1,0.1));
+    m_world.GetEntity(8).lock()->SetDropsShadow(false);
+
+
+    m_world.Initialize();
     State::Initialize();
     JE::Logger::Log("Resurrection GameState has initialized");
 }
@@ -175,15 +192,14 @@ void GameState::Update(double deltaTime) {
     m_input.mouseInput = Vector2(0);
     //m_world.GetEntity(1).lock()->Move(Vector3(-deltaTime* 0.5,0,0));
 
-    m_physicsSystem.Update(deltaTime);
     m_elapsedTime += deltaTime;
 
-    if (m_elapsedTime > 3) {
-        m_physicsSystem.SetGravity(Vector3(0,-9,0));
+    if (m_elapsedTime > 6) {
+        m_physicsSystem.SetGravity(Vector3(0,-18,0));
     }
 
     m_world.Update(deltaTime);
-
+    m_physicsSystem.Update(deltaTime);
 }
 void GameState::Render() {
     m_world.Render(m_camera);
