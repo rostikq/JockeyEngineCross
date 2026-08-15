@@ -29,6 +29,11 @@ namespace JE {
         RecalculateModelMatrix();
     }
 
+    void MeshObject::SetSize(Vector3 size) {
+        Entity::SetSize(size);
+        RecalculateModelMatrix();
+    }
+
     void MeshObject::RecalculateModelMatrix() {
         m_modelMatrix = glm::identity<Matrix4x4>();
 
@@ -42,6 +47,7 @@ namespace JE {
     void MeshObject::Render(RenderContext &ctx) {
 
         ctx.modelMatrix = m_modelMatrix;
+        if (!ctx.shaderLock) // In case if we need to override shader (ex. Shadow map building)
         ctx.shader = m_shader;
 
         if (m_model != nullptr) {m_model->Render(ctx);}

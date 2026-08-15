@@ -28,6 +28,7 @@ namespace JE {
 
         void Move(Vector3 offset) override;
         void Rotate(Vector3 rotation) override;
+        void SetSize(Vector3 size) override;
 
         void SetShader(const std::shared_ptr<Shader> &shader) {
             m_shader = shader;
