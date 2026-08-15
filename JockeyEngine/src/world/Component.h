@@ -8,6 +8,8 @@
 #include <JEngineDLL.h>
 #include <string>
 
+#include "core/physics/CollisionInfo.h"
+
 namespace JE {
     class Entity;
 
@@ -27,6 +29,17 @@ namespace JE {
         }
 
         virtual void Update(double deltaTime) {
+        }
+
+        virtual void OnCollisionEnter(CollisionInfo& info) {
+        }
+
+        virtual void OnCollisionPersistent(CollisionInfo& info) {
+
+        }
+
+        virtual void OnCollisionExit(CollisionInfo& info) {
+
         }
 
         virtual ~Component() = default;

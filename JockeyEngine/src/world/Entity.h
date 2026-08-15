@@ -9,6 +9,7 @@
 
 
 #include "Component.h"
+#include "core/physics/CollisionInfo.h"
 #include "misc/Vector.h"
 
 #define ENTITY_DIRTY_TRANSFORM (1 << 0)
@@ -26,6 +27,8 @@ namespace JE {
         World* m_world;
 
         int m_flags = 0;
+
+        bool m_dropsShadow = true;
 
         std::set<std::shared_ptr<Component>, Component::Compare> m_components;
 
@@ -107,6 +110,27 @@ namespace JE {
 
         World* GetWorld() const { return m_world; }
 
+        bool GetDropsShadow() const { return m_dropsShadow; }
+        void SetDropsShadow(bool drops) { m_dropsShadow = drops; }
+
+        virtual void OnCollisionEnter(CollisionInfo& info) {
+            if (m_components.empty()) return;
+            for (auto& component : m_components) {
+                component->OnCollisionEnter(info);
+            }
+        }
+        virtual void OnCollisionExit(CollisionInfo& info) {
+            if (m_components.empty()) return;
+            for (auto& component : m_components) {
+                component->OnCollisionExit(info);
+            }
+        }
+        virtual void OnCollisionPersistent(CollisionInfo& info) {
+            if (m_components.empty()) return;
+            for (auto& component : m_components) {
+                component->OnCollisionPersistent(info);
+            }
+        }
 
         Vector3 GetPosition() const { return m_position; }
         Vector3 GetRotation() const { return m_rotation; }
