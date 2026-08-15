@@ -22,6 +22,7 @@
 #include <Jolt/Physics/Body/BodyActivationListener.h>
 
 #include "AssertFailed.h"
+#include "PhysicsContactListener.h"
 #include "PhysicsLayers.h"
 #include "PhysicsTrace.h"
 #include "misc/Vector.h"
@@ -33,6 +34,7 @@ namespace JE {
         JE::PhysicsBPLayerInterface m_BPLayerInterface;
         JE::PhysicsObjectLayerPairFilter m_PhysicsObjectLayerPairFilter;
         JE::PhysicsObjectVsBroadcastFilter m_PhysicsObjectVsBroadcastFilter;
+        JE::PhysicsContactListener m_PhysicsContactListener;
 
         JPH::JobSystemThreadPool* jobSystem;
         JPH::TempAllocatorImpl* allocator;

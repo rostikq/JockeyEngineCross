@@ -41,9 +41,9 @@ namespace JE {
         PhysicsObjectVsBroadcastFilter broadPhaseFilter;
         PhysicsObjectLayerPairFilter objectLayerFilter;
 
-        const JPH::uint cMaxBodies = 1024;
+        const JPH::uint cMaxBodies = pow(2, 16);
         const JPH::uint cNumBodyMutexes = 0;
-        const JPH::uint cMaxBodyPairs = 1024;
+        const JPH::uint cMaxBodyPairs = pow(2, 16);
         const JPH::uint cMaxContactConstraints = 1024;
 
         std::cout << "Factory = "
@@ -56,6 +56,7 @@ namespace JE {
 
         m_physicsSystem.Init(cMaxBodies, cNumBodyMutexes, cMaxBodyPairs, cMaxContactConstraints,
             m_BPLayerInterface, m_PhysicsObjectVsBroadcastFilter, m_PhysicsObjectLayerPairFilter);
+        m_physicsSystem.SetContactListener(&m_PhysicsContactListener);
 
 
         Logger::Log("[PhysicsSystem] Initialized");
