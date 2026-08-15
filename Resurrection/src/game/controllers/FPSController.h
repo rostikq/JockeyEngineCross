@@ -29,7 +29,13 @@ private:
 
     bool m_isGrounded = false;
 
-    bool m_walkSpeed = 0.5f;
+    float m_walkSpeed = 0.5f;
+
+    float m_jumpCooldown = 0.2f;
+
+
+    Vector3 m_groundCheckerPos = Vector3(0.0f, -1.0f, 0.0f);
+    Vector3 m_cameraOffset = Vector3(0.0f, 0.85f, 0.0f);
 
     PlayerInput m_input{};
 
@@ -54,4 +60,6 @@ public:
     void UpdateInput(const PlayerInput& input) override;
 
     void OnEvent(const JE::Event &event) override;
+
+    void OnCollisionPersistent(JE::CollisionInfo& info) override;
 };
