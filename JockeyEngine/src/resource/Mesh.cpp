@@ -37,17 +37,23 @@ namespace JE {
         auto m_shader = context.shader;
         if (m_shader == nullptr) return;
 
+
         glBindVertexArray(vao);
         m_shader->Use();
         m_shader->SetUniformInt("uTexture", 0);
+        m_shader->SetUniformInt("uShadowMap", 16);
 
         m_shader->SetUniformFloat("uTime", context.time);
 
         m_shader->SetUniformMat4x4("uProjectionMtx", context.projectionMatrix);
         m_shader->SetUniformMat4x4("uViewMtx", context.viewMatrix);
         m_shader->SetUniformMat4x4("uModelMtx", context.modelMatrix);
+        m_shader->SetUniformMat4x4("uLightSpaceMtx", context.lightMatrix);
 
         if (m_texture) m_texture->Use();
+
+        glActiveTexture(GL_TEXTURE16);
+        glBindTexture(GL_TEXTURE_2D, context.shadowmapId);
 
         glDrawElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, nullptr);
 
