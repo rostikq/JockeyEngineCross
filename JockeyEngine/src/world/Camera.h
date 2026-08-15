@@ -30,7 +30,7 @@ namespace JE {
         void RecalculateViewMatrix();
         void RecalculateProjectionMatrix();
     public:
-        Camera(Vector3 position, float aspectRatio = 4.0f/3.0f, float fov = 75.0f, float zNear = 0.01f, float zFar = 100.0f);
+        Camera(Vector3 position, float aspectRatio = 4.0f/3.0f, float fov = 75.0f, float zNear = 0.1f, float zFar = 1000.0f);
         ~Camera();
 
         void SetPosition(Vector3 position) {
@@ -53,6 +53,8 @@ namespace JE {
 
         Matrix4x4 GetViewMatrix() const { return m_viewMatrix; };
         Matrix4x4 GetProjectionMatrix() const { return m_projectionMatrix; };
+
+        Vector3 GetPosition() { return m_position; };
 
     };
 } // JE
