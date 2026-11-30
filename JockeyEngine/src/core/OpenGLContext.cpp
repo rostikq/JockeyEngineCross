@@ -2,16 +2,16 @@
 // Created by rostikq on 6/7/2026.
 //
 
-#include "WindowHandler.h"
+#include "OpenGLContext.h"
 
 namespace JE {
-    WindowHandler::WindowHandler() = default;
+    OpenGLContext::OpenGLContext() = default;
 
-    WindowHandler::~WindowHandler() = default;
+    OpenGLContext::~OpenGLContext() = default;
 
-    bool WindowHandler::Initialize(int width, int height, const char* title) {
+    bool OpenGLContext::Initialize(int width, int height, const char* title) {
         if (!glfwInit()) {
-            std::cout << "[WindowHandler] Failed to initialize GLFW" << std::endl;
+            std::cout << "[OpenGLContext] Failed to initialize GLFW" << std::endl;
             return false;
         }
 
@@ -22,7 +22,7 @@ namespace JE {
         m_window = glfwCreateWindow(width, height, title, nullptr, nullptr);
 
         if (!m_window) {
-            std::cout << "[WindowHandler] Failed to create GLFW window" << std::endl;
+            std::cout << "[OpenGLContext] Failed to create GLFW window" << std::endl;
             glfwTerminate();
             return false;
         }
@@ -31,7 +31,7 @@ namespace JE {
         glfwSwapInterval(0);
 
         if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-            std::cout << "[WindowHandler] Failed to initialize GLAD" << std::endl;
+            std::cout << "[OpenGLContext] Failed to initialize GLAD" << std::endl;
             return false;
         }
 
@@ -44,19 +44,19 @@ namespace JE {
         return true;
     }
 
-    void WindowHandler::Terminate() {
-        std::cout << "[WindowHandler] Termination" << std::endl;
+    void OpenGLContext::Terminate() {
+        std::cout << "[OpenGLContext] Termination" << std::endl;
         glfwDestroyWindow(m_window);
         glfwTerminate();
     }
 
-    void WindowHandler::BeginFrame(float r, float g, float b, float a) {
+    void OpenGLContext::BeginFrame(float r, float g, float b, float a) {
         if (!m_initialized) return;
         glClearColor(r, g, b, a);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     }
 
-    void WindowHandler::EndFrame() {
+    void OpenGLContext::EndFrame() {
         if (!m_initialized) return;
         glfwSwapBuffers(m_window);
     }

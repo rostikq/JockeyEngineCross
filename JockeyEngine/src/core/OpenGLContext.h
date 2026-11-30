@@ -11,13 +11,13 @@
 #include <JEngineDLL.h>
 
 namespace JE {
-    class JE_API WindowHandler {
+    class JE_API OpenGLContext {
     private:
         GLFWwindow* m_window = nullptr;
 
         bool m_initialized = false;
     public:
-        WindowHandler();
+        OpenGLContext();
         bool Initialize(int width, int height, const char* title);
         void Terminate();
 
@@ -35,7 +35,7 @@ namespace JE {
             glfwSetInputMode(m_window, GLFW_CURSOR, (lock ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL));
         }
 
-        ~WindowHandler();
+        ~OpenGLContext();
 
         GLFWwindow* GetWindow() const { return m_window; }
     };
