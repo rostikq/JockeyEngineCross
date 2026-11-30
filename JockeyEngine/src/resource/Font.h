@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <array>
 #include <stb_truetype.h>
 #include <string>
 #include <vector>

@@ -19,9 +19,11 @@ namespace JE {
         Matrix4x4 viewMatrix;
         Matrix4x4 modelMatrix;
         Matrix4x4 lightMatrix;
+        Vector3 cameraPosition;
         std::shared_ptr<Shader> shader;
         float time;
         bool shaderLock = false;
         unsigned int shadowmapId;
+        unsigned int cubemapId;
     };
 } // JE
