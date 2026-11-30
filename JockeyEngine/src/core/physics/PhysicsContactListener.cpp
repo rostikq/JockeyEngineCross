@@ -8,7 +8,7 @@
 
 #include <Jolt/Physics/Body/Body.h>
 
-#include "world/Entity.h"
+#include "CollisionInfo.h"
 
 namespace JE {
     void PhysicsContactListener::OnContactAdded(
@@ -16,8 +16,6 @@ namespace JE {
         const JPH::ContactManifold &inManifold,
         JPH::ContactSettings &ioSettings) {
 
-        Entity* ent1 = reinterpret_cast<Entity *>(inBody1.GetUserData());
-        Entity* ent2 = reinterpret_cast<Entity *>(inBody2.GetUserData());
 
         CollisionInfo ent1info;
         {
@@ -33,9 +31,6 @@ namespace JE {
             ent1info.contactPoints = std::move(contactPoints);
         }
 
-        if (ent1) //In case if collider's owner does not exist.
-        ent1->OnCollisionEnter(ent1info);
-
         CollisionInfo ent2info;
         {
             int count = inManifold.mRelativeContactPointsOn2.size();
@@ -49,15 +44,9 @@ namespace JE {
 
             ent2info.contactPoints = std::move(contactPoints);
         }
-
-        if (ent2) //In case if collider's owner does not exist.
-        ent2->OnCollisionEnter(ent2info);
     }
 
     void PhysicsContactListener::OnContactPersisted(const JPH::Body &inBody1, const JPH::Body &inBody2, const JPH::ContactManifold &inManifold, JPH::ContactSettings &ioSettings) {
-        Entity* ent1 = reinterpret_cast<Entity *>(inBody1.GetUserData());
-        Entity* ent2 = reinterpret_cast<Entity *>(inBody2.GetUserData());
-
         CollisionInfo ent1info;
         {
             int count = inManifold.mRelativeContactPointsOn1.size();
@@ -71,9 +60,6 @@ namespace JE {
 
             ent1info.contactPoints = std::move(contactPoints);
         }
-
-        if (ent1) //In case if collider's owner does not exist.
-            ent1->OnCollisionPersistent(ent1info);
 
         CollisionInfo ent2info;
         {
@@ -89,8 +75,6 @@ namespace JE {
             ent2info.contactPoints = std::move(contactPoints);
         }
 
-        if (ent2) //In case if collider's owner does not exist.
-            ent2->OnCollisionPersistent(ent2info);
     }
 
     void PhysicsContactListener::OnContactRemoved(const JPH::SubShapeIDPair &inSubShapePair) {
