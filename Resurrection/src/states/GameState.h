@@ -7,41 +7,21 @@
 #include "../game/input/IControllable.h"
 #include "core/State.h"
 #include "resource/Shader.h"
-#include "ui/Canvas.h"
-#include "world/World.h"
-#include "world/Camera.h"
-#include "world/Entity.h"
+
 
 #include "../game/input/PlayerInput.h"
+#include "core/EventManager.h"
 #include "core/physics/PhysicsSystem.h"
-#include "world/AudioListener.h"
-#include "world/AudioSource.h"
 
 
 class GameState final: public JE::State, public JE::IListener{
 private:
-    JE::World m_world;
-    JE::Canvas m_canvas;
 
     double m_elapsedTime = 0;
 
-    JE::Camera m_camera;
-
     JE::EventManager& m_eventManager;
 
-    std::weak_ptr<IControllable> m_controller;
     PlayerInput m_input;
-
-    std::shared_ptr<JE::AudioListener> m_audioListener;
-
-    std::shared_ptr<JE::AudioSource> m_audioSource;
-
-    std::weak_ptr<JE::Entity> m_box;
-    std::weak_ptr<JE::Entity> m_box2;
-
-    JPH::BodyID m_boxId;
-
-    JE::PhysicsSystem m_physicsSystem;
 
 public:
     GameState(JE::Engine& engine);
