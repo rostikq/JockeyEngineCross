@@ -7,6 +7,7 @@
 #include "Logger.h"
 #include "events/sysEvents/CursorPosCallback.h"
 #include "events/sysEvents/KeyChangedEvent.h"
+#include "events/sysEvents/MouseButtonChangedEvent.h"
 #include "events/sysEvents/ViewportChangedEvent.h"
 
 #define castToIh(ptr) static_cast<InputHandler*>(ptr)
@@ -20,6 +21,7 @@ namespace JE {
         glfwSetFramebufferSizeCallback(m_window, ViewportChangeCallback);
         glfwSetKeyCallback(m_window, KeyCallback);
         glfwSetCursorPosCallback(m_window, CursorPosCallback);
+        glfwSetMouseButtonCallback(m_window, MouseButtonCallback);
 
         Logger::Log("[InputHandler] initialized successfully");
     }
@@ -67,6 +69,16 @@ namespace JE {
         event->deltaY   = normDeltaY;
         event->newX = xpos;
         event->newY = ypos;
+
+        ihptr->m_eventManager->PendEvent(event);
+
+    }
+
+    void InputHandler::MouseButtonCallback(GLFWwindow *window, int button, int action, int mods) {
+        auto ihptr = castToIh(glfwGetWindowUserPointer(window));
+
+
+        std::shared_ptr<MouseButtonChangedEvent> event = std::make_shared<MouseButtonChangedEvent>(button, action, mods);
 
         ihptr->m_eventManager->PendEvent(event);
 
