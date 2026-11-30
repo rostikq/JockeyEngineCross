@@ -14,5 +14,6 @@ namespace JE {
         VIEWPORT_CHANGE_EVENT,
         KEY_CHANGE_EVENT,
         CURSOR_POS_CHANGE_EVENT,
+        MOUSE_BUTTON_CHANGE_EVENT,
     };
 } // JE
