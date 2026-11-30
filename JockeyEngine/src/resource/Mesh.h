@@ -17,6 +17,7 @@ namespace JE {
         Vector3 position;
         Vector3 normal;
         Vector2 uv;
+        Vector3 tangent;
     };
 
     class JE_API Mesh {
@@ -26,15 +27,23 @@ namespace JE {
 
         unsigned int vao;
 
-        std::shared_ptr<Texture> m_texture;
+        std::map<std::string, std::shared_ptr<Texture>> m_texture;
     public:
         Mesh(std::vector<Vertex> verticess, std::vector<unsigned int> indicess) :
         vertices(std::move(verticess)), indices(std::move(indicess)) {
         }
 
-        void SetTexture(std::shared_ptr<Texture> texture) { m_texture = texture; }
+        void SetTexture(std::shared_ptr<Texture> texture, const std::string& type = "diffuse") { m_texture[type] = texture; }
 
         void Initialize();
+
+        std::vector<Vertex>& GetVertices() {
+            return vertices;
+        }
+
+        std::vector<unsigned int>& GetIndices() {
+            return indices;
+        }
 
         void Render(const RenderContext& context);
     };

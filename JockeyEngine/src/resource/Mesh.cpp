@@ -24,9 +24,12 @@ namespace JE {
         glEnableVertexAttribArray(0);
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)0);
         glEnableVertexAttribArray(1);
-        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)(3 * sizeof(float)));
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, normal));
         glEnableVertexAttribArray(2);
-        glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)(6 * sizeof(float)));
+        glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, uv));
+        glEnableVertexAttribArray(3);
+        glVertexAttribPointer(3, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, tangent));
+
 
         glBindVertexArray(0);
 
@@ -41,7 +44,9 @@ namespace JE {
         glBindVertexArray(vao);
         m_shader->Use();
         m_shader->SetUniformInt("uTexture", 0);
+        m_shader->SetUniformInt("uNormalMap", 1);
         m_shader->SetUniformInt("uShadowMap", 16);
+        m_shader->SetUniformInt("uCubemap", 3);
 
         m_shader->SetUniformFloat("uTime", context.time);
 
@@ -49,11 +54,24 @@ namespace JE {
         m_shader->SetUniformMat4x4("uViewMtx", context.viewMatrix);
         m_shader->SetUniformMat4x4("uModelMtx", context.modelMatrix);
         m_shader->SetUniformMat4x4("uLightSpaceMtx", context.lightMatrix);
+        m_shader->SetUniformVec3("uCameraPosition", context.cameraPosition);
 
-        if (m_texture) m_texture->Use();
+        if (m_texture.contains("diffuse")) m_texture["diffuse"]->Use(0);
+        if (m_texture.contains("normalmap")) {
+            m_texture["normalmap"]->Use(1);
+            m_shader->SetUniformInt("uUseNormalMap", 1);
+        }
+        else {
+            m_shader->SetUniformInt("uUseNormalMap", 0);
+        }
 
         glActiveTexture(GL_TEXTURE16);
         glBindTexture(GL_TEXTURE_2D, context.shadowmapId);
+        glActiveTexture(GL_TEXTURE3);
+        glBindTexture(GL_TEXTURE_CUBE_MAP, context.cubemapId);
+
+
+
 
         glDrawElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, nullptr);
 
