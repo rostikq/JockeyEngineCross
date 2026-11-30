@@ -15,10 +15,10 @@ namespace JE {
         const int frag = CompileFragmentShader(fragStr);
 
         if (bool compilationSuccess = CompileProgram(vtx, frag)) {
-            Logger::Log("[Shader] ", m_id, " program created");
+            Logger::Info("[Shader] ", m_id, " program created");
         }
         else {
-            Logger::Log("[Shader] ", m_id, " program creation failed");
+            Logger::Error("[Shader] ", m_id, " program creation failed");
         }
     }
 
@@ -51,7 +51,7 @@ namespace JE {
 
         if (status == GL_FALSE) {
             glGetShaderInfoLog(frag, 512, nullptr, infoLog);
-            Logger::Log("ERROR::FRAGMENT::SHADER::COMPILATION_FAILED\n", std::string (infoLog), '\n');
+            Logger::Error("ERROR::FRAGMENT::SHADER::COMPILATION_FAILED\n", std::string (infoLog), '\n');
         }
 
         return frag;
@@ -70,7 +70,7 @@ namespace JE {
 
         if (status == GL_FALSE) {
             glGetShaderInfoLog(vtx, 512, nullptr, infoLog);
-            Logger::Log("ERROR::VERTEX::SHADER::COMPILATION_FAILED\n", std::string(infoLog), '\n');
+            Logger::Error("ERROR::VERTEX::SHADER::COMPILATION_FAILED\n", std::string(infoLog), '\n');
         }
 
         return vtx;

@@ -33,7 +33,7 @@ namespace JE {
 
         glBindVertexArray(0);
 
-        Logger::Log("Mesh ", vao, " initialized with ", vertices.size(), " vertices");
+        Logger::Info("Mesh ", vao, " initialized with ", vertices.size(), " vertices");
     }
 
     void Mesh::Render(const RenderContext& context) {

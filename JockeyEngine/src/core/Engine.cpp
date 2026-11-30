@@ -40,12 +40,12 @@ void JE::Engine::Init() {
     JE::Default::LoadDefaultShaders();
     Default::LoadDefaultTextures();
     Default::LoadDefaultModels();
-    Logger::Log("Jockey Engine initialized");
+    Logger::Info("Jockey Engine initialized");
 }
 
 void JE::Engine::Terminate() {
-    Logger::Log("[Engine] Termination");
-    Logger::Log("[Engine] Engine has been running for ", m_elapsedTime, " seconds!");
+    Logger::Info("[Engine] Termination");
+    Logger::Info("[Engine] Engine has been running for ", m_elapsedTime, " seconds!");
 
     m_eventManager.RemoveListener(this);
 
@@ -93,7 +93,7 @@ void JE::Engine::OnEvent(const Event& event) {
     if (event.GetType() == EventType::VIEWPORT_CHANGE_EVENT) {
         const auto* vcEvent =  static_cast<const ViewportChangedEvent*>(&event);
         m_windowHandler.SetViewportSize(vcEvent->width, vcEvent->height);
-        Logger::Log("[Engine] Viewport changed");
+        Logger::Info("[Engine] Viewport changed");
     }
     if (event.GetType() == EventType::KEY_CHANGE_EVENT) {
         const auto* keyEvent = static_cast<const KeyChangedEvent*>(&event);

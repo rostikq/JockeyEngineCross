@@ -37,7 +37,7 @@ namespace JE {
     }
 
     PhysicsSystem::~PhysicsSystem() {
-        Logger::Log("[PhysicsSystem] Destroyed");
+        Logger::Info("[PhysicsSystem] Destroyed");
     }
 
     void PhysicsSystem::Init() {
@@ -63,7 +63,7 @@ namespace JE {
         m_physicsSystem.SetContactListener(&m_PhysicsContactListener);
 
 
-        Logger::Log("[PhysicsSystem] Initialized");
+        Logger::Info("[PhysicsSystem] Initialized");
     }
 
     JPH::BodyID PhysicsSystem::CreateBoxBody(

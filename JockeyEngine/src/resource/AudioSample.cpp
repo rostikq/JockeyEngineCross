@@ -24,12 +24,12 @@ namespace JE {
 );
 
         if (!samples) {
-            Logger::Log("[AudioSample] Failed to load audio sample from wav file: ", wavPath);
+            Logger::Error("[AudioSample] Failed to load audio sample from wav file: ", wavPath);
             return nullptr;
         }
 
         AudioSample* audioSample = new AudioSample(samples, totalPCMFrameCount, channels, sampleRate);
-        Logger::Log("[AudioSample] Loaded " , wavPath, "\n", channels, " channels;\nRate: " , sampleRate, "\nTotal size: ", totalPCMFrameCount * channels * sizeof(uint16_t) );
+        Logger::Info("[AudioSample] Loaded " , wavPath, "\n", channels, " channels;\nRate: " , sampleRate, "\nTotal size: ", totalPCMFrameCount * channels * sizeof(uint16_t) );
 
         drwav_free(samples, nullptr);
 

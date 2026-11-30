@@ -33,17 +33,17 @@ namespace JE {
 
         void AddResource(const std::string& name, std::shared_ptr<IResource> resource) {
             if (m_resources.find(name) != m_resources.end()) {
-                Logger::Log("[ResourceManager] Resource already exists: ", name);
+                Logger::Info("[ResourceManager] Resource already exists: ", name);
                 return;
             }
             m_resources[name] = std::move(resource);
-            Logger::Log("[ResourceManager] Resource added: " , name );
+            Logger::Info("[ResourceManager] Resource added: " , name );
         }
 
         template<typename T>
         std::shared_ptr<T> GetResource(const std::string& name) {
             if (m_resources.find(name) == m_resources.end()) {
-                Logger::Log("[ResourceManager] Resource " , name , " has been not found");
+                Logger::Warn("[ResourceManager] Resource " , name , " has been not found");
                 return nullptr;
             }
             return std::dynamic_pointer_cast<T>(m_resources[name]);

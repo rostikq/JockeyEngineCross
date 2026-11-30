@@ -159,7 +159,7 @@ void GameState::Initialize() {
     m_world.RemoveComponent<JE::TestComponent>(handle);
 
     State::Initialize();
-    JE::Logger::Log("Resurrection GameState has initialized");
+    JE::Logger::Info("Resurrection GameState has initialized");
 }
 
 void GameState::Update(double deltaTime) {

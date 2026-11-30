@@ -12,7 +12,7 @@
 
 namespace JE {
     static bool PhysicsAssertFailed(const char* inExpression, const char* inMessage, const char* inFile, JPH::uint inLine) {
-        Logger::Log(inFile, ":", inLine, ": (", inExpression, ") ", (inMessage ? inMessage : ""));
+        Logger::Error(inFile, ":", inLine, ": (", inExpression, ") ", (inMessage ? inMessage : ""));
 
         return true;
     }

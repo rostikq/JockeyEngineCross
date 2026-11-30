@@ -12,19 +12,19 @@ namespace JE {
     AudioSystem::AudioSystem() {
         ALCdevice *device = alcOpenDevice(nullptr);
         if (device == nullptr) {
-            Logger::Log("[AudioSystem] Failed to open audio device.");
+            Logger::Error("[AudioSystem] Failed to open audio device.");
             return;
         }
 
         ALCcontext *context = alcCreateContext(device, nullptr);
         if (context == nullptr) {
-            Logger::Log("[AudioSystem] Failed to create audio context.");
+            Logger::Error("[AudioSystem] Failed to create audio context.");
             return;
         }
 
         alcMakeContextCurrent(context);
 
-        Logger::Log("[AudioSystem] Successfully created audio context.");
+        Logger::Info("[AudioSystem] Successfully created audio context.");
     }
 
     AudioSystem::~AudioSystem() {
@@ -33,6 +33,6 @@ namespace JE {
         alcDestroyContext(m_context);
         alcCloseDevice(m_device);
 
-        Logger::Log("[AudioSystem] Successfully destroyed audio context.");
+        Logger::Info("[AudioSystem] Successfully destroyed audio context.");
     }
 } // JE

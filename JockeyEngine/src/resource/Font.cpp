@@ -15,7 +15,7 @@ namespace JE {
         std::ifstream fontFile(fileDir, std::ios::binary | std::ios::ate);
 
         if (!fontFile.is_open() && !fontFile.bad()) {
-            Logger::Log("Failed to open font file: " + fileDir);
+            Logger::Error("Failed to open font file: " + fileDir);
             return {};
         }
 
@@ -25,7 +25,7 @@ namespace JE {
         std::vector<unsigned char> fontData(size);
         fontFile.read((char*)fontData.data(), size);
 
-        Logger::Log(fileDir + " loaded with ", size, " bytes successfully");
+        Logger::Info(fileDir + " loaded with ", size, " bytes successfully");
 
         fontFile.close();
 
@@ -51,7 +51,7 @@ namespace JE {
         auto font = LoadFontIntoMemory(fileDir);
 
         if (font.empty()) {
-            Logger::Log("Failed to load font file: " + fileDir);
+            Logger::Error("Failed to load font file: " + fileDir);
             return;
         }
 
@@ -61,7 +61,7 @@ namespace JE {
 
         CreateTexture(bitmap);
 
-        Logger::Log("Successfully loaded " + fileDir + " font");
+        Logger::Info("Successfully loaded " + fileDir + " font");
     }
 
     Font::~Font() {

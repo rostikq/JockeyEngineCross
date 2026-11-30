@@ -26,7 +26,7 @@ namespace JE {
             aiProcess_CalcTangentSpace);
 
         if (!scene || !scene->mRootNode) {
-            Logger::Log("Assimp error:", importer.GetErrorString());
+            Logger::Error("Assimp error:", importer.GetErrorString());
             return nullptr;
         }
 
@@ -34,7 +34,7 @@ namespace JE {
 
         ProcessNode(scene->mRootNode, scene, *model);
 
-        Logger::Log("Model ", fileName, " loaded with ", model->m_meshes.size(), " meshes");
+        Logger::Info("Model ", fileName, " loaded with ", model->m_meshes.size(), " meshes");
 
         model->Init();
 
