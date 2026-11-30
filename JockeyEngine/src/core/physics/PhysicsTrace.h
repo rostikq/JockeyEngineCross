@@ -18,6 +18,6 @@ namespace JE {
         vsnprintf(buffer, 1024, inFmt, list);
         va_end(list);
 
-        Logger::Log("[PhysicsTrace] ", buffer);
+        Logger::Info("[PhysicsTrace] ", buffer);
     }
 } // JE

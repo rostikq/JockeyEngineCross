@@ -150,7 +150,7 @@ void GameState::Initialize() {
     r_m.AddResource("sfx_chime", JE::AudioSample::LoadFromWav("resources/sounds/windchime.wav"));
     r_m.AddResource("sfx_wind", JE::AudioSample::LoadFromWav("resources/sounds/wind_loop.wav"));
     State::Initialize();
-    JE::Logger::Log("Resurrection GameState has initialized");
+    JE::Logger::Info("Resurrection GameState has initialized");
 }
 
 void GameState::Update(double deltaTime) {

@@ -23,7 +23,7 @@ namespace JE {
         glfwSetCursorPosCallback(m_window, CursorPosCallback);
         glfwSetMouseButtonCallback(m_window, MouseButtonCallback);
 
-        Logger::Log("[InputHandler] initialized successfully");
+        Logger::Info("[InputHandler] initialized successfully");
     }
 
     void InputHandler::ViewportChangeCallback(GLFWwindow *window, int width, int height) {

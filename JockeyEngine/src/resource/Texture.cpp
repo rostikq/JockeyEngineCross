@@ -10,11 +10,11 @@
 namespace JE {
     Texture::Texture(const uint32_t *bytesPtr, uint32_t width, uint32_t height, uint32_t format) {
         if (width <= 0 || height <= 0) {
-            Logger::Log("[Texture] Invalid width or height.");
+            Logger::Error("[Texture] Invalid width or height.");
             return;
         }
         if (bytesPtr ==nullptr) {
-            Logger::Log("[Texture] Invalid bytes pointer.");
+            Logger::Error("[Texture] Invalid bytes pointer.");
             return;
         }
 
@@ -28,7 +28,7 @@ namespace JE {
 
         glGenerateTextureMipmap(m_id);
 
-        Logger::Log("[Texture] Successfully generated texture " + std::to_string(m_id) + ".");
+        Logger::Info("[Texture] Successfully generated texture " + std::to_string(m_id) + ".");
     }
 
     Texture::Texture(unsigned int id) {
@@ -37,7 +37,7 @@ namespace JE {
 
     Texture::~Texture() {
         glDeleteTextures(1, &m_id);
-        Logger::Log("[Texture] Destroyed texture " + std::to_string(m_id) + ".");
+        Logger::Info("[Texture] Destroyed texture " + std::to_string(m_id) + ".");
     }
 
     std::shared_ptr<Texture> Texture::LoadFromFile(const char *filename, bool isFlipped, TextureType type) {
@@ -55,7 +55,7 @@ namespace JE {
             throw std::runtime_error("Failed to load texture");
         }
         catch (std::exception &e) {
-            Logger::Log("Error loading texture " + std::string(filename) + ".");
+            Logger::Error("Error loading texture " + std::string(filename) + ".");
         }
         return nullptr;
     }
@@ -63,7 +63,7 @@ namespace JE {
     std::shared_ptr<Texture> Texture::LoadCubemapFromFile(std::vector<std::string> directories, bool isFlipped) {
         stbi_set_flip_vertically_on_load(isFlipped);
         if (directories.empty() || directories.size() != 6) {
-            Logger::Log("[Texture] Empty or wrong directories count.");
+            Logger::Error("[Texture] Empty or wrong directories count.");
             return nullptr;
         }
 
@@ -85,7 +85,7 @@ namespace JE {
                 stbi_image_free(data);
             }
             else {
-                Logger::Log("[Texture] Failed to load texture " + directories[i] + ".");
+                Logger::Error("[Texture] Failed to load texture " + directories[i] + ".");
                 stbi_image_free(data);
                 return nullptr;
             }

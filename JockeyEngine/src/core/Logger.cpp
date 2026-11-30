@@ -19,7 +19,7 @@ namespace JE {
         }
 
         m_logging = true;
-        Log("Started logging to file: " + filename + " :)");
+        Info("Started logging to file: " + filename + " :)");
     }
 
     void Logger::TerminateLogging() {
