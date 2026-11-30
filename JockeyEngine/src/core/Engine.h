@@ -15,7 +15,7 @@
 #include "InputHandler.h"
 #include "State.h"
 #include "Timer.h"
-#include "WindowHandler.h"
+#include "OpenGLContext.h"
 
 #include "resource/DefaultShader.h"
 
@@ -42,7 +42,7 @@ namespace JE {
 
         float m_elapsedTime = 0.0f;
 
-        WindowHandler m_windowHandler;
+        OpenGLContext m_windowHandler;
     public:
         Engine(int width, int height, const char* title);
         ~Engine();
