@@ -9,6 +9,10 @@
 #include "AssertFailed.h"
 #include "PhysicsLayers.h"
 #include "PhysicsTrace.h"
+#include <Jolt/Physics/Collision/RayCast.h>
+#include <Jolt/Physics/Collision/CastResult.h>
+
+#include "RaycastResult.h"
 
 namespace JE {
 
@@ -137,4 +141,44 @@ namespace JE {
     void PhysicsSystem::SetGravity(Vector3 gravity) {
         m_physicsSystem.SetGravity(JPH::Vec3(gravity.x, gravity.y, gravity.z));
     }
+
+    // RaycastResult PhysicsSystem::Raycast(Vector3 origin, Vector3 direction, std::vector<JPH::BodyID>& ignoreBodies) {
+    //     JPH::RRayCast ray_cast(JPH::Vec3(origin.x, origin.y, origin.z),
+    //                            JPH::Vec3(direction.x, direction.y, direction.z));
+    //
+    //     JPH::RayCastResult result;
+    //
+    //
+    //     JPH::IgnoreMultipleBodiesFilter filter;
+    //     if (!ignoreBodies.empty()) {
+    //         for (auto& body : ignoreBodies) {
+    //             filter.IgnoreBody(body);
+    //         }
+    //     }
+    //
+    //     auto& narrowCollisionQuery = m_physicsSystem.GetNarrowPhaseQuery();
+    //
+    //     RaycastResult finalResult;
+    //     finalResult.isHit = narrowCollisionQuery.CastRay(ray_cast, result, {}, {}, filter);
+    //
+    //     if (finalResult.isHit) {
+    //
+    //         finalResult.hitEntity = reinterpret_cast<Entity*>(m_physicsSystem.GetBodyInterface().GetUserData(result.mBodyID));
+    //         finalResult.hitPoint = (origin + direction * result.mFraction);
+    //
+    //         JPH::BodyLockRead lock(m_physicsSystem.GetBodyLockInterfaceNoLock(), result.mBodyID);
+    //
+    //         if (!lock.Succeeded()) {
+    //             finalResult.isHit = false;
+    //             return finalResult;
+    //         }
+    //
+    //         const JPH::Body& body = lock.GetBody();
+    //
+    //         auto worldNormal = body.GetWorldSpaceSurfaceNormal(result.mSubShapeID2,
+    //             JPH::Vec3(finalResult.hitPoint.x, finalResult.hitPoint.y, finalResult.hitPoint.z));
+    //         finalResult.hitNormal = Vector3(worldNormal.GetX(), worldNormal.GetY(), worldNormal.GetZ());
+    //     }
+    //     return finalResult;
+    // }
 } // JE

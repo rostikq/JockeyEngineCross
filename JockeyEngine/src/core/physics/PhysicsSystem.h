@@ -25,6 +25,7 @@
 #include "PhysicsContactListener.h"
 #include "PhysicsLayers.h"
 #include "PhysicsTrace.h"
+#include "RaycastResult.h"
 #include "misc/Vector.h"
 
 
@@ -53,6 +54,8 @@ namespace JE {
 
         Vector3 GetPosition(JPH::BodyID id);
         Vector3 GetRotation(JPH::BodyID id);
+
+        // RaycastResult Raycast(Vector3 origin, Vector3 direction, std::vector<JPH::BodyID>& ignoreBodies);
 
         JPH::PhysicsSystem& GetPhysicsSystem() { return m_physicsSystem; }
         JPH::BodyInterface& GetBodyInterface() { return m_physicsSystem.GetBodyInterface(); }
