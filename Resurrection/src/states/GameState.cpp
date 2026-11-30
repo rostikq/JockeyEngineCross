@@ -16,10 +16,12 @@
 #include "resource/Texture.h"
 #include "resource/Model.h"
 #include "resource/SkinnedModel.h"
+#include "world/components/test/TestComponent.h"
 
 
 GameState::GameState(JE::Engine &engine) : State(engine),
-m_eventManager(m_engine.GetEventManager()){
+                                           m_world(1024),
+                                           m_eventManager(m_engine.GetEventManager()){
     std::cout << "Resurrection GameState has constructed\n";
     m_eventManager.AddListener(this);
 }
@@ -27,128 +29,135 @@ m_eventManager(m_engine.GetEventManager()){
 void GameState::Initialize() {
     JE::ResourceManager& r_m = JE::ResourceManager::GetInstance();
 
-    JE::ResourceManager::GetInstance().AddResource("default_color",
-        JE::Shader::LoadFromFile(
-            "resources/shaders/default_color_v.glsl",
-            "resources/shaders/default_color_f.glsl"));
-    JE::ResourceManager::GetInstance().AddResource("water",
-        JE::Shader::LoadFromFile(
-            "resources/shaders/water_vert.glsl",
-            "resources/shaders/water_frag.glsl"));
+    // JE::ResourceManager::GetInstance().AddResource("default_color",
+    //     JE::Shader::LoadFromFile(
+    //         "resources/shaders/default_color_v.glsl",
+    //         "resources/shaders/default_color_f.glsl"));
+    // JE::ResourceManager::GetInstance().AddResource("water",
+    //     JE::Shader::LoadFromFile(
+    //         "resources/shaders/water_vert.glsl",
+    //         "resources/shaders/water_frag.glsl"));
+    //
+    //
+    // JE::ResourceManager::GetInstance().AddResource("t_jockey_logo", JE::Texture::LoadFromFile("resources/textures/jockey_logo.png"));
+    //
+    // r_m.AddResource("t_mud", JE::Texture::LoadFromFile("resources/textures/mud.jpg"));
+    // r_m.AddResource("t_grave", JE::Texture::LoadFromFile("resources/textures/grave.jpg"));
+    // r_m.AddResource("t_rock", JE::Texture::LoadFromFile("resources/textures/rocks.jpg"));
+    // r_m.AddResource("t_wood", JE::Texture::LoadFromFile("resources/textures/wood.jpg"));
+    // r_m.AddResource("t_grass", JE::Texture::LoadFromFile("resources/textures/grass.png"));
+    // r_m.AddResource("t_skybox", JE::Texture::LoadFromFile("resources/textures/skybox.jpg"));
+    // r_m.AddResource("t_crate", JE::Texture::LoadFromFile("resources/textures/crate.jpg"));
+    // r_m.AddResource("t_rem", JE::Texture::LoadFromFile("resources/textures/rem.png", false));
+    // r_m.AddResource("t_tungtungsahur", JE::Texture::LoadFromFile("resources/textures/tungtungsahur.png"));
+    // r_m.AddResource("t_water", JE::Texture::LoadFromFile("resources/textures/water.png"));
+    // r_m.AddResource("t_beaconconcrete", JE::Texture::LoadFromFile("resources/textures/concrete_beacon.png"));
+    // r_m.AddResource("t_cobblestone", JE::Texture::LoadFromFile("resources/textures/cobblestone.jpg"));
+    // r_m.AddResource("t_black", JE::Texture::LoadFromFile("resources/textures/black.png"));
+    // r_m.AddResource("t_car", JE::Texture::LoadFromFile("resources/textures/brokencar.png", false));
+    // r_m.AddResource("t_water_normal", JE::Texture::LoadFromFile("resources/textures/water_normal.jpg", false));
+    // r_m.AddResource("t_sand", JE::Texture::LoadFromFile("resources/textures/sand.png", false));
+    //
+    // r_m.AddResource("t_cubemap", JE::Texture::LoadCubemapFromFile({
+    // "resources/textures/cubemaps/skybox/right.png",
+    // "resources/textures/cubemaps/skybox/left.png",
+    //     "resources/textures/cubemaps/skybox/up.png",
+    // "resources/textures/cubemaps/skybox/bottom.png",
+    //     "resources/textures/cubemaps/skybox/front.png",
+    // "resources/textures/cubemaps/skybox/back.png",
+    // }, false));
+    //
+    //
+    // JE::ResourceManager::GetInstance().AddResource("m_planeTest", JE::Model::LoadFromFile("resources/models/planeTest.fbx"));
+    // r_m.GetResource<JE::Model>("m_planeTest")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_dev"));
+    //
+    // JE::ResourceManager::GetInstance().AddResource("m_rem", JE::Model::LoadFromFile("resources/models/rem.fbx"));
+    // r_m.GetResource<JE::Model>("m_rem")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_rem"));
+    //
+    //
+    // JE::ResourceManager::GetInstance().AddResource("m_gravedemo", JE::Model::LoadFromFile("resources/models/grave_demo.fbx"));
+    //
+    // r_m.GetResource<JE::Model>("m_gravedemo")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_grave"));
+    //
+    // JE::ResourceManager::GetInstance().AddResource("m_treedemo", JE::Model::LoadFromFile("resources/models/tree_demo.fbx"));
+    // r_m.GetResource<JE::Model>("m_treedemo")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_wood"));
+    //
+    // JE::ResourceManager::GetInstance().AddResource("m_skybox", JE::Model::LoadFromFile("resources/models/skybox.fbx"));
+    // r_m.GetResource<JE::Model>("m_skybox")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_skybox"));
+    //
+    // JE::ResourceManager::GetInstance().AddResource("m_rockdemo", JE::Model::LoadFromFile("resources/models/rock_demo.fbx"));
+    // r_m.GetResource<JE::Model>("m_rockdemo")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_rock"));
+    //
+    // JE::ResourceManager::GetInstance().AddResource("m_box", JE::Model::LoadFromFile("resources/models/cube.fbx"));
+    // r_m.GetResource<JE::Model>("m_box")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_crate"));
+    //
+    // JE::ResourceManager::GetInstance().AddResource("m_car", JE::Model::LoadFromFile("resources/models/car.fbx"));
+    // r_m.GetResource<JE::Model>("m_car")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_car"));
+    //
+    // JE::ResourceManager::GetInstance().AddResource("m_democanyon", JE::Model::LoadFromFile("resources/models/democanyon.fbx"));
+    // r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
+    //     r_m.GetResource<JE::Texture>("t_water"), "water");
+    // r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
+    //     r_m.GetResource<JE::Texture>("t_grass"), "plains");
+    // r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
+    //     r_m.GetResource<JE::Texture>("t_rock"), "rock");
+    // r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
+    //     r_m.GetResource<JE::Texture>("t_wood"), "trees");
+    // r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
+    //     r_m.GetResource<JE::Texture>("t_wood"), "beacon_top");
+    // r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
+    //     r_m.GetResource<JE::Texture>("t_beaconconcrete"), "beacon");
+    // r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
+    //     r_m.GetResource<JE::Texture>("t_cobblestone"), "beacon_bottom");
+    // r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
+    //     r_m.GetResource<JE::Texture>("t_car"), "car");
+    // r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
+    //     r_m.GetResource<JE::Texture>("t_sand"), "sand");
+    // r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
+    //     r_m.GetResource<JE::Texture>("t_rock"), "stones ");
+    //
+    //
+    // JE::ResourceManager::GetInstance().AddResource("m_democanyon_water", JE::Model::LoadFromFile("resources/models/democanyon_water.fbx"));
+    // r_m.GetResource<JE::Model>("m_democanyon_water")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_water"));
+    //
+    // JE::ResourceManager::GetInstance().AddResource("m_democanyon_water", JE::Model::LoadFromFile("resources/models/democanyon_water.fbx"));
+    // r_m.GetResource<JE::Model>("m_democanyon_water")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_water_normal"), "normalmap");
+    //
+    // r_m.AddResource("sm_shove", JE::SkinnedModel::LoadFromFile("resources/models/Shoved Reaction With Spin.fbx"));
+    //
+    // r_m.GetResource<JE::SkinnedModel>("sm_shove")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_black"));
+    //
+    // r_m.AddResource("sm_tungtungsahur", JE::SkinnedModel::LoadFromFile("resources/models/tungtungsahur.fbx"));
+    //
+    // r_m.GetResource<JE::SkinnedModel>("sm_tungtungsahur")->SetTextureForAllMeshes(
+    //     r_m.GetResource<JE::Texture>("t_tungtungsahur"));
+    //
+    //
+    // r_m.AddResource("f_galafera",std::make_shared<JE::Font>("resources/fonts/Galafera.ttf"));
+    //
+    // r_m.AddResource("sfx_chase", JE::AudioSample::LoadFromWav("resources/sounds/CHASE.wav"));
+    // r_m.AddResource("sfx_imafraid", JE::AudioSample::LoadFromWav("resources/sounds/crickets.wav"));
+    // r_m.AddResource("sfx_npc_step2", JE::AudioSample::LoadFromWav("resources/sounds/npc_step2.wav"));
+    // r_m.AddResource("sfx_chime", JE::AudioSample::LoadFromWav("resources/sounds/windchime.wav"));
+    // r_m.AddResource("sfx_wind", JE::AudioSample::LoadFromWav("resources/sounds/wind_loop.wav"));
 
+    JE::EntityHandle handle = m_world.CreateEntity();
 
-    JE::ResourceManager::GetInstance().AddResource("t_jockey_logo", JE::Texture::LoadFromFile("resources/textures/jockey_logo.png"));
+    auto component = m_world.CreateComponent<JE::TestComponent>(handle);
 
-    r_m.AddResource("t_mud", JE::Texture::LoadFromFile("resources/textures/mud.jpg"));
-    r_m.AddResource("t_grave", JE::Texture::LoadFromFile("resources/textures/grave.jpg"));
-    r_m.AddResource("t_rock", JE::Texture::LoadFromFile("resources/textures/rocks.jpg"));
-    r_m.AddResource("t_wood", JE::Texture::LoadFromFile("resources/textures/wood.jpg"));
-    r_m.AddResource("t_grass", JE::Texture::LoadFromFile("resources/textures/grass.png"));
-    r_m.AddResource("t_skybox", JE::Texture::LoadFromFile("resources/textures/skybox.jpg"));
-    r_m.AddResource("t_crate", JE::Texture::LoadFromFile("resources/textures/crate.jpg"));
-    r_m.AddResource("t_rem", JE::Texture::LoadFromFile("resources/textures/rem.png", false));
-    r_m.AddResource("t_tungtungsahur", JE::Texture::LoadFromFile("resources/textures/tungtungsahur.png"));
-    r_m.AddResource("t_water", JE::Texture::LoadFromFile("resources/textures/water.png"));
-    r_m.AddResource("t_beaconconcrete", JE::Texture::LoadFromFile("resources/textures/concrete_beacon.png"));
-    r_m.AddResource("t_cobblestone", JE::Texture::LoadFromFile("resources/textures/cobblestone.jpg"));
-    r_m.AddResource("t_black", JE::Texture::LoadFromFile("resources/textures/black.png"));
-    r_m.AddResource("t_car", JE::Texture::LoadFromFile("resources/textures/brokencar.png", false));
-    r_m.AddResource("t_water_normal", JE::Texture::LoadFromFile("resources/textures/water_normal.jpg", false));
-    r_m.AddResource("t_sand", JE::Texture::LoadFromFile("resources/textures/sand.png", false));
+    m_world.RemoveComponent<JE::TestComponent>(handle);
 
-    r_m.AddResource("t_cubemap", JE::Texture::LoadCubemapFromFile({
-    "resources/textures/cubemaps/skybox/right.png",
-    "resources/textures/cubemaps/skybox/left.png",
-        "resources/textures/cubemaps/skybox/up.png",
-    "resources/textures/cubemaps/skybox/bottom.png",
-        "resources/textures/cubemaps/skybox/front.png",
-    "resources/textures/cubemaps/skybox/back.png",
-    }, false));
-
-
-    JE::ResourceManager::GetInstance().AddResource("m_planeTest", JE::Model::LoadFromFile("resources/models/planeTest.fbx"));
-    r_m.GetResource<JE::Model>("m_planeTest")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_dev"));
-
-    JE::ResourceManager::GetInstance().AddResource("m_rem", JE::Model::LoadFromFile("resources/models/rem.fbx"));
-    r_m.GetResource<JE::Model>("m_rem")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_rem"));
-
-
-    JE::ResourceManager::GetInstance().AddResource("m_gravedemo", JE::Model::LoadFromFile("resources/models/grave_demo.fbx"));
-
-    r_m.GetResource<JE::Model>("m_gravedemo")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_grave"));
-
-    JE::ResourceManager::GetInstance().AddResource("m_treedemo", JE::Model::LoadFromFile("resources/models/tree_demo.fbx"));
-    r_m.GetResource<JE::Model>("m_treedemo")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_wood"));
-
-    JE::ResourceManager::GetInstance().AddResource("m_skybox", JE::Model::LoadFromFile("resources/models/skybox.fbx"));
-    r_m.GetResource<JE::Model>("m_skybox")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_skybox"));
-
-    JE::ResourceManager::GetInstance().AddResource("m_rockdemo", JE::Model::LoadFromFile("resources/models/rock_demo.fbx"));
-    r_m.GetResource<JE::Model>("m_rockdemo")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_rock"));
-
-    JE::ResourceManager::GetInstance().AddResource("m_box", JE::Model::LoadFromFile("resources/models/cube.fbx"));
-    r_m.GetResource<JE::Model>("m_box")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_crate"));
-
-    JE::ResourceManager::GetInstance().AddResource("m_car", JE::Model::LoadFromFile("resources/models/car.fbx"));
-    r_m.GetResource<JE::Model>("m_car")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_car"));
-
-    JE::ResourceManager::GetInstance().AddResource("m_democanyon", JE::Model::LoadFromFile("resources/models/democanyon.fbx"));
-    r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
-        r_m.GetResource<JE::Texture>("t_water"), "water");
-    r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
-        r_m.GetResource<JE::Texture>("t_grass"), "plains");
-    r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
-        r_m.GetResource<JE::Texture>("t_rock"), "rock");
-    r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
-        r_m.GetResource<JE::Texture>("t_wood"), "trees");
-    r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
-        r_m.GetResource<JE::Texture>("t_wood"), "beacon_top");
-    r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
-        r_m.GetResource<JE::Texture>("t_beaconconcrete"), "beacon");
-    r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
-        r_m.GetResource<JE::Texture>("t_cobblestone"), "beacon_bottom");
-    r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
-        r_m.GetResource<JE::Texture>("t_car"), "car");
-    r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
-        r_m.GetResource<JE::Texture>("t_sand"), "sand");
-    r_m.GetResource<JE::Model>("m_democanyon")->SetTextureForMesh(
-        r_m.GetResource<JE::Texture>("t_rock"), "stones ");
-
-
-    JE::ResourceManager::GetInstance().AddResource("m_democanyon_water", JE::Model::LoadFromFile("resources/models/democanyon_water.fbx"));
-    r_m.GetResource<JE::Model>("m_democanyon_water")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_water"));
-
-    JE::ResourceManager::GetInstance().AddResource("m_democanyon_water", JE::Model::LoadFromFile("resources/models/democanyon_water.fbx"));
-    r_m.GetResource<JE::Model>("m_democanyon_water")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_water_normal"), "normalmap");
-
-    r_m.AddResource("sm_shove", JE::SkinnedModel::LoadFromFile("resources/models/Shoved Reaction With Spin.fbx"));
-
-    r_m.GetResource<JE::SkinnedModel>("sm_shove")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_black"));
-
-    r_m.AddResource("sm_tungtungsahur", JE::SkinnedModel::LoadFromFile("resources/models/tungtungsahur.fbx"));
-
-    r_m.GetResource<JE::SkinnedModel>("sm_tungtungsahur")->SetTextureForAllMeshes(
-        r_m.GetResource<JE::Texture>("t_tungtungsahur"));
-
-
-    r_m.AddResource("f_galafera",std::make_shared<JE::Font>("resources/fonts/Galafera.ttf"));
-
-    r_m.AddResource("sfx_chase", JE::AudioSample::LoadFromWav("resources/sounds/CHASE.wav"));
-    r_m.AddResource("sfx_imafraid", JE::AudioSample::LoadFromWav("resources/sounds/crickets.wav"));
-    r_m.AddResource("sfx_npc_step2", JE::AudioSample::LoadFromWav("resources/sounds/npc_step2.wav"));
-    r_m.AddResource("sfx_chime", JE::AudioSample::LoadFromWav("resources/sounds/windchime.wav"));
-    r_m.AddResource("sfx_wind", JE::AudioSample::LoadFromWav("resources/sounds/wind_loop.wav"));
     State::Initialize();
     JE::Logger::Log("Resurrection GameState has initialized");
 }
@@ -156,6 +165,8 @@ void GameState::Initialize() {
 void GameState::Update(double deltaTime) {
     m_input.mouseInput = Vector2(0);
     //m_world.GetEntity(1).lock()->Move(Vector3(-deltaTime* 0.5,0,0));
+
+    m_world.Update(deltaTime);
 
     m_elapsedTime += deltaTime;
 }

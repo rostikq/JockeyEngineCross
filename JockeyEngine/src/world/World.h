@@ -1,0 +1,69 @@
+//
+// Created by rostikq on 11/30/2026.
+// Copyright (c) Definitely Not A Corporation 
+// All rights reserved
+//
+
+#pragma once
+#include <JEngineDLL.h>
+#include <map>
+
+#include "core/Logger.h"
+#include "ecs/EntityHandle.h"
+
+namespace JE {
+    class IComponent;
+
+    class JE_API World {
+    private:
+
+        int m_entityCurrId = 0;
+        std::vector<EntityHandle> m_entities;
+
+        std::map<std::string, std::vector<std::shared_ptr<IComponent> > > m_components;
+
+        bool m_isInitialized = false;
+    public:
+
+        World(const unsigned int entityVectorSize = 1024) {
+            m_entities.reserve(entityVectorSize);
+        }
+
+        EntityHandle CreateEntity();
+        void RemoveEntity(EntityHandle handle);
+
+        bool DoesEntityExist(EntityHandle handle) const {
+            return std::find(m_entities.begin(), m_entities.end(), handle) != m_entities.end();
+        }
+
+        template<typename T>
+        std::shared_ptr<T> CreateComponent(EntityHandle tiedHandle) {
+            if (!DoesEntityExist(tiedHandle)) return nullptr;
+
+            auto component = std::make_shared<T>(tiedHandle, *this);
+            auto interface = std::dynamic_pointer_cast<IComponent>(component);
+
+            if (!m_components.contains(interface->GetName())) {
+                m_components[interface->GetName()] = std::vector<std::shared_ptr<IComponent> >();
+                m_components.at(interface->GetName()).resize(1024);
+            }
+
+            if (m_components.at(interface->GetName()).size() <= tiedHandle.GetId()) {
+                m_components.at(interface->GetName()).resize(m_components.at(interface->GetName()).size() * 2);
+            }
+
+            m_components.at(interface->GetName())[tiedHandle.GetId()] = component;
+            return component;
+        }
+
+        template<typename T>
+        void RemoveComponent(EntityHandle tiedHandle) {
+            if (!DoesEntityExist(tiedHandle)) return;
+
+            std::vector<std::shared_ptr<IComponent>>& vec = m_components.at(T::NAME);
+            vec[tiedHandle.GetId()] = nullptr;
+        }
+
+        void Update(double deltaTime);
+    };
+} // JE
