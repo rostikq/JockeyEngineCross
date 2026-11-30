@@ -31,12 +31,16 @@ namespace JE {
         Logger::Log("[Texture] Successfully generated texture " + std::to_string(m_id) + ".");
     }
 
+    Texture::Texture(unsigned int id) {
+        m_id = id;
+    }
+
     Texture::~Texture() {
         glDeleteTextures(1, &m_id);
         Logger::Log("[Texture] Destroyed texture " + std::to_string(m_id) + ".");
     }
 
-    std::shared_ptr<Texture> Texture::LoadFromFile(const char *filename, bool isFlipped) {
+    std::shared_ptr<Texture> Texture::LoadFromFile(const char *filename, bool isFlipped, TextureType type) {
         stbi_set_flip_vertically_on_load(isFlipped);
         int width, height, channels;
         try {
@@ -54,5 +58,46 @@ namespace JE {
             Logger::Log("Error loading texture " + std::string(filename) + ".");
         }
         return nullptr;
+    }
+
+    std::shared_ptr<Texture> Texture::LoadCubemapFromFile(std::vector<std::string> directories, bool isFlipped) {
+        stbi_set_flip_vertically_on_load(isFlipped);
+        if (directories.empty() || directories.size() != 6) {
+            Logger::Log("[Texture] Empty or wrong directories count.");
+            return nullptr;
+        }
+
+        unsigned int id;
+
+        glCreateTextures(GL_TEXTURE_CUBE_MAP, 1, &id);
+        glBindTexture(GL_TEXTURE_CUBE_MAP, id);
+
+        int width, height, channels;
+
+        for (unsigned int i = 0; i < directories.size(); i++) {
+            unsigned char* data = stbi_load(directories[i].c_str(), &width, &height, &channels, 3);
+            if (data) {
+                glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i,
+                         0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data
+            );
+
+
+                stbi_image_free(data);
+            }
+            else {
+                Logger::Log("[Texture] Failed to load texture " + directories[i] + ".");
+                stbi_image_free(data);
+                return nullptr;
+            }
+        }
+
+        glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
+
+        std::shared_ptr<Texture> texture = std::make_shared<Texture>(id);
+        return texture;
     }
 }
