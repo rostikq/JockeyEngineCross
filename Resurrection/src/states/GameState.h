@@ -12,6 +12,7 @@
 #include "../game/input/PlayerInput.h"
 #include "core/EventManager.h"
 #include "core/physics/PhysicsSystem.h"
+#include "world/World.h"
 
 
 class GameState final: public JE::State, public JE::IListener{
@@ -22,6 +23,8 @@ private:
     JE::EventManager& m_eventManager;
 
     PlayerInput m_input;
+
+    JE::World m_world;
 
 public:
     GameState(JE::Engine& engine);

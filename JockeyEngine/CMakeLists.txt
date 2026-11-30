@@ -67,6 +67,13 @@ src/core/Engine.cpp
         src/resource/SkinnedMesh.cpp
         src/resource/SkinnedModel.cpp
         src/resource/anim/Animation.cpp
+        src/world/World.cpp
+        src/world/World.h
+        src/world/ecs/EntityHandle.cpp
+        src/world/ecs/EntityHandle.h
+        src/world/ecs/IComponent.h
+        src/world/components/test/TestComponent.cpp
+        src/world/components/test/TestComponent.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")
