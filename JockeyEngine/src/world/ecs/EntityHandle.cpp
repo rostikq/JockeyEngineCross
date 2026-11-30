@@ -5,3 +5,6 @@
 //
 
 #include "EntityHandle.h"
+
+namespace JE {
+} // JE
