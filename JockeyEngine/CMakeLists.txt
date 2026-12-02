@@ -74,6 +74,11 @@ src/core/Engine.cpp
         src/world/ecs/IComponent.h
         src/world/components/test/TestComponent.cpp
         src/world/components/test/TestComponent.h
+        src/world/components/TransformComponent.cpp
+        src/world/components/TransformComponent.h
+        src/misc/Serialisation.h
+        src/world/components/TransformSystem.cpp
+        src/world/components/TransformSystem.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")

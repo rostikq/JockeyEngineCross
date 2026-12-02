@@ -11,6 +11,7 @@
 #include "core/Logger.h"
 #include "ecs/EntityHandle.h"
 
+#include "components/TransformSystem.h"
 namespace JE {
     class IComponent;
 
@@ -22,11 +23,15 @@ namespace JE {
 
         std::map<std::string, std::vector<std::shared_ptr<IComponent> > > m_components;
 
+        TransformSystem m_transformSystem;
+
         bool m_isInitialized = false;
     public:
 
-        World(const unsigned int entityVectorSize = 1024) {
+        World(const unsigned int entityVectorSize = 1024):
+        m_transformSystem(*this){
             m_entities.reserve(entityVectorSize);
+
         }
 
         EntityHandle CreateEntity();
@@ -62,6 +67,10 @@ namespace JE {
 
             std::vector<std::shared_ptr<IComponent>>& vec = m_components.at(T::NAME);
             vec[tiedHandle.GetId()] = nullptr;
+        }
+
+        std::map<std::string, std::vector<std::shared_ptr<IComponent> > >& GetComponentMap() {
+            return m_components;
         }
 
         void Update(double deltaTime);

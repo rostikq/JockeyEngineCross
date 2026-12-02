@@ -16,6 +16,7 @@
 #include "resource/Texture.h"
 #include "resource/Model.h"
 #include "resource/SkinnedModel.h"
+#include "world/components/TransformComponent.h"
 #include "world/components/test/TestComponent.h"
 
 
@@ -154,9 +155,29 @@ void GameState::Initialize() {
 
     JE::EntityHandle handle = m_world.CreateEntity();
 
-    auto component = m_world.CreateComponent<JE::TestComponent>(handle);
+    m_world.CreateComponent<JE::TestComponent>(handle);
+    auto component = m_world.CreateComponent<JE::TransformComponent>(handle);
 
-    m_world.RemoveComponent<JE::TestComponent>(handle);
+    auto handle2 = m_world.CreateEntity();
+    auto component2 = m_world.CreateComponent<JE::TransformComponent>(handle2);
+    component2->SetParent(component);
+
+    auto handle3 = m_world.CreateEntity();
+    auto component3 = m_world.CreateComponent<JE::TransformComponent>(handle3);
+    component3->SetParent(component);
+
+
+    auto handle4 = m_world.CreateEntity();
+    m_world.CreateComponent<JE::TransformComponent>(handle4)->SetParent(component2);
+
+    component->PrintTransformGraph();
+
+    component2->SetLocalPosition(Vector3(0,0,5));
+    component3->SetLocalPosition(Vector3(0,2,5));
+    component->SetLocalPosition(Vector3(1,0,0));
+
+    component->PrintTransformGraph();
+
 
     State::Initialize();
     JE::Logger::Info("Resurrection GameState has initialized");
