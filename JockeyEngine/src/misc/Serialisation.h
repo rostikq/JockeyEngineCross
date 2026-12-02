@@ -21,6 +21,13 @@ enum class VariableType {
     BOOL,
 };
 
+class ISerializable {
+public:
+    virtual const std::string GetClassName() = 0;
+
+    virtual const void PrintData() = 0;
+};
+
 struct SerializeVariable {
     VariableType type;
     std::string name;
@@ -33,7 +40,8 @@ struct SerializeVariable {
 
 
 #define REGISTER_CLASS(name) public: \
-static const std::string GetClassName() { return #name; } \
+static constexpr std::string ClassName = #name; \
+virtual const std::string GetClassName() override  { return ClassName; }   \                                                         \
 private:
 
 #define BEGIN_DATADESC() \
@@ -48,7 +56,7 @@ private:
     void PrintData() { \
     std::printf("--%s data--\n", GetClassName().c_str()); \
     PrintObjectData(m_dataDesc); } \
-    private:
+    private: \
 
 
 inline void PrintObjectData(const std::vector<SerializeVariable>& dataDesc) {

@@ -9,9 +9,10 @@
 
 #include <JEngineDLL.h>
 #include "EntityHandle.h"
-#include "world/World.h"
 
 namespace JE {
+    class World;
+
     class JE_API IComponent {
     private:
         bool m_isStarted = false;
