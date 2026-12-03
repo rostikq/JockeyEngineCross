@@ -11,7 +11,6 @@
     <excludeRoots>
       <file path="$PROJECT_DIR$/JockeyEngine/cmake-build-debug" />
       <file path="$PROJECT_DIR$/Resurrection/cmake-build-debug" />
-      <file path="$PROJECT_DIR$/resources" />
       <file path="$PROJECT_DIR$/vcpkg_installed" />
     </excludeRoots>
   </component>
