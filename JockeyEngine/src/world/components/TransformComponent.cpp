@@ -7,6 +7,7 @@
 #include "TransformComponent.h"
 
 #include "core/Logger.h"
+#include "world/World.h"
 
 namespace JE {
     void TransformComponent::AddChild(std::weak_ptr<TransformComponent> pendingChild) {
@@ -52,6 +53,40 @@ namespace JE {
             if (child.lock())
                 child.lock()->UpdateWorldMatrix(true);
         }
+    }
+
+    void TransformComponent::SetLocalPosition(Vector3 position) {
+        if (m_localPosition == position) return;
+
+        m_localPosition = position;
+        m_isDirty = true;
+
+        auto event = std::make_shared<PositionNewEvent>();
+        event->author = m_entityHandle;
+        event->position = m_localPosition;
+        m_world.GetEventManager().PendEvent(event);
+    }
+
+    void TransformComponent::SetLocalRotation(Quaternion rotation) {
+        if (m_localRotation == rotation) return;
+        m_localRotation = rotation;
+        m_isDirty = false;
+    }
+
+    void TransformComponent::SetLocalRotation(Vector3 rotation) {
+        Quaternion quat{rotation};
+        SetLocalRotation(quat);
+
+        auto event = std::make_shared<RotationNewEvent>();
+        event->author = m_entityHandle;
+        event->rotation = m_localPosition;
+        m_world.GetEventManager().PendEvent(event);
+    }
+
+    void TransformComponent::SetLocalScale(Vector3 scale) {
+        if (m_localScale == scale) return;
+        m_localScale = scale;
+        m_isDirty = true;
     }
 
     void TransformComponent::SetParent(std::weak_ptr<TransformComponent> parent) {
