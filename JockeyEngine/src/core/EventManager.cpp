@@ -14,6 +14,7 @@ namespace JE {
         }
     }
     void EventManager::RemoveListener(IListener *listener) {
+        if (m_listeners.empty()) return;
         std::erase(m_listeners, listener);
     }
 

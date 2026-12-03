@@ -12,6 +12,8 @@
 #include "ecs/EntityHandle.h"
 
 #include "components/TransformSystem.h"
+#include "core/EventManager.h"
+
 namespace JE {
     class IComponent;
 
@@ -23,6 +25,8 @@ namespace JE {
 
         std::map<std::string, std::vector<std::shared_ptr<IComponent> > > m_components;
 
+        EventManager m_eventManager;
+
         TransformSystem m_transformSystem;
 
         bool m_isInitialized = false;
@@ -31,7 +35,6 @@ namespace JE {
         World(const unsigned int entityVectorSize = 1024):
         m_transformSystem(*this){
             m_entities.reserve(entityVectorSize);
-
         }
 
         EntityHandle CreateEntity();
@@ -71,6 +74,21 @@ namespace JE {
 
         std::map<std::string, std::vector<std::shared_ptr<IComponent> > >& GetComponentMap() {
             return m_components;
+        }
+
+        template<typename T>
+        std::weak_ptr<T> GetComponent(EntityHandle handle) {
+            if (std::string className = T::NAME; m_components.contains(className)) {
+                auto& vec = m_components.at(className);
+                if (vec.size() > handle.GetId()) {
+                    return std::static_pointer_cast<T>(vec[handle.GetId()]);
+                }
+            }
+            return {};
+        }
+
+        EventManager& GetEventManager() {
+            return m_eventManager;
         }
 
         void Update(double deltaTime);

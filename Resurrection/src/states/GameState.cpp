@@ -17,12 +17,14 @@
 #include "resource/Model.h"
 #include "resource/SkinnedModel.h"
 #include "world/components/TransformComponent.h"
+#include "world/components/renderable/BillboardRenderComponent.h"
 #include "world/components/test/TestComponent.h"
 
 
 GameState::GameState(JE::Engine &engine) : State(engine),
                                            m_world(1024),
-                                           m_eventManager(m_engine.GetEventManager()){
+                                           m_eventManager(m_engine.GetEventManager()),
+m_worldRenderer(m_world){
     std::cout << "Resurrection GameState has constructed\n";
     m_eventManager.AddListener(this);
 }
@@ -153,31 +155,18 @@ void GameState::Initialize() {
     // r_m.AddResource("sfx_chime", JE::AudioSample::LoadFromWav("resources/sounds/windchime.wav"));
     // r_m.AddResource("sfx_wind", JE::AudioSample::LoadFromWav("resources/sounds/wind_loop.wav"));
 
+    JE::EntityHandle cameraHandle = m_world.CreateEntity();
+
+    auto transform = m_world.CreateComponent<JE::TransformComponent>(cameraHandle);
+     transform->SetLocalPosition(Vector3(0, 0, 3));
+    m_cameraTransform = transform;
+    m_worldRenderer.SetCamera(m_world.CreateComponent<JE::ProjectionCameraComponent>(cameraHandle));
+
     JE::EntityHandle handle = m_world.CreateEntity();
 
     m_world.CreateComponent<JE::TestComponent>(handle);
     auto component = m_world.CreateComponent<JE::TransformComponent>(handle);
-
-    auto handle2 = m_world.CreateEntity();
-    auto component2 = m_world.CreateComponent<JE::TransformComponent>(handle2);
-    component2->SetParent(component);
-
-    auto handle3 = m_world.CreateEntity();
-    auto component3 = m_world.CreateComponent<JE::TransformComponent>(handle3);
-    component3->SetParent(component);
-
-
-    auto handle4 = m_world.CreateEntity();
-    m_world.CreateComponent<JE::TransformComponent>(handle4)->SetParent(component2);
-
-    component->PrintTransformGraph();
-
-    component2->SetLocalPosition(Vector3(0,0,5));
-    component3->SetLocalPosition(Vector3(0,2,5));
-    component->SetLocalPosition(Vector3(1,0,0));
-
-    component->PrintTransformGraph();
-
+    m_world.CreateComponent<JE::BillboardRenderComponent>(handle);
 
     State::Initialize();
     JE::Logger::Info("Resurrection GameState has initialized");
@@ -188,10 +177,17 @@ void GameState::Update(double deltaTime) {
     //m_world.GetEntity(1).lock()->Move(Vector3(-deltaTime* 0.5,0,0));
 
     m_world.Update(deltaTime);
+    m_worldRenderer.Update(deltaTime);
+
+    if (m_cameraTransform.lock()) {
+        m_cameraTransform.lock()->SetLocalPosition(
+            Vector3(std::sin(m_elapsedTime), 0, 3));
+    }
 
     m_elapsedTime += deltaTime;
 }
 void GameState::Render() {
+    m_worldRenderer.Render();
 }
 
 GameState::~GameState() {

@@ -40,6 +40,39 @@ namespace JE::Default {
                 return spriteVAO;
         }
 
+        inline unsigned int GetBillboardVAO() {
+                static unsigned int billboardVAO = 0;
+                if (billboardVAO == 0) {
+                        float vertices[] = {
+                                //      Pos         Uv     Normal
+                                -0.5f, -0.5f, 0.0f, 0, 0, 0.0f, 0.0f, 1.0f,
+                                0.5f, -0.5f, 0.0f, 1, 0, 0.0f, 0.0f, 1.0f,
+                                0.5f,  0.5f, 0.0f, 1, 1, 0.0f, 0.0f, 1.0f,
+                                -0.5f,  -0.5f, 0.0f, 0,0, 0.0f, 0.0f, 1.0f,
+                                0.5f,  0.5f, 0.0f, 1, 1, 0.0f, 0.0f, 1.0f,
+                                -0.5f,  0.5f, 0.0f, 0, 1, 0.0f, 0.0f, 1.0f
+                            };
+
+                        glGenVertexArrays(1, &billboardVAO);
+                        glBindVertexArray(billboardVAO);
+
+                        unsigned int vbo = 0;
+                        glGenBuffers(1, &vbo);
+                        glBindBuffer(GL_ARRAY_BUFFER, vbo);
+                        glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+                        glEnableVertexAttribArray(0);
+                        glEnableVertexAttribArray(1);
+                        glEnableVertexAttribArray(2);
+
+                        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
+                        glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float)));
+                        glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(5 * sizeof(float)));
+
+                        glBindVertexArray(0);
+                }
+                return billboardVAO;
+        }
+
         inline void LoadDefaultModels() {
                 ResourceManager::GetInstance().AddResource("none_model", Model::LoadFromFile("resources/models/none.fbx"));
         }

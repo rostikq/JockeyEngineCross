@@ -79,6 +79,17 @@ src/core/Engine.cpp
         src/misc/Serialisation.h
         src/world/components/TransformSystem.cpp
         src/world/components/TransformSystem.h
+        src/world/components/renderer/ProjectionCameraComponent.cpp
+        src/world/components/renderer/ProjectionCameraComponent.h
+        src/world/events/PositionNewEvent.h
+        src/world/events/RotationNewEvent.h
+        src/world/events/ScaleNewEvent.h
+        src/world/WorldRenderer.cpp
+        src/world/WorldRenderer.h
+        src/world/components/renderable/RenderableComponent.h
+        src/world/components/renderable/RenderableComponent.h
+        src/world/components/renderable/BillboardRenderComponent.h
+        src/world/components/renderable/BillboardRenderComponent.cpp
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")

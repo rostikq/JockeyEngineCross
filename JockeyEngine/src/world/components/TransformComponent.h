@@ -7,6 +7,8 @@
 #pragma once
 #include "misc/Vector.h"
 #include "world/ecs/IComponent.h"
+#include "world/events/PositionNewEvent.h"
+#include "world/events/RotationNewEvent.h"
 
 namespace JE {
     class World;
@@ -60,31 +62,13 @@ namespace JE {
 
         Matrix4x4 GetWorldMatrix() const { return m_worldMatrix; }
 
-        void SetLocalPosition(Vector3 position) {
-            if (m_localPosition == position) return;
+        void SetLocalPosition(Vector3 position);
 
-            m_localPosition = position;
-            m_isDirty = true;
-        }
+        void SetLocalRotation(Quaternion rotation);
 
-        void SetLocalRotation(Quaternion rotation) {
-            if (m_localRotation == rotation) return;
-            m_localRotation = rotation;
-            m_isDirty = false;
-        }
+        void SetLocalRotation(Vector3 rotation);
 
-        void SetLocalRotation(Vector3 rotation) {
-            Quaternion quat{rotation};
-            if (quat == m_localRotation) return;
-            m_localRotation = quat;
-            m_isDirty = true;
-        }
-
-        void SetLocalScale(Vector3 scale) {
-            if (m_localScale == scale) return;
-            m_localScale = scale;
-            m_isDirty = true;
-        }
+        void SetLocalScale(Vector3 scale);
 
         void SetParent(std::weak_ptr<TransformComponent> parent);
 

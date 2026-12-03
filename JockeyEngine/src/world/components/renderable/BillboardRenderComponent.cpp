@@ -1,0 +1,46 @@
+//
+// Created by rostikq on 12/3/2026.
+// Copyright (c) Definitely Not A Corporation 
+// All rights reserved
+//
+
+#include "BillboardRenderComponent.h"
+
+namespace JE {
+    void BillboardRenderComponent::Render(RenderContext &context) {
+        if (!m_shader) {
+            static bool alreadyWarned = false;
+            if (!alreadyWarned) {
+                Logger::Warn("[BillboardRenderComponent] No shader set for BillboardRenderComponent");
+                alreadyWarned = true;
+            }
+            return;
+        }
+        if (!m_texture) {
+            static bool alreadyWarned = false;
+            if (!alreadyWarned) {
+                Logger::Warn("[BillboardRenderComponent] No texture set for BillboardRenderComponent");
+                alreadyWarned = true;
+            }
+            return;
+        }
+
+        glBindVertexArray(m_vao);
+
+        m_shader->Use();
+        m_shader->SetUniformMat4x4("uProjectionMtx", context.projectionMatrix);
+        m_shader->SetUniformMat4x4("uViewMtx", context.viewMatrix);
+        m_shader->SetUniformVec3("uCenterPosition", m_transform.lock()->GetWorldMatrix()[3]);
+        m_shader->SetUniformVec3("uCameraRight", context.cameraRight);
+        m_shader->SetUniformVec3("uCameraUp", context.cameraUp);
+
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, m_texture->GetId());
+
+        m_shader->SetUniformInt("uTexture", 0);
+        m_texture->Use(0);
+
+        glDrawArrays(GL_TRIANGLES, 0, 6);
+        glBindVertexArray(0);
+    }
+}

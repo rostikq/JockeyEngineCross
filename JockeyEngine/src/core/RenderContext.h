@@ -20,6 +20,8 @@ namespace JE {
         Matrix4x4 modelMatrix;
         Matrix4x4 lightMatrix;
         Vector3 cameraPosition;
+        Vector3 cameraRight;
+        Vector3 cameraUp;
         std::shared_ptr<Shader> shader;
         float time;
         bool shaderLock = false;
