@@ -26,6 +26,7 @@ namespace JE {
 
     void World::Update(double deltaTime) {
         m_transformSystem.Update(deltaTime);
+        m_eventManager.DispatchAllEvents();
         for (auto& componentVec : m_components) {
             for (const auto& component : componentVec.second) {
                 if (!component) continue;
