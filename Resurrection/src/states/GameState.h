@@ -13,6 +13,7 @@
 #include "core/EventManager.h"
 #include "core/physics/PhysicsSystem.h"
 #include "world/World.h"
+#include "world/WorldRenderer.h"
 
 
 class GameState final: public JE::State, public JE::IListener{
@@ -24,7 +25,10 @@ private:
 
     PlayerInput m_input;
 
+    std::weak_ptr<JE::TransformComponent> m_cameraTransform;
+
     JE::World m_world;
+    JE::WorldRenderer m_worldRenderer;
 
 public:
     GameState(JE::Engine& engine);
