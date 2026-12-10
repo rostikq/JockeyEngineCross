@@ -5,12 +5,51 @@
 #include <core/Engine.h>
 
 #include "states/GameState.h"
+#include "states/client/TestClientState.h"
+#include "states/server/TestServerState.h"
 
-int main() {
+int main(int argc, char **argv) {
+    JE::Logger::StartLogging("jengine_session.log");
+
+
+    char variant = 0;
+
     JE::Engine engine(1280, 720, "Resurrection");
-    auto gameState = std::make_unique<GameState>(engine);
-    engine.SetState(std::unique_ptr<JE::State>(std::move(gameState)));
-    engine.Init();
+
+    while (variant != '1' && variant != '2' && variant != '3') {
+        std::cout << "Choose variant: 1 - client, 2 - server, 3 - server-client" << std::endl;
+        std::cin >> variant;
+    }
+
+    switch (variant) {
+        case '1': {
+            auto clientState = std::make_shared<TestClientState>(engine);
+            std::string address;
+            std::cout << "Enter server address: ";
+            std::cin >> address;
+            engine.Init();
+            engine.AddState(clientState);
+            clientState->Connect(address);
+            break;
+        }
+            case '2': {
+            auto serverState = std::make_shared<TestServerState>(engine, 1488);
+            engine.Init();
+            engine.AddState(serverState);
+            serverState->Initialize();
+            break;
+            }
+            case '3': {
+                auto serverState = std::make_shared<TestServerState>(engine, 1488);
+                auto clientState = std::make_shared<TestClientState>(engine);
+                engine.Init();
+                engine.AddState(serverState);
+                engine.AddState(clientState);
+                serverState->Initialize();
+                clientState->ConnectToLocalServer(serverState->CreateLocalClient());
+            break;
+            }
+    }
     engine.Run();
     engine.Terminate();
 

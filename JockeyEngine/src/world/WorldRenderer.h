@@ -33,7 +33,7 @@ namespace JE {
             m_cameraComponent = cameraComponent;
         }
 
-        void Update(float deltaTime) {
+        void Update(double deltaTime) {
             m_renderContext.time += deltaTime;
         }
 

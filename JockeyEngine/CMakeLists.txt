@@ -90,6 +90,10 @@ src/core/Engine.cpp
         src/world/components/renderable/RenderableComponent.h
         src/world/components/renderable/BillboardRenderComponent.h
         src/world/components/renderable/BillboardRenderComponent.cpp
+        src/networking/ServerImpl.cpp
+        src/networking/ServerImpl.h
+        src/networking/ClientImpl.cpp
+        src/networking/ClientImpl.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")
@@ -104,6 +108,7 @@ find_package(Stb REQUIRED)
 find_package(assimp CONFIG REQUIRED)
 find_package(OpenAL CONFIG REQUIRED)
 find_package(Jolt CONFIG REQUIRED)
+find_package(GameNetworkingSockets CONFIG REQUIRED)
 
 
 target_include_directories(JockeyEngine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/)
@@ -116,6 +121,7 @@ target_link_libraries(JockeyEngine PRIVATE GladGL)
 target_link_libraries(JockeyEngine PUBLIC assimp::assimp)
 target_link_libraries(JockeyEngine PRIVATE OpenAL::OpenAL)
 target_link_libraries(JockeyEngine PRIVATE Jolt::Jolt)
+target_link_libraries(JockeyEngine PUBLIC GameNetworkingSockets::GameNetworkingSockets)
 target_compile_definitions(JockeyEngine PRIVATE JE_EXPORTS)
 
 target_compile_definitions(JockeyEngine PRIVATE GLAD_GLAPI_EXPORT GLAD_GLAPI_EXPORT_BUILD)

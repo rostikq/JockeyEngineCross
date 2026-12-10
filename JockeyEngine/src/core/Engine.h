@@ -31,7 +31,7 @@ namespace JE {
         bool m_isRunning = false;
         bool m_mouseLocked = true;
 
-        std::unique_ptr<State> m_state;
+        std::vector<std::shared_ptr<State>> m_states;
 
         InputHandler m_inputHandler;
         EventManager m_eventManager;
@@ -50,8 +50,20 @@ namespace JE {
         void Run();
         void Init();
         void Terminate();
-        void SetState(std::unique_ptr<State>&& state) {
-            m_state = std::move(state);
+
+        void AddState(std::shared_ptr<State> state) {
+            if (std::find(m_states.begin(), m_states.end(), state) == m_states.end()) {
+                m_states.push_back(std::move(state));
+            }
+        }
+
+        void RemoveState(std::shared_ptr<State> state) {
+            if (m_states.empty()) return;
+            std::erase(m_states, state);
+        }
+
+        void ClearStates() {
+            m_states.clear();
         }
 
         EventManager& GetEventManager() { return m_eventManager; }

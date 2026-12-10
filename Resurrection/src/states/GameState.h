@@ -12,6 +12,8 @@
 #include "../game/input/PlayerInput.h"
 #include "core/EventManager.h"
 #include "core/physics/PhysicsSystem.h"
+#include "networking/ClientImpl.h"
+#include "networking/ServerImpl.h"
 #include "world/World.h"
 #include "world/WorldRenderer.h"
 
@@ -29,6 +31,8 @@ private:
 
     JE::World m_world;
     JE::WorldRenderer m_worldRenderer;
+
+    JE::ServerImpl m_server;
 
 public:
     GameState(JE::Engine& engine);
