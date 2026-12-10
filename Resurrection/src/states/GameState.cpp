@@ -24,6 +24,7 @@
 GameState::GameState(JE::Engine &engine) : State(engine),
                                            m_world(1024),
                                            m_eventManager(m_engine.GetEventManager()),
+m_server(),
 m_worldRenderer(m_world){
     std::cout << "Resurrection GameState has constructed\n";
     m_eventManager.AddListener(this);
@@ -167,6 +168,8 @@ void GameState::Initialize() {
     m_world.CreateComponent<JE::TestComponent>(handle);
     auto component = m_world.CreateComponent<JE::TransformComponent>(handle);
     m_world.CreateComponent<JE::BillboardRenderComponent>(handle);
+
+    m_server.Start(1488);
 
     State::Initialize();
     JE::Logger::Info("Resurrection GameState has initialized");

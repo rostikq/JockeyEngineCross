@@ -10,6 +10,11 @@ add_executable(ProjectResurrection
         src/states/GameState.h
         src/game/input/IControllable.h
         src/game/input/PlayerInput.h
+        src/states/server/TestServerState.cpp
+        src/states/server/TestServerState.h
+        src/states/server/TestServerState.h
+        src/states/client/TestClientState.cpp
+        src/states/client/TestClientState.h
 )
 
 
