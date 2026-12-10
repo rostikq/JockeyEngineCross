@@ -29,6 +29,8 @@ namespace JE {
             glViewport(0, 0, width, height);
         }
 
+        void ToggleWindow(bool state);
+
         bool WindowShouldClose() { return glfwWindowShouldClose(m_window); }
 
         void ToggleMouseLock(bool lock) {

@@ -40,6 +40,8 @@ namespace JE {
 
         glViewport(0, 0, width, height);
         glEnable(GL_DEPTH_TEST);
+
+        ToggleWindow(false);
         m_initialized = true;
         return true;
     }
@@ -59,5 +61,10 @@ namespace JE {
     void OpenGLContext::EndFrame() {
         if (!m_initialized) return;
         glfwSwapBuffers(m_window);
+    }
+
+    void OpenGLContext::ToggleWindow(bool state) {
+        if (state) glfwShowWindow(m_window);
+        else glfwHideWindow(m_window);
     }
 } // JE
