@@ -5,6 +5,7 @@
 #include "Engine.h"
 
 #include <iostream>
+#include <steam/steamnetworkingsockets.h>
 
 #include "Logger.h"
 #include "ResourceManager.h"
@@ -32,7 +33,15 @@ void JE::Engine::Init() {
 
     m_inputHandler.Initialize(m_windowHandler.GetWindow(), &m_eventManager);
 
+
     m_eventManager.AddListener(this);
+
+    SteamDatagramErrMsg errorMessage;
+    if (!GameNetworkingSockets_Init(nullptr, errorMessage)) {
+        Logger::Error("[Engine] SteamNetworkingSockets_Init failed: ", errorMessage);
+        return;
+    }
+    Logger::Info("[Engine] SteamNetworkingSockets_Init succeeded");
 
 
     m_resourceManager =  &ResourceManager::GetInstance();
@@ -77,10 +86,12 @@ void JE::Engine::Run() {
 
         m_windowHandler.BeginFrame(0.1f, 0.1f, 0.1f, 1.0f);
 
-        if (m_state != nullptr) {
-            if (!m_state->IsInitialized()) m_state->Initialize();
-            m_state->Update(deltaTime);
-            m_state->Render();
+        if (!m_states.empty()) {
+            for (auto& state : m_states) {
+                if (!state->IsInitialized()) state->Initialize();
+                state->Update(deltaTime);
+                state->Render();
+            }
         }
         m_windowHandler.EndFrame();
 
