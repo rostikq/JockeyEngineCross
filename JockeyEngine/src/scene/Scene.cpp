@@ -4,18 +4,18 @@
 // All rights reserved
 //
 
-#include "World.h"
+#include "Scene.h"
 
 #include "ecs/IComponent.h"
 
 namespace JE {
-    EntityHandle World::CreateEntity() {
+    EntityHandle Scene::CreateEntity() {
         EntityHandle handle = EntityHandle(m_entityCurrId++);
         m_entities.push_back(handle);
         return handle;
     }
 
-    void World::RemoveEntity(EntityHandle handle) {
+    void Scene::RemoveEntity(EntityHandle handle) {
         for (auto& componentVec : m_components) {
             if (componentVec.second.size() > handle.GetId()) {
                 componentVec.second.at(handle.GetId()) = nullptr;
@@ -24,7 +24,7 @@ namespace JE {
         std::erase(m_entities, handle);
     }
 
-    void World::Update(double deltaTime) {
+    void Scene::Update(double deltaTime) {
         m_transformSystem.Update(deltaTime);
         m_eventManager.DispatchAllEvents();
         for (auto& componentVec : m_components) {

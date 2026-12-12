@@ -6,7 +6,10 @@
 
 #include "TestClientState.h"
 
+#include "core/Engine.h"
+
 void TestClientState::Initialize() {
+    m_engine.GetWindowHandler().ToggleWindow(true);
     State::Initialize();
 }
 

@@ -15,6 +15,8 @@ add_executable(ProjectResurrection
         src/states/server/TestServerState.h
         src/states/client/TestClientState.cpp
         src/states/client/TestClientState.h
+        src/states/TestMenu.cpp
+        src/states/TestMenu.h
 )
 
 

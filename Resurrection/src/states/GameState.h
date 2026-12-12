@@ -14,8 +14,8 @@
 #include "core/physics/PhysicsSystem.h"
 #include "networking/ClientImpl.h"
 #include "networking/ServerImpl.h"
-#include "world/World.h"
-#include "world/WorldRenderer.h"
+#include "scene/Scene.h"
+#include "scene/WorldRenderer.h"
 
 
 class GameState final: public JE::State, public JE::IListener{
@@ -29,7 +29,7 @@ private:
 
     std::weak_ptr<JE::TransformComponent> m_cameraTransform;
 
-    JE::World m_world;
+    JE::Scene m_world;
     JE::WorldRenderer m_worldRenderer;
 
     JE::ServerImpl m_server;

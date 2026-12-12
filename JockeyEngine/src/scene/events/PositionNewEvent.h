@@ -9,7 +9,7 @@
 #include "misc/Vector.h"
 #include <JEngineDLL.h>
 
-#include "world/ecs/EntityHandle.h"
+#include "scene/ecs/EntityHandle.h"
 
 namespace JE {
     struct JE_API PositionNewEvent : Event {

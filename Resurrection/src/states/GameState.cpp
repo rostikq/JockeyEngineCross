@@ -16,16 +16,16 @@
 #include "resource/Texture.h"
 #include "resource/Model.h"
 #include "resource/SkinnedModel.h"
-#include "world/components/TransformComponent.h"
-#include "world/components/renderable/BillboardRenderComponent.h"
-#include "world/components/test/TestComponent.h"
+#include "scene/components/TransformComponent.h"
+#include "scene/components/renderable/BillboardRenderComponent.h"
+#include "scene/components/test/TestComponent.h"
 
 
 GameState::GameState(JE::Engine &engine) : State(engine),
                                            m_world(1024),
                                            m_eventManager(m_engine.GetEventManager()),
-m_server(),
-m_worldRenderer(m_world){
+                                           m_server(),
+                                           m_worldRenderer(m_world){
     std::cout << "Resurrection GameState has constructed\n";
     m_eventManager.AddListener(this);
 }
