@@ -94,6 +94,12 @@ src/core/Engine.cpp
         src/networking/ServerImpl.h
         src/networking/ClientImpl.cpp
         src/networking/ClientImpl.h
+        src/scene/UIRenderer.cpp
+        src/scene/UIRenderer.h
+        src/scene/ui-components/renderable/UISpriteComponent.cpp
+        src/scene/ui-components/renderable/UISpriteComponent.h
+        src/scene/ui-components/UITransformComponent.cpp
+        src/scene/ui-components/UITransformComponent.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")
