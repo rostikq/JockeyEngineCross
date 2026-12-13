@@ -12,7 +12,13 @@
 
 namespace JE {
     void UITextComponent::RecalculateVao() {
-        if (!m_font) return;
+        if (!m_font) {
+            static bool alreadyWarned = false;
+            if (!alreadyWarned) {
+                Logger::Warn("[UITextComponent] Font is not set!");
+                alreadyWarned = true;
+            }
+        }
         if (m_text.empty()) return;
         if (m_vbo == 0) glGenBuffers(1, &m_vbo);
         if (m_vao == 0) glGenVertexArrays(1, &m_vao);
@@ -91,8 +97,21 @@ namespace JE {
 
     void UITextComponent::Render(RenderContext &context) {
         auto transform = m_transform.lock();
-        if (!transform) return;
-        if (!m_shader) return;
+        if (!transform) {
+            static bool alreadyWarned = false;
+            if (!alreadyWarned) {
+                Logger::Warn("[UITextComponent] No UITransform set for UITextComponent");
+                alreadyWarned = true;
+            }
+            return;
+        }
+        if (!m_shader) {
+            static bool alreadyWarned = false;
+            if (!alreadyWarned) {
+                Logger::Warn("[UITextComponent] No shader set for UITextComponent");
+                alreadyWarned = true;
+            }
+        }
         if (m_text.empty()) return;
         if (m_vbo == 0) RecalculateVao();
         if (m_font == nullptr) return;
