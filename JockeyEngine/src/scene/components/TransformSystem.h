@@ -8,12 +8,12 @@
 #include "TransformComponent.h"
 
 namespace JE {
-    class World;
+    class Scene;
     class TransformSystem {
     private:
-        World& m_world;
+        Scene& m_world;
     public:
-        TransformSystem(World& world) : m_world(world) {}
+        TransformSystem(Scene& world) : m_world(world) {}
 
         ~TransformSystem() = default;
 

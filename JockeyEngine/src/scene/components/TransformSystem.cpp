@@ -6,7 +6,7 @@
 
 #include "TransformSystem.h"
 
-#include "world/World.h"
+#include "scene/Scene.h"
 
 namespace JE {
     void TransformSystem::Update(double deltaTime) {
@@ -17,7 +17,7 @@ namespace JE {
             }
         }
         catch (std::out_of_range) {
-            Logger::Warn("[TransformSystem] No TransformComponent found in the world. Creating vector...");
+            Logger::Warn("[TransformSystem] No TransformComponent found in the scene. Creating vector...");
             m_world.GetComponentMap()["TransformComponent"] = std::vector<std::shared_ptr<IComponent>>();
         }
     }

@@ -15,17 +15,17 @@
 
 namespace JE {
     struct JE_API RenderContext {
-        Matrix4x4 projectionMatrix;
-        Matrix4x4 viewMatrix;
-        Matrix4x4 modelMatrix;
-        Matrix4x4 lightMatrix;
-        Vector3 cameraPosition;
-        Vector3 cameraRight;
-        Vector3 cameraUp;
+        Matrix4x4 projectionMatrix{1};
+        Matrix4x4 viewMatrix{1};
+        Matrix4x4 modelMatrix{1};
+        Matrix4x4 lightMatrix{1};
+        Vector3 cameraPosition{0};
+        Vector3 cameraRight{0};
+        Vector3 cameraUp{0};
         std::shared_ptr<Shader> shader;
-        float time;
+        float time = 0;
         bool shaderLock = false;
-        unsigned int shadowmapId;
-        unsigned int cubemapId;
+        unsigned int shadowmapId = 0;
+        unsigned int cubemapId = 0;
     };
 } // JE

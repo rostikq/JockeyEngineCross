@@ -8,7 +8,7 @@
 
 #include <JEngineDLL.h>
 
-#include "World.h"
+#include "Scene.h"
 #include "components/renderable/RenderableComponent.h"
 #include "components/renderer/ProjectionCameraComponent.h"
 #include "core/RenderContext.h"
@@ -16,14 +16,14 @@
 namespace JE {
     class JE_API WorldRenderer {
     private:
-        World& m_world;
+        Scene& m_world;
         std::weak_ptr<ProjectionCameraComponent> m_cameraComponent;
 
         RenderContext m_renderContext;
 
         bool m_cameraMissingWarned = false;
     public:
-        WorldRenderer(World& world) : m_world(world), m_renderContext() {
+        WorldRenderer(Scene& world) : m_world(world), m_renderContext() {
             Logger::Info("WorldRenderer created");
         }
 

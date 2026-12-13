@@ -5,7 +5,7 @@
 //
 
 #pragma once
-#include "world/ecs/IComponent.h"
+#include "scene/ecs/IComponent.h"
 
 namespace JE {
     class RenderContext;
@@ -17,7 +17,7 @@ namespace JE {
         static constexpr const char* NAME = "RenderableComponent";
         std::string GetName() const override { return NAME; }
 
-        RenderableComponent(EntityHandle handle, World& world) : IComponent(handle, world) {
+        RenderableComponent(EntityHandle handle, Scene& world) : IComponent(handle, world) {
         }
 
         virtual void Render(RenderContext& context) = 0;

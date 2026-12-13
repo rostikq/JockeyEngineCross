@@ -6,12 +6,12 @@
 
 #pragma once
 #include "misc/Vector.h"
-#include "world/ecs/IComponent.h"
-#include "world/events/PositionNewEvent.h"
-#include "world/events/RotationNewEvent.h"
+#include "scene/ecs/IComponent.h"
+#include "scene/events/PositionNewEvent.h"
+#include "scene/events/RotationNewEvent.h"
 
 namespace JE {
-    class World;
+    class Scene;
 
     class JE_API TransformComponent : public IComponent, public std::enable_shared_from_this<TransformComponent> {
         Vector3 m_localPosition{0};
@@ -47,7 +47,7 @@ namespace JE {
 
         std::string GetName() const override { return NAME; }
 
-        TransformComponent(EntityHandle handle, World& world) : IComponent(handle, world) {}
+        TransformComponent(EntityHandle handle, Scene& world) : IComponent(handle, world) {}
 
         void PrintTransformGraph(unsigned int level = 0) const;
 

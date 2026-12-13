@@ -11,7 +11,7 @@
 #include "EntityHandle.h"
 
 namespace JE {
-    class World;
+    class Scene;
 
     class JE_API IComponent {
     private:
@@ -19,11 +19,11 @@ namespace JE {
     protected:
         EntityHandle m_entityHandle;
 
-        World& m_world;
+        Scene& m_world;
 
 
     public:
-        IComponent(EntityHandle handle, World& world) : m_entityHandle(handle), m_world(world) {
+        IComponent(EntityHandle handle, Scene& world) : m_entityHandle(handle), m_world(world) {
 
         }
 

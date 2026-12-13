@@ -17,7 +17,7 @@ namespace JE {
         CURSOR_POS_CHANGE_EVENT,
         MOUSE_BUTTON_CHANGE_EVENT,
 
-        //World
+        //Scene
         POSITION_NEW_EVENT,
         ROTATION_NEW_EVENT,
         SCALE_NEW_EVENT,

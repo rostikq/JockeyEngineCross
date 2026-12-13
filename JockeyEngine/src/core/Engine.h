@@ -66,6 +66,8 @@ namespace JE {
             m_states.clear();
         }
 
+        OpenGLContext& GetWindowHandler() { return m_windowHandler; }
+
         EventManager& GetEventManager() { return m_eventManager; }
 
         void OnEvent(const Event& event) override;

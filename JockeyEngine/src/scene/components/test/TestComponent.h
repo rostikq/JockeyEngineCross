@@ -7,7 +7,7 @@
 #pragma once
 #include <iostream>
 
-#include "world/ecs/IComponent.h"
+#include "scene/ecs/IComponent.h"
 
 namespace JE {
     class JE_API TestComponent : public IComponent {
@@ -15,12 +15,12 @@ namespace JE {
     public:
         static constexpr const char* NAME = "TestComponent";
 
-        TestComponent(EntityHandle handle, World& world) : IComponent(handle, world) {
+        TestComponent(EntityHandle handle, Scene& world) : IComponent(handle, world) {
 
         }
 
         void Start() override {
-            std::cout << "Hello world from TestComponent!" << std::endl;
+            std::cout << "Hello scene from TestComponent!" << std::endl;
 
             IComponent::Start();
         }

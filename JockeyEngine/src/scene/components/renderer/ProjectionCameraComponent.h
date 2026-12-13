@@ -8,14 +8,14 @@
 #include <memory>
 
 #include "misc/Vector.h"
-#include "world/World.h"
-#include "world/ecs/IComponent.h"
-#include "world/components/TransformComponent.h"
+#include "scene/Scene.h"
+#include "scene/ecs/IComponent.h"
+#include "scene/components/TransformComponent.h"
 #include  <glm/gtx/matrix_decompose.hpp>
 
 #include "core/IListener.h"
-#include "world/events/PositionNewEvent.h"
-#include "world/events/RotationNewEvent.h"
+#include "scene/events/PositionNewEvent.h"
+#include "scene/events/RotationNewEvent.h"
 
 namespace JE {
     class JE_API ProjectionCameraComponent : public IComponent, public IListener {
@@ -70,7 +70,7 @@ namespace JE {
         }
 
     public:
-        ProjectionCameraComponent(EntityHandle handle, World& world) : IComponent(handle, world) {
+        ProjectionCameraComponent(EntityHandle handle, Scene& world) : IComponent(handle, world) {
             m_transform = m_world.GetComponent<TransformComponent>(handle);
             m_world.GetEventManager().AddListener(this);
             RecalculateViewMatrix();
@@ -82,9 +82,9 @@ namespace JE {
         }
 
         void Start() override {
-            Logger::Info("[Camera] World Camera has started");
+            Logger::Info("[Camera] Scene Camera has started");
             if (m_transform.expired()) {
-                Logger::Error("[Camera] World Camera has no TransformComponent");
+                Logger::Error("[Camera] Scene Camera has no TransformComponent");
                 m_transform = m_world.GetComponent<TransformComponent>(m_entityHandle);
             }
             RecalculateViewMatrix();

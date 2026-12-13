@@ -3,6 +3,10 @@ project(ProjectResurrection)
 
 set(CMAKE_CXX_STANDARD 20)
 
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
 
 add_executable(ProjectResurrection
         src/main.cpp
@@ -15,7 +19,11 @@ add_executable(ProjectResurrection
         src/states/server/TestServerState.h
         src/states/client/TestClientState.cpp
         src/states/client/TestClientState.h
+        src/states/TestMenu.cpp
+        src/states/TestMenu.h
 )
+
+
 
 
 target_link_libraries(ProjectResurrection PRIVATE JockeyEngine)

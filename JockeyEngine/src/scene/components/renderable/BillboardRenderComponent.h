@@ -7,9 +7,9 @@
 #pragma once
 #include "RenderableComponent.h"
 #include "resource/DefaultModel.h"
-#include "world/World.h"
-#include "world/components/TransformComponent.h"
-#include "world/ecs/IComponent.h"
+#include "scene/Scene.h"
+#include "scene/components/TransformComponent.h"
+#include "scene/ecs/IComponent.h"
 #include <glad/glad.h>
 
 namespace JE {
@@ -22,7 +22,7 @@ namespace JE {
         std::shared_ptr<Shader> m_shader = ResourceManager::GetInstance().GetResource<Shader>("default_billboard");
         std::shared_ptr<Texture> m_texture = ResourceManager::GetInstance().GetResource<Texture>("t_placeholder_sprite");
     public:
-        BillboardRenderComponent(EntityHandle handle, World& world) : RenderableComponent(handle, world) {
+        BillboardRenderComponent(EntityHandle handle, Scene& world) : RenderableComponent(handle, world) {
             m_vao = Default::GetBillboardVAO();
             m_transform = m_world.GetComponent<TransformComponent>(m_entityHandle);
         }

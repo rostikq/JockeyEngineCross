@@ -5,6 +5,7 @@
 #include <core/Engine.h>
 
 #include "states/GameState.h"
+#include "states/TestMenu.h"
 #include "states/client/TestClientState.h"
 #include "states/server/TestServerState.h"
 
@@ -16,8 +17,9 @@ int main(int argc, char **argv) {
 
     JE::Engine engine(1280, 720, "Resurrection");
 
-    while (variant != '1' && variant != '2' && variant != '3') {
-        std::cout << "Choose variant: 1 - client, 2 - server, 3 - server-client" << std::endl;
+    while (variant != '1' && variant != '2' && variant != '3' && variant != '4') {
+        std::cout << "Choose variant: 1 - client, 2 - server, 3 - server-client,\n"
+                     "4 - test menu" << std::endl;
         std::cin >> variant;
     }
 
@@ -49,6 +51,11 @@ int main(int argc, char **argv) {
                 clientState->ConnectToLocalServer(serverState->CreateLocalClient());
             break;
             }
+        case '4': {
+            auto testMenu = std::make_shared<TestMenu>(engine);
+            engine.Init();
+            engine.AddState(testMenu);
+        }
     }
     engine.Run();
     engine.Terminate();

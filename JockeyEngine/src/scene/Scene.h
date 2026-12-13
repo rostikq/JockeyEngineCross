@@ -17,7 +17,7 @@
 namespace JE {
     class IComponent;
 
-    class JE_API World {
+    class JE_API Scene {
     private:
 
         int m_entityCurrId = 0;
@@ -32,7 +32,7 @@ namespace JE {
         bool m_isInitialized = false;
     public:
 
-        World(const unsigned int entityVectorSize = 1024):
+        Scene(const unsigned int entityVectorSize = 1024):
         m_transformSystem(*this){
             m_entities.reserve(entityVectorSize);
         }

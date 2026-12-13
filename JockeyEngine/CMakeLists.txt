@@ -67,36 +67,48 @@ src/core/Engine.cpp
         src/resource/SkinnedMesh.cpp
         src/resource/SkinnedModel.cpp
         src/resource/anim/Animation.cpp
-        src/world/World.cpp
-        src/world/World.h
-        src/world/ecs/EntityHandle.cpp
-        src/world/ecs/EntityHandle.h
-        src/world/ecs/IComponent.h
-        src/world/components/test/TestComponent.cpp
-        src/world/components/test/TestComponent.h
-        src/world/components/TransformComponent.cpp
-        src/world/components/TransformComponent.h
+        src/scene/Scene.cpp
+        src/scene/Scene.h
+        src/scene/ecs/EntityHandle.cpp
+        src/scene/ecs/EntityHandle.h
+        src/scene/ecs/IComponent.h
+        src/scene/components/test/TestComponent.cpp
+        src/scene/components/test/TestComponent.h
+        src/scene/components/TransformComponent.cpp
+        src/scene/components/TransformComponent.h
         src/misc/Serialisation.h
-        src/world/components/TransformSystem.cpp
-        src/world/components/TransformSystem.h
-        src/world/components/renderer/ProjectionCameraComponent.cpp
-        src/world/components/renderer/ProjectionCameraComponent.h
-        src/world/events/PositionNewEvent.h
-        src/world/events/RotationNewEvent.h
-        src/world/events/ScaleNewEvent.h
-        src/world/WorldRenderer.cpp
-        src/world/WorldRenderer.h
-        src/world/components/renderable/RenderableComponent.h
-        src/world/components/renderable/RenderableComponent.h
-        src/world/components/renderable/BillboardRenderComponent.h
-        src/world/components/renderable/BillboardRenderComponent.cpp
+        src/scene/components/TransformSystem.cpp
+        src/scene/components/TransformSystem.h
+        src/scene/components/renderer/ProjectionCameraComponent.cpp
+        src/scene/components/renderer/ProjectionCameraComponent.h
+        src/scene/events/PositionNewEvent.h
+        src/scene/events/RotationNewEvent.h
+        src/scene/events/ScaleNewEvent.h
+        src/scene/WorldRenderer.cpp
+        src/scene/WorldRenderer.h
+        src/scene/components/renderable/RenderableComponent.h
+        src/scene/components/renderable/RenderableComponent.h
+        src/scene/components/renderable/BillboardRenderComponent.h
+        src/scene/components/renderable/BillboardRenderComponent.cpp
         src/networking/ServerImpl.cpp
         src/networking/ServerImpl.h
         src/networking/ClientImpl.cpp
         src/networking/ClientImpl.h
+        src/scene/UIRenderer.cpp
+        src/scene/UIRenderer.h
+        src/scene/ui-components/renderable/UISpriteComponent.cpp
+        src/scene/ui-components/renderable/UISpriteComponent.h
+        src/scene/ui-components/UITransformComponent.cpp
+        src/scene/ui-components/UITransformComponent.h
+        src/scene/ui-components/renderable/UITextComponent.cpp
+        src/scene/ui-components/renderable/UITextComponent.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")
+
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
 
 set_target_properties(
         JockeyEngine PROPERTIES

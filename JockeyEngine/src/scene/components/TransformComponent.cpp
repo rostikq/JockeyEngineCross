@@ -7,7 +7,7 @@
 #include "TransformComponent.h"
 
 #include "core/Logger.h"
-#include "world/World.h"
+#include "scene/Scene.h"
 
 namespace JE {
     void TransformComponent::AddChild(std::weak_ptr<TransformComponent> pendingChild) {
