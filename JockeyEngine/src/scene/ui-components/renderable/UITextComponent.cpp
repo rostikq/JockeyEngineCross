@@ -26,6 +26,7 @@ namespace JE {
 
 
         float cursorX = 0, cursorY = 0;
+        float boundsX = 0, boundsY = 0;
         for (int i = 0; i < m_text.size(); i++) {
             auto& c = m_text[i];
 
@@ -50,7 +51,6 @@ namespace JE {
             vertices.push_back(TextVertex{
                 quad.x0, quad.y0, quad.s0, quad.t0,
             });
-            std::cout << quad.x0 << " " << quad.y0 <<" " << quad.s0<< " " << quad.t0 << std::endl;
             vertices.push_back(TextVertex{
                 quad.x1, quad.y0, quad.s1, quad.t0,
             });
@@ -66,7 +66,13 @@ namespace JE {
             vertices.push_back(TextVertex{
                 quad.x1, quad.y1, quad.s1, quad.t1,
             });
+
+            boundsX = std::max(boundsX, quad.x1);
+            boundsY = std::max(boundsY, quad.y1);
         }
+
+        m_textBounds.x = boundsX;
+        m_textBounds.y = boundsY;
 
         for (char32_t cp : m_text) {
             std::cout << std::hex << static_cast<int>(cp) << std::dec << std::endl;
@@ -96,6 +102,7 @@ namespace JE {
         m_shader->SetUniformVec2("uSize", transform->GetSize());
         m_shader->SetUniformInt("uVerticalAlignment", transform->GetVerticalAlignment());
         m_shader->SetUniformInt("uHorizontalAlignment", transform->GetHorizontalAlignment());
+        m_shader->SetUniformVec2("uTextBounds", m_textBounds);
         m_shader->SetUniformInt("uZIndex", transform->GetZIndex());
         m_shader->SetUniformVec4("uColor", m_color);
         m_shader->SetUniformFloat("uRotation", transform->GetRotation());

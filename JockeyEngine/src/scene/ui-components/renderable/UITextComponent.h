@@ -30,6 +30,8 @@ namespace JE {
 
         Vector4 m_color = Vector4{1};
 
+        Vector2 m_textBounds{0};
+
         int m_verticesSize = 0;
         float m_fontScale = 1.0f;
 
