@@ -100,9 +100,15 @@ src/core/Engine.cpp
         src/scene/ui-components/renderable/UISpriteComponent.h
         src/scene/ui-components/UITransformComponent.cpp
         src/scene/ui-components/UITransformComponent.h
+        src/scene/ui-components/renderable/UITextComponent.cpp
+        src/scene/ui-components/renderable/UITextComponent.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")
+
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
 
 set_target_properties(
         JockeyEngine PROPERTIES

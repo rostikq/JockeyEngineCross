@@ -20,13 +20,21 @@ namespace JE {
         bool m_isInitialized = false;
         std::array<stbtt_bakedchar, 96> m_bakedchars;
 
+        std::array<stbtt_packedchar, 96> m_asciiChars{};
+        std::array<stbtt_packedchar, 64> m_cyrillicChars{};
+
         unsigned int m_textureId = 0;
+
+        int m_atlasSize;
 
         std::vector<unsigned char> LoadFontIntoMemory(const std::string &fileDir);
         void BakeFont(const std::vector<unsigned char> &font, std::vector<unsigned char> &bitmap);
-        void CreateTexture(const std::vector<unsigned char>& bitmap);
+        void PackFont(const std::vector<unsigned char> &font,
+            std::vector<unsigned char> &bitmap,
+            int atlasSize, float fontSize);
+        void CreateTexture(const std::vector<unsigned char>& bitmap, int atlasSize);
     public:
-        Font(const std::string& fileDir);
+        Font(const std::string& fileDir, float fontSize = 32.0f, int atlasSize = 1024);
         ~Font();
 
         void UseAtlas(unsigned int slot = 0) {
@@ -34,6 +42,11 @@ namespace JE {
             glBindTexture(GL_TEXTURE_2D, m_textureId);
         }
 
+        std::array<stbtt_packedchar, 96>& GetAsciiChars() { return m_asciiChars; }
+        std::array<stbtt_packedchar, 64>& GetCyrillicChars() { return m_cyrillicChars; }
+
         std::array<stbtt_bakedchar, 96>& GetBakedChars(){ return m_bakedchars; };
+
+        int GetAtlasSize() { return m_atlasSize; }
     };
 } // JE
