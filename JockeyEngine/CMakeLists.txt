@@ -5,7 +5,8 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_library(GladGL STATIC src/misc/glad.c
         src/core/events/sysEvents/CursorPosCallback.h
-        src/resource/anim/Bone.cpp)
+        src/resource/anim/Bone.cpp
+        src/networking/misc/DisconnectionReason.h)
 target_include_directories(GladGL PUBLIC ${CMAKE_SOURCE_DIR}/libs/include)
 
 
@@ -102,6 +103,10 @@ src/core/Engine.cpp
         src/scene/ui-components/UITransformComponent.h
         src/scene/ui-components/renderable/UITextComponent.cpp
         src/scene/ui-components/renderable/UITextComponent.h
+        src/networking/packets/PacketHeader.h
+        src/networking/packets/PacketType.h
+        src/core/ByteBuffer.cpp
+        src/core/ByteBuffer.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")

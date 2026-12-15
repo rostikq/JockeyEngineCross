@@ -14,7 +14,7 @@ void TestClientState::Initialize() {
 }
 
 void TestClientState::Update(double deltaTime) {
-
+    m_client.PollEvents();
 }
 
 void TestClientState::Render() {
