@@ -27,3 +27,12 @@ add_executable(ProjectResurrection
 
 
 target_link_libraries(ProjectResurrection PRIVATE JockeyEngine)
+
+if(WIN32)
+    add_custom_command(TARGET ProjectResurrection POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            $<TARGET_RUNTIME_DLLS:ProjectResurrection>
+            $<TARGET_FILE_DIR:ProjectResurrection>
+            COMMAND_EXPAND_LISTS
+    )
+endif()
