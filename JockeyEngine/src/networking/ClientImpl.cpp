@@ -10,6 +10,8 @@
 #include <steam/isteamnetworkingutils.h>
 
 #include "core/Logger.h"
+#include "misc/DisconnectionReason.h"
+#include "packets/PacketHeader.h"
 
 static ISteamNetworkingSockets *g_networkingInterface = nullptr;
 
@@ -22,12 +24,27 @@ namespace JE {
         switch (pCallback->m_info.m_eState) {
             case k_ESteamNetworkingConnectionState_Connected: {
                 Logger::Info("[ClientImpl] Connection established");
+
+                m_isConnected = true;
+
+                ByteBuffer buffer(1024);
+
+                PacketHeader header;
+
+                Logger::Info("[ClientImpl] Sending version validation packet");
+                header.version = 2;
+                header.type = PacketType::CS_VALIDATE_VERSION;
+
+                buffer.Write(header);
+
+                Send(buffer);
                 break;
             }
             case k_ESteamNetworkingConnectionState_ProblemDetectedLocally:
             case k_ESteamNetworkingConnectionState_ClosedByPeer:
-                Logger::Info("[ClientImpl] Connection closed by peer");
-                g_networkingInterface->CloseConnection(pCallback->m_hConn, 0, nullptr, false);
+                Disconnect();
+                Logger::Info("[ClientImpl] Connection closed by peer, reason: ",
+                    Networking::GetDisconnectReason(pCallback->m_info.m_eEndReason));
                 break;
         }
     }
@@ -77,7 +94,6 @@ namespace JE {
 
         Logger::Info("[ClientImpl] Connected to localhost");
         m_isLocalServer = true;
-        m_isConnected = true;
     }
 
     void ClientImpl::Disconnect() {
@@ -90,5 +106,13 @@ namespace JE {
 
     void ClientImpl::PollEvents() {
         g_networkingInterface->RunCallbacks();
+    }
+
+    void ClientImpl::Send(ByteBuffer& buffer) {
+        if (!m_isConnected) return;
+        g_networkingInterface->SendMessageToConnection(
+            m_serverConnection, buffer.GetSpan().data(),
+            buffer.GetSpan().size(), k_nSteamNetworkingSend_Reliable,
+            nullptr);
     }
 } // JE

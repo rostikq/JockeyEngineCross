@@ -10,10 +10,14 @@
 #include <steam/steamnetworkingsockets.h>
 #include <steam/isteamnetworkingutils.h>
 
+#include "packets/PacketHeader.h"
+
 namespace JE {
     class JE_API ServerImpl {
     private:
         bool m_isRunning = false;
+
+        PacketHeader m_headerSample;
 
         HSteamListenSocket m_listenSocket{};
         SteamNetworkingIPAddr m_localAddr{};
@@ -22,7 +26,9 @@ namespace JE {
         std::vector<HSteamNetConnection> m_connections;
     public:
 
-        ServerImpl() = default;
+        ServerImpl() {
+            m_headerSample.version = 1;
+        }
         ~ServerImpl() = default;
 
         static void StaticStatusChangedCallback(SteamNetConnectionStatusChangedCallback_t *pCallback);

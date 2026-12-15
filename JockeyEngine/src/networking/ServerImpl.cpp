@@ -12,6 +12,9 @@
 
 #include <steam/steamnetworkingsockets.h>
 
+#include "core/ByteBuffer.h"
+#include "packets/PacketHeader.h"
+
 namespace JE {
     ISteamNetworkingSockets* g_networkingInterface = nullptr;
 
@@ -72,7 +75,7 @@ namespace JE {
     void ServerImpl::PollEvents() {
         g_networkingInterface->RunCallbacks();
 
-        ISteamNetworkingMessage** incomingMsgs = nullptr;
+        ISteamNetworkingMessage* incomingMsgs[1000];
 
         int numMsgs = g_networkingInterface->ReceiveMessagesOnPollGroup(m_pollGroup, incomingMsgs, 1000);
         if (numMsgs == 0 ) return;
@@ -82,7 +85,15 @@ namespace JE {
             ISteamNetworkingMessage* msg = incomingMsgs[i];
 
             Logger::Info("[ServerImpl]", msg->GetSize(), " bytes from ", msg);
-            incomingMsgs[i]->Release();
+            ByteBuffer buffer(msg->GetData(), msg->GetSize());
+
+            auto header = buffer.Read<PacketHeader>();
+            if (!m_headerSample.IsSignatureEqual(header)) {
+                Logger::Warn("[ServerImpl] Invalid packet magic or version, suspicious packet detected");
+                std::erase(m_connections, msg->GetConnection());
+                g_networkingInterface->CloseConnection(msg->GetConnection(), ESteamNetConnectionEnd::k_ESteamNetConnectionEnd_AppException_Min + 1, nullptr, false);
+                msg->Release();
+            }
         }
     }
 

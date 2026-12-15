@@ -12,6 +12,8 @@
 #include <steam/isteamnetworkingsockets.h>
 #include <steam/steamnetworkingtypes.h>
 
+#include "core/ByteBuffer.h"
+
 namespace JE {
     class JE_API ClientImpl {
     private:
@@ -34,5 +36,7 @@ namespace JE {
         void Disconnect();
 
         void PollEvents();
+
+        void Send(ByteBuffer& buffer);
     };
 } // JE
