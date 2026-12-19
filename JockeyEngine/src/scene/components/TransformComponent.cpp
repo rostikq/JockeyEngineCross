@@ -10,29 +10,23 @@
 #include "scene/Scene.h"
 
 namespace JE {
-    void TransformComponent::AddChild(std::weak_ptr<TransformComponent> pendingChild) {
-        if (std::find_if(m_children.begin(), m_children.end(),
-                         [pendingChild](std::weak_ptr<TransformComponent> child) {
-                             return child.lock() == pendingChild.lock();
-                         }) != m_children.end()) {
-            Logger::Warn("Transform ", pendingChild.lock()->GetEntityHandle().GetId(), " already belongs to children of "
-                         , m_parent.lock()->GetEntityHandle().GetId());
-        }
+    void TransformComponent::AddChild(EntityHandle pendingChild) {
+        if (std::find(m_children.begin(), m_children.end(), pendingChild) != m_children.end()) return;
+
         m_children.push_back(pendingChild);
     }
 
-    void TransformComponent::RemoveChild(std::weak_ptr<TransformComponent> removingChild) {
-        std::erase_if(m_children, [removingChild](std::weak_ptr<TransformComponent> child) {
-            return removingChild.lock() == child.lock();
-        });
+    void TransformComponent::RemoveChild(EntityHandle removingChild) {
+        std::erase(m_children, removingChild);
     }
 
     void TransformComponent::PrintTransformGraph(unsigned int level) const {
         std::cout << std::string(level + 1, '|') << "--"
         << GetName() << '\n';
         for (auto& child : m_children) {
-            if (child.lock())
-                child.lock()->PrintTransformGraph(level + 1);
+            if (!child.IsNull()) {
+                m_world.GetComponent<TransformComponent>(child)->PrintTransformGraph(level + 1);
+            }
         }
     }
 
@@ -41,8 +35,9 @@ namespace JE {
 
         m_isDirty = false;
 
-        if (m_parent.lock()) {
-            m_worldMatrix = m_parent.lock()->GetWorldMatrix() * GetLocalMatrix();
+        if (!m_parent.IsNull()) {
+            if (auto transformPtr = m_world.GetComponent<TransformComponent>(m_parent))
+            m_worldMatrix = transformPtr->GetWorldMatrix() * GetLocalMatrix();
         }
         else {
             m_worldMatrix = GetLocalMatrix();
@@ -50,8 +45,9 @@ namespace JE {
         if (m_children.empty()) return;
 
         for (auto& child : m_children) {
-            if (child.lock())
-                child.lock()->UpdateWorldMatrix(true);
+            if (!child.IsNull()) {
+                m_world.GetComponent<TransformComponent>(child)->UpdateWorldMatrix(true);
+            }
         }
     }
 
@@ -60,6 +56,8 @@ namespace JE {
 
         m_localPosition = position;
         m_isDirty = true;
+
+        UpdateWorldMatrix();
 
         auto event = std::make_shared<PositionNewEvent>();
         event->author = m_entityHandle;
@@ -70,7 +68,8 @@ namespace JE {
     void TransformComponent::SetLocalRotation(Quaternion rotation) {
         if (m_localRotation == rotation) return;
         m_localRotation = rotation;
-        m_isDirty = false;
+        m_isDirty = true;
+        UpdateWorldMatrix();
     }
 
     void TransformComponent::SetLocalRotation(Vector3 rotation) {
@@ -87,15 +86,10 @@ namespace JE {
         if (m_localScale == scale) return;
         m_localScale = scale;
         m_isDirty = true;
+        UpdateWorldMatrix();
     }
 
-    void TransformComponent::SetParent(std::weak_ptr<TransformComponent> parent) {
-        if (m_parent.lock() == parent.lock()) return;
-
-        if (m_parent.lock()) {
-            m_parent.lock()->RemoveChild(shared_from_this());
-        }
+    void TransformComponent::SetParent(EntityHandle parent) {
         m_parent = parent;
-        parent.lock()->AddChild(shared_from_this());
     }
 } // JE

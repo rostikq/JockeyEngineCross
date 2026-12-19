@@ -11,16 +11,17 @@
 #include "scene/ui-components/UITransformComponent.h"
 
 namespace JE {
-    class TransformComponent;
-
     class JE_API UISpriteComponent : public RenderableComponent {
     private:
         std::shared_ptr<Shader> m_shader;
         std::shared_ptr<Texture> m_texture;
-        std::weak_ptr<UITransformComponent> m_transform;
 
         unsigned int m_vao = 0;
     public:
+
+        static constexpr const char* NAME = "UISpriteComponent";
+
+        std::string GetName() const override { return NAME; }
 
         UISpriteComponent(EntityHandle handle, Scene& world) : RenderableComponent(handle, world) {
             m_shader = ResourceManager::GetInstance().GetResource<Shader>("default_sprite");
@@ -29,7 +30,6 @@ namespace JE {
         }
 
         void Start() override {
-            m_transform = m_world.GetComponent<UITransformComponent>(m_entityHandle);
         }
 
         void SetTexture(const std::shared_ptr<Texture>& texture) { m_texture = texture; }

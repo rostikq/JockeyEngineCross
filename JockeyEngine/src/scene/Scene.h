@@ -8,10 +8,11 @@
 #include <JEngineDLL.h>
 #include <map>
 
+#include "ComponentStorage.h"
+#include "IComponentStorage.h"
 #include "core/Logger.h"
 #include "ecs/EntityHandle.h"
 
-#include "components/TransformSystem.h"
 #include "core/EventManager.h"
 
 namespace JE {
@@ -23,17 +24,30 @@ namespace JE {
         int m_entityCurrId = 0;
         std::vector<EntityHandle> m_entities;
 
-        std::map<std::string, std::vector<std::shared_ptr<IComponent> > > m_components;
+        std::map<std::string, std::unique_ptr<IComponentStorage>> m_components;
 
         EventManager m_eventManager;
 
-        TransformSystem m_transformSystem;
-
         bool m_isInitialized = false;
+
+        template<typename T>
+        ComponentStorage<T>* GetComponentStorage() {
+            if (!m_components.contains(T::NAME)) {
+                m_components[T::NAME] = std::make_unique<ComponentStorage<T>>(*this);
+                Logger::Info("[Scene] Created ComponentStorage for ", T::NAME);
+                return static_cast<ComponentStorage<T>*>(m_components[T::NAME].get());
+            }
+            return static_cast<ComponentStorage<T>*>(m_components[T::NAME].get());
+        }
     public:
 
-        Scene(const unsigned int entityVectorSize = 1024):
-        m_transformSystem(*this){
+        Scene(const Scene&) = delete;
+        Scene& operator=(const Scene&) = delete;
+
+        Scene(Scene&&) = delete;
+        Scene& operator=(Scene&&) = delete;
+
+        Scene(const unsigned int entityVectorSize = 1024){
             m_entities.reserve(entityVectorSize);
         }
 
@@ -45,45 +59,28 @@ namespace JE {
         }
 
         template<typename T>
-        std::shared_ptr<T> CreateComponent(EntityHandle tiedHandle) {
+        T* CreateComponent(EntityHandle tiedHandle) {
             if (!DoesEntityExist(tiedHandle)) return nullptr;
-
-            auto component = std::make_shared<T>(tiedHandle, *this);
-            auto interface = std::dynamic_pointer_cast<IComponent>(component);
-
-            if (!m_components.contains(interface->GetName())) {
-                m_components[interface->GetName()] = std::vector<std::shared_ptr<IComponent> >();
-                m_components.at(interface->GetName()).resize(1024);
-            }
-
-            if (m_components.at(interface->GetName()).size() <= tiedHandle.GetId()) {
-                m_components.at(interface->GetName()).resize(m_components.at(interface->GetName()).size() * 2);
-            }
-
-            m_components.at(interface->GetName())[tiedHandle.GetId()] = component;
-            return component;
+            auto* storage = GetComponentStorage<T>();
+            return storage->CreateComponent(tiedHandle);;
         }
 
         template<typename T>
         void RemoveComponent(EntityHandle tiedHandle) {
             if (!DoesEntityExist(tiedHandle)) return;
-
-            std::vector<std::shared_ptr<IComponent>>& vec = m_components.at(T::NAME);
-            vec[tiedHandle.GetId()] = nullptr;
-        }
-
-        std::map<std::string, std::vector<std::shared_ptr<IComponent> > >& GetComponentMap() {
-            return m_components;
+            auto* storage = GetComponentStorage<T>();
+            storage->DestroyComponent(tiedHandle);
         }
 
         template<typename T>
-        std::weak_ptr<T> GetComponent(EntityHandle handle) {
-            if (std::string className = T::NAME; m_components.contains(className)) {
-                auto& vec = m_components.at(className);
-                if (vec.size() > handle.GetId()) {
-                    return std::static_pointer_cast<T>(vec[handle.GetId()]);
-                }
-            }
+        T* GetComponent(EntityHandle handle) {
+            if (auto* storage = GetComponentStorage<T>()) return storage->Get(handle);
+            return nullptr;
+        }
+
+        template<typename T>
+        std::span<T> GetComponentsView() {
+            if (auto* storage = GetComponentStorage<T>()) return storage->GetComponentsView();
             return {};
         }
 

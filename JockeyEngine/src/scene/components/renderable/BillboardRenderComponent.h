@@ -17,17 +17,18 @@ namespace JE {
     private:
         unsigned int m_vao = 0;
 
-        std::weak_ptr<TransformComponent> m_transform;
 
         std::shared_ptr<Shader> m_shader = ResourceManager::GetInstance().GetResource<Shader>("default_billboard");
         std::shared_ptr<Texture> m_texture = ResourceManager::GetInstance().GetResource<Texture>("t_placeholder_sprite");
     public:
+
+        static constexpr const char* NAME = "BillboardRenderComponent";
+
+        std::string GetName() const override { return NAME; }
+
         BillboardRenderComponent(EntityHandle handle, Scene& world) : RenderableComponent(handle, world) {
             m_vao = Default::GetBillboardVAO();
-            m_transform = m_world.GetComponent<TransformComponent>(m_entityHandle);
         }
-
-        ~BillboardRenderComponent() override = default;
 
         void SetTexture(const std::shared_ptr<Texture>& texture) { m_texture = texture; }
 

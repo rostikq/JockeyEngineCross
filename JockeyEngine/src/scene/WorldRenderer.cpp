@@ -6,32 +6,32 @@
 
 #include "WorldRenderer.h"
 
+#include "components/renderable/BillboardRenderComponent.h"
+
 namespace JE {
     void WorldRenderer::Render() {
-        if (m_cameraComponent.expired()) {
-            if (!m_cameraMissingWarned) {
-                Logger::Warn("[WorldRenderer] No camera component set for WorldRenderer");
-                m_cameraMissingWarned = true;
-            }
-            return;
-        }
-        m_renderContext.projectionMatrix = m_cameraComponent.lock()->GetProjectionMatrix();
-        m_renderContext.viewMatrix = m_cameraComponent.lock()->GetViewMatrix();
-        m_renderContext.cameraUp = m_cameraComponent.lock()->GetUp();
-        m_renderContext.cameraRight = m_cameraComponent.lock()->GetRight();
+        auto m_cameraComponent = m_world.GetComponent<ProjectionCameraComponent>(m_camera);
+        if (!m_cameraComponent) return;
+
+        m_renderContext.projectionMatrix = m_cameraComponent->GetProjectionMatrix();
+        m_renderContext.viewMatrix = m_cameraComponent->GetViewMatrix();
+        m_renderContext.cameraUp = m_cameraComponent->GetUp();
+        m_renderContext.cameraRight = m_cameraComponent->GetRight();
 
         glDisable(GL_CULL_FACE);
-
+        glEnable(GL_DEPTH_TEST);
         try {
-            for (auto& component : m_world.GetComponentMap().at(RenderableComponent::NAME)) {
-                if (!component) continue;
-                std::shared_ptr<RenderableComponent> renderableComponent = std::static_pointer_cast<RenderableComponent>(component);
-                renderableComponent->Render(m_renderContext);
+            if (m_world.GetComponentsView<BillboardRenderComponent>().empty()) return;
+            for (RenderableComponent& component : m_world.GetComponentsView<BillboardRenderComponent>()) {
+                auto* ptr = &component;
+
+
+                component.Render(m_renderContext);
             }
         }
         catch (std::out_of_range& exception) {
-            Logger::Warn("[WorldRenderer] No RenderableComponent found in the world. Implicitly creating vector");
-            m_world.GetComponentMap()[RenderableComponent::NAME] = std::vector<std::shared_ptr<IComponent>>();
+
         }
+        glEnable(GL_CULL_FACE);
     }
 } // JE

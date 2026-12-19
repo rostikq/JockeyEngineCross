@@ -27,6 +27,14 @@ namespace JE {
 
         }
 
+        IComponent(IComponent&& other) noexcept
+            : m_entityHandle(other.m_entityHandle), m_world(other.m_world) {
+        }
+
+        IComponent(const IComponent&) = delete;
+        IComponent& operator=(const IComponent&) = delete;
+        IComponent& operator=(IComponent&&) = delete;
+
         virtual ~IComponent() = default;
 
         virtual void Awake() {}

@@ -22,8 +22,6 @@ namespace JE {
         std::shared_ptr<Font> m_font;
         std::shared_ptr<Shader> m_shader;
 
-        std::weak_ptr<UITransformComponent> m_transform;
-
         struct TextVertex {
             float x, y, u, v;
         };
@@ -37,13 +35,16 @@ namespace JE {
 
         void RecalculateVao();
     public:
+        static constexpr const char* NAME = "UITextComponent";
+
+        std::string GetName() const override { return NAME; }
+
         UITextComponent(EntityHandle handle, Scene& world) : RenderableComponent(handle, world) {
             m_font = ResourceManager::GetInstance().GetResource<Font>("f_galaferra");
             m_shader = ResourceManager::GetInstance().GetResource<Shader>("s_string");
         };
 
         void Start() override {
-            m_transform = m_world.GetComponent<UITransformComponent>(m_entityHandle);
         }
 
 

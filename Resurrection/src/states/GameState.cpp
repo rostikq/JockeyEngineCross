@@ -19,13 +19,15 @@
 #include "scene/components/TransformComponent.h"
 #include "scene/components/renderable/BillboardRenderComponent.h"
 #include "scene/components/test/TestComponent.h"
+#include "scene/ui-components/UITransformComponent.h"
+#include "scene/ui-components/renderable/UITextComponent.h"
 
 
 GameState::GameState(JE::Engine &engine) : State(engine),
                                            m_world(1024),
                                            m_eventManager(m_engine.GetEventManager()),
-                                           m_server(),
-                                           m_worldRenderer(m_world){
+                                           m_worldRenderer(m_world),
+                                           m_uiRenderer(m_ui, Vector2(640, 480)){
     std::cout << "Resurrection GameState has constructed\n";
     m_eventManager.AddListener(this);
 }
@@ -158,18 +160,39 @@ void GameState::Initialize() {
 
     JE::EntityHandle cameraHandle = m_world.CreateEntity();
 
+    m_engine.GetWindowHandler().ToggleWindow(true);
+
     auto transform = m_world.CreateComponent<JE::TransformComponent>(cameraHandle);
      transform->SetLocalPosition(Vector3(0, 0, 3));
-    m_cameraTransform = transform;
-    m_worldRenderer.SetCamera(m_world.CreateComponent<JE::ProjectionCameraComponent>(cameraHandle));
+    m_world.CreateComponent<JE::ProjectionCameraComponent>(cameraHandle);
+    m_worldRenderer.SetCamera(cameraHandle);
+
+    r_m.AddResource("f_galaferra", std::make_shared<JE::Font>("resources/fonts/DejaVuSans.ttf"));
+    r_m.AddResource("t_background", JE::Texture::LoadFromFile("resources/textures/background.jpg"));
+    r_m.AddResource("t_jockey_logo", JE::Texture::LoadFromFile("resources/textures/jockey_logo.png"));
 
     JE::EntityHandle handle = m_world.CreateEntity();
+    auto transform2 = m_world.CreateComponent<JE::TransformComponent>(handle);
+    auto billboard = m_world.CreateComponent<JE::BillboardRenderComponent>(handle);
 
-    m_world.CreateComponent<JE::TestComponent>(handle);
-    auto component = m_world.CreateComponent<JE::TransformComponent>(handle);
-    m_world.CreateComponent<JE::BillboardRenderComponent>(handle);
+    auto versionHandle = m_ui.CreateEntity();
+    auto versionTransform = m_ui.CreateComponent<JE::UITransformComponent>(versionHandle);
+    auto versionText = m_ui.CreateComponent<JE::UITextComponent>(versionHandle);
+    versionText->SetText(U"Тестовая сцена. JE v0.0.17");
+    versionTransform->SetVerticalAlignment(2);
+    versionText->SetColor(Vector4(1.0f, 165.0f / 255.0f, 0.0f, 1.0f));
+    versionText->SetFontScale(0.4f);
 
-    m_server.Start(1488);
+    auto authorHandle = m_ui.CreateEntity();
+    auto authorTransform = m_ui.CreateComponent<JE::UITransformComponent>(authorHandle);
+    auto authorText = m_ui.CreateComponent<JE::UITextComponent>(authorHandle);
+    authorText->SetText(U"by Янкун Р.");
+    authorTransform->SetVerticalAlignment(2);
+    authorTransform->SetHorizontalAlignment(2);
+    authorTransform->SetPosition(Vector2(480, 0));
+    authorText->SetColor(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
+    authorText->SetFontScale(0.4f);
+
 
     State::Initialize();
     JE::Logger::Info("Resurrection GameState has initialized");
@@ -181,16 +204,14 @@ void GameState::Update(double deltaTime) {
 
     m_world.Update(deltaTime);
     m_worldRenderer.Update(deltaTime);
-
-    if (m_cameraTransform.lock()) {
-        m_cameraTransform.lock()->SetLocalPosition(
-            Vector3(std::sin(m_elapsedTime), 0, 3));
-    }
+    m_ui.Update(deltaTime);
+    m_uiRenderer.Update(deltaTime);
 
     m_elapsedTime += deltaTime;
 }
 void GameState::Render() {
     m_worldRenderer.Render();
+    m_uiRenderer.Render();
 }
 
 GameState::~GameState() {

@@ -26,6 +26,7 @@ namespace JE {
         UITransformComponent(EntityHandle handle, Scene& world) : IComponent(handle, world) {
         }
 
+
         Vector2 GetPosition() const { return m_position; }
         Vector2 GetSize() const { return m_size; }
         float GetRotation() const { return m_rotation; }

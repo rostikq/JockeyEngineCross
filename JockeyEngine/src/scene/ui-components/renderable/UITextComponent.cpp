@@ -96,7 +96,7 @@ namespace JE {
     }
 
     void UITextComponent::Render(RenderContext &context) {
-        auto transform = m_transform.lock();
+        auto transform = m_world.GetComponent<UITransformComponent>(m_entityHandle);
         if (!transform) {
             static bool alreadyWarned = false;
             if (!alreadyWarned) {

@@ -78,8 +78,6 @@ src/core/Engine.cpp
         src/scene/components/TransformComponent.cpp
         src/scene/components/TransformComponent.h
         src/misc/Serialisation.h
-        src/scene/components/TransformSystem.cpp
-        src/scene/components/TransformSystem.h
         src/scene/components/renderer/ProjectionCameraComponent.cpp
         src/scene/components/renderer/ProjectionCameraComponent.h
         src/scene/events/PositionNewEvent.h
@@ -107,6 +105,9 @@ src/core/Engine.cpp
         src/networking/packets/PacketType.h
         src/core/ByteBuffer.cpp
         src/core/ByteBuffer.h
+        src/scene/ComponentStorage.cpp
+        src/scene/ComponentStorage.h
+        src/scene/IComponentStorage.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")

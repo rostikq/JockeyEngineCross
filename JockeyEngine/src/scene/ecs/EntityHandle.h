@@ -22,5 +22,11 @@ namespace JE {
         }
 
         unsigned int GetId() const { return m_id; }
+
+        static EntityHandle Null() {
+            return {UINT32_MAX};
+        }
+
+        bool IsNull() const { return m_id == UINT32_MAX; }
     };
 } // JE
