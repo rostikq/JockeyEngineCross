@@ -17,7 +17,8 @@ int main(int argc, char **argv) {
 
     JE::Engine engine(1280, 720, "Resurrection");
 
-    while (variant != '1' && variant != '2' && variant != '3' && variant != '4') {
+    while (variant != '1' && variant != '2' && variant != '3' && variant != '4'
+        && variant != '5') {
         std::cout << "Choose variant: 1 - client, 2 - server, 3 - server-client,\n"
                      "4 - test menu" << std::endl;
         std::cin >> variant;
@@ -55,6 +56,11 @@ int main(int argc, char **argv) {
             auto testMenu = std::make_shared<TestMenu>(engine);
             engine.Init();
             engine.AddState(testMenu);
+        }
+        case '5': {
+            auto gameState = std::make_shared<GameState>(engine);
+            engine.Init();
+            engine.AddState(gameState);
         }
     }
     engine.Run();
