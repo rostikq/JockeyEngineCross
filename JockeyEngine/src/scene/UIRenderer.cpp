@@ -7,6 +7,8 @@
 #include "UIRenderer.h"
 
 #include "components/renderable/RenderableComponent.h"
+#include "ui-components/renderable/UISpriteComponent.h"
+#include "ui-components/renderable/UITextComponent.h"
 
 namespace JE {
     void UIRenderer::RecalculateProjectionMatrix() {
@@ -20,8 +22,6 @@ namespace JE {
         try {
 
 
-            auto& renderVec = m_uiScene.GetComponentMap().at("RenderableComponent");
-
             m_renderContext.projectionMatrix = m_projectionMatrix;
 
             m_renderContext.viewMatrix = glm::mat4(1.0f);
@@ -32,15 +32,16 @@ namespace JE {
 
             glDisable(GL_CULL_FACE);
 
-            for (auto& component : renderVec) {
-                if (component)
-                    std::static_pointer_cast<RenderableComponent>(component)->Render(m_renderContext);
+            for (auto& component : m_uiScene.GetComponentsView<UITextComponent>()) {
+                    component.Render(m_renderContext);
+            }
+            for (auto& component : m_uiScene.GetComponentsView<UISpriteComponent>()) {
+                component.Render(m_renderContext);
             }
             glEnable(GL_CULL_FACE);
         }
         catch (std::out_of_range) {
             Logger::Warn("[UIRenderer] No RenderableComponent found in the scene. Creating vector...");
-            m_uiScene.GetComponentMap()["RenderableComponent"] = std::vector<std::shared_ptr<IComponent>>();
         }
     }
 } // JE

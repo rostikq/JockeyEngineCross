@@ -17,7 +17,7 @@ namespace JE {
     class JE_API WorldRenderer {
     private:
         Scene& m_world;
-        std::weak_ptr<ProjectionCameraComponent> m_cameraComponent;
+        EntityHandle m_camera = EntityHandle::Null();
 
         RenderContext m_renderContext;
 
@@ -29,8 +29,8 @@ namespace JE {
 
         ~WorldRenderer() = default;
 
-        void SetCamera(const std::weak_ptr<ProjectionCameraComponent> &cameraComponent) {
-            m_cameraComponent = cameraComponent;
+        void SetCamera(const EntityHandle handle) {
+            m_camera = handle;
         }
 
         void Update(double deltaTime) {

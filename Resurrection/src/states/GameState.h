@@ -15,6 +15,7 @@
 #include "networking/ClientImpl.h"
 #include "networking/ServerImpl.h"
 #include "scene/Scene.h"
+#include "scene/UIRenderer.h"
 #include "scene/WorldRenderer.h"
 
 
@@ -27,12 +28,10 @@ private:
 
     PlayerInput m_input;
 
-    std::weak_ptr<JE::TransformComponent> m_cameraTransform;
-
     JE::Scene m_world;
+    JE::Scene m_ui;
     JE::WorldRenderer m_worldRenderer;
-
-    JE::ServerImpl m_server;
+    JE::UIRenderer m_uiRenderer;
 
 public:
     GameState(JE::Engine& engine);

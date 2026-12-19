@@ -13,21 +13,21 @@
 namespace JE {
     class Scene;
 
-    class JE_API TransformComponent : public IComponent, public std::enable_shared_from_this<TransformComponent> {
+    class JE_API TransformComponent : public IComponent {
         Vector3 m_localPosition{0};
         Quaternion m_localRotation{Vector3{0}};
         Vector3 m_localScale{1};
 
         Matrix4x4 m_worldMatrix{1};
 
-        std::weak_ptr<TransformComponent> m_parent;
-        std::vector<std::weak_ptr<TransformComponent> > m_children;
+        EntityHandle m_parent = EntityHandle::Null();
+        std::vector<EntityHandle > m_children;
 
-        bool m_isDirty = false;
+        bool m_isDirty = true;
 
-        void AddChild(std::weak_ptr<TransformComponent> pendingChild);
+        void AddChild(EntityHandle pendingChild);
 
-        void RemoveChild(std::weak_ptr<TransformComponent> removingChild);
+        void RemoveChild(EntityHandle removingChild);
 
         void ClearChildren() {
             m_children.clear();
@@ -51,11 +51,13 @@ namespace JE {
 
         void PrintTransformGraph(unsigned int level = 0) const;
 
-
-
         Vector3 GetLocalPosition() const { return m_localPosition; }
         Quaternion GetLocalRotation() const { return m_localRotation; }
         Vector3 GetLocalScale() const { return m_localScale; }
+
+        void Update(double deltaTime) override {
+            UpdateWorldMatrix();
+        }
 
 
         void UpdateWorldMatrix(bool forceUpdate = false);
@@ -70,7 +72,7 @@ namespace JE {
 
         void SetLocalScale(Vector3 scale);
 
-        void SetParent(std::weak_ptr<TransformComponent> parent);
+        void SetParent(EntityHandle parent);
 
     };
 } // JE

@@ -20,11 +20,6 @@
 namespace JE {
     class JE_API ProjectionCameraComponent : public IComponent, public IListener {
     private:
-        static constexpr const char* NAME = "ProjectionCameraComponent";
-
-        std::string GetName() const override { return NAME; }
-
-        std::weak_ptr<TransformComponent> m_transform;
 
         Matrix4x4 m_projectionMatrix{1};
         Matrix4x4 m_viewMatrix{1};
@@ -42,17 +37,17 @@ namespace JE {
         }
 
         void RecalculateViewMatrix() {
-            if (m_transform.expired()) {
+            if (!m_world.GetComponent<TransformComponent>(m_entityHandle)) {
                 Logger::Warn("[Camera] Transform is missing");
-                m_transform = m_world.GetComponent<TransformComponent>(m_entityHandle);
+                return;
             }
-            if (!m_transform.lock()) return;
+            auto m_transform = m_world.GetComponent<TransformComponent>(m_entityHandle);
             Vector3 worldPosition;
             Quaternion worldRotation;
             Vector3 worldScale;
             Vector3 skew;
             Vector4 perspective;
-            glm::decompose(m_transform.lock()->GetWorldMatrix(),
+            glm::decompose(m_transform->GetWorldMatrix(),
                 worldScale,
                 worldRotation,
                 worldPosition,
@@ -71,11 +66,16 @@ namespace JE {
 
     public:
         ProjectionCameraComponent(EntityHandle handle, Scene& world) : IComponent(handle, world) {
-            m_transform = m_world.GetComponent<TransformComponent>(handle);
             m_world.GetEventManager().AddListener(this);
             RecalculateViewMatrix();
             RecalculateProjectionMatrix();
         }
+
+        static constexpr const char* NAME = "ProjectionCameraComponent";
+
+        std::string GetName() const override { return NAME; }
+
+        ProjectionCameraComponent(ProjectionCameraComponent&& ) noexcept = default;
 
         ~ProjectionCameraComponent() override {
             m_world.GetEventManager().RemoveListener(this);
@@ -83,10 +83,6 @@ namespace JE {
 
         void Start() override {
             Logger::Info("[Camera] Scene Camera has started");
-            if (m_transform.expired()) {
-                Logger::Error("[Camera] Scene Camera has no TransformComponent");
-                m_transform = m_world.GetComponent<TransformComponent>(m_entityHandle);
-            }
             RecalculateViewMatrix();
             RecalculateProjectionMatrix();
 
