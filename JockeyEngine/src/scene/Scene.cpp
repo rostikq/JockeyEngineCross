@@ -17,21 +17,18 @@ namespace JE {
 
     void Scene::RemoveEntity(EntityHandle handle) {
         for (auto& componentVec : m_components) {
-            if (componentVec.second.size() > handle.GetId()) {
-                componentVec.second.at(handle.GetId()) = nullptr;
-            }
+            componentVec.second->DestroyComponent(handle);
         }
         std::erase(m_entities, handle);
     }
 
     void Scene::Update(double deltaTime) {
-        m_transformSystem.Update(deltaTime);
         m_eventManager.DispatchAllEvents();
         for (auto& componentVec : m_components) {
-            for (const auto& component : componentVec.second) {
-                if (!component) continue;
-                if (!component->IsStarted())
-                    component->Start();
+            auto size = componentVec.second->GetComponentsSize();
+            for (int i = 0; i < size; i++) {
+                auto component = componentVec.second->GetComponent(i);
+                if (!component->IsStarted()) component->Start();
                 component->Update(deltaTime);
             }
         }
