@@ -10,6 +10,10 @@
 #include <JEngineDLL.h>
 #include "EntityHandle.h"
 
+#define DEFINE_COMPONENT_NAME(name) \
+    static constexpr const char* NAME = name; \
+    std::string GetName() const override { return NAME; }
+
 namespace JE {
     class Scene;
 
@@ -42,7 +46,6 @@ namespace JE {
             m_isStarted = true;
         }
         virtual void Update(double deltaTime) {}
-        virtual void Render() {}
 
         bool IsStarted() const { return m_isStarted; }
 
