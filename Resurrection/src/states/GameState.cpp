@@ -222,7 +222,7 @@ void GameState::Initialize() {
     auto versionHandle = m_ui.CreateEntity();
     auto versionTransform = m_ui.CreateComponent<JE::UITransformComponent>(versionHandle);
     auto versionText = m_ui.CreateComponent<JE::UITextComponent>(versionHandle);
-    versionText->SetText(U"Тестовая сцена. JE v0.0.17");
+    versionText->SetText(U"Тестова сцена. Слава Україні! JE v0.0.18");
     versionTransform->SetVerticalAlignment(2);
     versionText->SetColor(Vector4(1.0f, 165.0f / 255.0f, 0.0f, 1.0f));
     versionText->SetFontScale(0.4f);

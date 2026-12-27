@@ -57,7 +57,7 @@ namespace JE {
         ranges[0].chardata_for_range = m_asciiChars.data();
         ranges[1].font_size = fontSize;
         ranges[1].first_unicode_codepoint_in_range = 0x0410;
-        ranges[1].num_chars = 64;
+        ranges[1].num_chars = 146;
         ranges[1].chardata_for_range = m_cyrillicChars.data();
 
         int ok = stbtt_PackFontRanges(&ctx, font.data(), 0, ranges, 2);

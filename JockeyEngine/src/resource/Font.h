@@ -21,7 +21,7 @@ namespace JE {
         std::array<stbtt_bakedchar, 96> m_bakedchars;
 
         std::array<stbtt_packedchar, 96> m_asciiChars{};
-        std::array<stbtt_packedchar, 64> m_cyrillicChars{};
+        std::array<stbtt_packedchar, 146> m_cyrillicChars{};
 
         unsigned int m_textureId = 0;
 
@@ -43,7 +43,7 @@ namespace JE {
         }
 
         std::array<stbtt_packedchar, 96>& GetAsciiChars() { return m_asciiChars; }
-        std::array<stbtt_packedchar, 64>& GetCyrillicChars() { return m_cyrillicChars; }
+        std::array<stbtt_packedchar, 146>& GetCyrillicChars() { return m_cyrillicChars; }
 
         std::array<stbtt_bakedchar, 96>& GetBakedChars(){ return m_bakedchars; };
 

@@ -42,7 +42,7 @@ namespace JE {
                 packedCharArr = m_font->GetAsciiChars().data();
                 cp = c - 32;
             }
-            else if (c >= 0x0410 && c < 0x0410 + 64) {
+            else if (c >= 0x0410 && c < 0x0410 + 146) {
                 packedCharArr = m_font->GetCyrillicChars().data();
                 cp = c - 0x0410;
             }
