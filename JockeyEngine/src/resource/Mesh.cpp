@@ -40,22 +40,6 @@ namespace JE {
         auto m_shader = context.shader;
         if (m_shader == nullptr) return;
 
-
-        glBindVertexArray(vao);
-        m_shader->Use();
-        m_shader->SetUniformInt("uTexture", 0);
-        m_shader->SetUniformInt("uNormalMap", 1);
-        m_shader->SetUniformInt("uShadowMap", 16);
-        m_shader->SetUniformInt("uCubemap", 3);
-
-        m_shader->SetUniformFloat("uTime", context.time);
-
-        m_shader->SetUniformMat4x4("uProjectionMtx", context.projectionMatrix);
-        m_shader->SetUniformMat4x4("uViewMtx", context.viewMatrix);
-        m_shader->SetUniformMat4x4("uModelMtx", context.modelMatrix);
-        m_shader->SetUniformMat4x4("uLightSpaceMtx", context.lightMatrix);
-        m_shader->SetUniformVec3("uCameraPosition", context.cameraPosition);
-
         if (m_texture.contains("diffuse")) m_texture["diffuse"]->Use(0);
         if (m_texture.contains("normalmap")) {
             m_texture["normalmap"]->Use(1);
@@ -65,12 +49,7 @@ namespace JE {
             m_shader->SetUniformInt("uUseNormalMap", 0);
         }
 
-        glActiveTexture(GL_TEXTURE16);
-        glBindTexture(GL_TEXTURE_2D, context.shadowmapId);
-        glActiveTexture(GL_TEXTURE3);
-        glBindTexture(GL_TEXTURE_CUBE_MAP, context.cubemapId);
-
-
+        glBindVertexArray(vao);
 
 
         glDrawElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, nullptr);
