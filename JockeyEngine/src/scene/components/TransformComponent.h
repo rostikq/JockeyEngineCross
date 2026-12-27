@@ -34,12 +34,11 @@ namespace JE {
         }
 
         Matrix4x4 GetLocalMatrix() const {
-            Matrix4x4 mtx{1};
-            mtx = glm::scale(mtx, m_localScale);
-            mtx = glm::translate(mtx, m_localPosition);
-            mtx = toMat4(m_localRotation) * mtx;
+            Matrix4x4 translation = glm::translate(Matrix4x4(1.0f), m_localPosition);
+            Matrix4x4 rotation    = toMat4(m_localRotation);
+            Matrix4x4 scale       = glm::scale(Matrix4x4(1.0f), m_localScale);
 
-            return mtx;
+            return translation * rotation * scale;
         }
 
     public:
@@ -57,6 +56,13 @@ namespace JE {
 
         void Update(double deltaTime) override {
             UpdateWorldMatrix();
+        }
+
+        void LookAt(Vector3 target) {
+            Vector3 dir =  target - m_localPosition;
+            dir = glm::normalize(dir);
+            Quaternion rotation = glm::quatLookAt(dir, Vector3(0, 1, 0));
+            SetLocalRotation(rotation);
         }
 
 
