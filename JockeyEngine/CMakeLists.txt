@@ -108,6 +108,10 @@ src/core/Engine.cpp
         src/scene/ComponentStorage.cpp
         src/scene/ComponentStorage.h
         src/scene/IComponentStorage.h
+        src/scene/components/renderable/ModelRenderComponent.cpp
+        src/scene/components/renderable/ModelRenderComponent.h
+        src/scene/components/GlobalLightComponent.cpp
+        src/scene/components/GlobalLightComponent.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")

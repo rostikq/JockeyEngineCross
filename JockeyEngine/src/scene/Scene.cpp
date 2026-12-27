@@ -25,12 +25,7 @@ namespace JE {
     void Scene::Update(double deltaTime) {
         m_eventManager.DispatchAllEvents();
         for (auto& componentVec : m_components) {
-            auto size = componentVec.second->GetComponentsSize();
-            for (int i = 0; i < size; i++) {
-                auto component = componentVec.second->GetComponent(i);
-                if (!component->IsStarted()) component->Start();
-                component->Update(deltaTime);
-            }
+            componentVec.second->Update(deltaTime);
         }
     }
 } // JE

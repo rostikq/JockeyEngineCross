@@ -70,16 +70,16 @@ namespace JE {
         m_localRotation = rotation;
         m_isDirty = true;
         UpdateWorldMatrix();
+
+        auto event = std::make_shared<RotationNewEvent>();
+        event->author = m_entityHandle;
+        event->rotation = m_localRotation;
+        m_world.GetEventManager().PendEvent(event);
     }
 
     void TransformComponent::SetLocalRotation(Vector3 rotation) {
         Quaternion quat{rotation};
         SetLocalRotation(quat);
-
-        auto event = std::make_shared<RotationNewEvent>();
-        event->author = m_entityHandle;
-        event->rotation = m_localPosition;
-        m_world.GetEventManager().PendEvent(event);
     }
 
     void TransformComponent::SetLocalScale(Vector3 scale) {

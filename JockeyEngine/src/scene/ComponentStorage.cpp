@@ -6,8 +6,10 @@
 
 #include "ComponentStorage.h"
 
+#include "components/GlobalLightComponent.h"
 #include "components/TransformComponent.h"
 #include "components/renderable/BillboardRenderComponent.h"
+#include "components/renderable/ModelRenderComponent.h"
 #include "components/renderer/ProjectionCameraComponent.h"
 #include "ui-components/renderable/UISpriteComponent.h"
 #include "ui-components/renderable/UITextComponent.h"
@@ -20,4 +22,6 @@ namespace JE {
     template class JE_API JE::ComponentStorage<JE::UITextComponent>;
     template class JE_API JE::ComponentStorage<JE::UISpriteComponent>;
     template class JE_API JE::ComponentStorage<JE::ProjectionCameraComponent>;
+    template class JE_API JE::ComponentStorage<JE::ModelRenderComponent>;
+    template class JE_API ComponentStorage<JE::GlobalLightComponent>;
 } // JE

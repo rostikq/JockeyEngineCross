@@ -22,6 +22,12 @@ namespace JE {
         Vector3 cameraPosition{0};
         Vector3 cameraRight{0};
         Vector3 cameraUp{0};
+
+        Vector3 globalLightDirection{-0.5f, -1.0f, -0.3f};
+        Vector3 globalLightColor{1};
+        float globalLightIntensity = 1;
+        Vector3 ambientColor{0.3843, 0.4118, 0.5961};
+
         std::shared_ptr<Shader> shader;
         float time = 0;
         bool shaderLock = false;

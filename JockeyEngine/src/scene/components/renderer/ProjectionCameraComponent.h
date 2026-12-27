@@ -27,7 +27,7 @@ namespace JE {
         Vector3 m_up{0, 1, 0};
         Vector3 m_right{1, 0, 0};
 
-        float m_fov = 90.0f;
+        float m_fov = 3.14f/4;
         float m_aspectRatio = 4.0f / 3.0f;
         float m_nearPlane = 0.1f;
         float m_farPlane = 100.0f;
@@ -71,9 +71,7 @@ namespace JE {
             RecalculateProjectionMatrix();
         }
 
-        static constexpr const char* NAME = "ProjectionCameraComponent";
-
-        std::string GetName() const override { return NAME; }
+        DEFINE_COMPONENT_NAME("ProjectionCameraComponent");
 
         ProjectionCameraComponent(ProjectionCameraComponent&& ) noexcept = default;
 

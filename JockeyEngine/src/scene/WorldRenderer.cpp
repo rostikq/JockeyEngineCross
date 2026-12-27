@@ -6,7 +6,9 @@
 
 #include "WorldRenderer.h"
 
+#include "components/GlobalLightComponent.h"
 #include "components/renderable/BillboardRenderComponent.h"
+#include "components/renderable/ModelRenderComponent.h"
 
 namespace JE {
     void WorldRenderer::Render() {
@@ -18,20 +20,31 @@ namespace JE {
         m_renderContext.cameraUp = m_cameraComponent->GetUp();
         m_renderContext.cameraRight = m_cameraComponent->GetRight();
 
-        glDisable(GL_CULL_FACE);
         glEnable(GL_DEPTH_TEST);
         try {
-            if (m_world.GetComponentsView<BillboardRenderComponent>().empty()) return;
-            for (RenderableComponent& component : m_world.GetComponentsView<BillboardRenderComponent>()) {
-                auto* ptr = &component;
+            if (!m_world.GetComponentsView<GlobalLightComponent>().empty()) {
+                GlobalLightComponent& light = m_world.GetComponentsView<GlobalLightComponent>().front();
+                m_renderContext.globalLightIntensity = light.GetIntensity();
+                m_renderContext.globalLightDirection = light.GetDirection();
+                m_renderContext.globalLightColor = light.GetColor();
+                m_renderContext.ambientColor = light.GetAmbientColor();
+            }
 
-
-                component.Render(m_renderContext);
+            if (!m_world.GetComponentsView<BillboardRenderComponent>().empty()) {
+                for (RenderableComponent& component : m_world.GetComponentsView<BillboardRenderComponent>()) {
+                    glDisable(GL_CULL_FACE);
+                    component.Render(m_renderContext);
+                    glEnable(GL_CULL_FACE);
+                }
+            }
+            if (!m_world.GetComponentsView<ModelRenderComponent>().empty()) {
+                for (RenderableComponent& component : m_world.GetComponentsView<ModelRenderComponent>()) {
+                    component.Render(m_renderContext);
+                }
             }
         }
         catch (std::out_of_range& exception) {
 
         }
-        glEnable(GL_CULL_FACE);
     }
 } // JE

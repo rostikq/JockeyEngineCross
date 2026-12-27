@@ -74,6 +74,13 @@ namespace JE {
             );
             m_components.pop_back();
         }
+
+        void Update(double deltaTime) override {
+            for (auto& component : m_components) {
+                component.Update(deltaTime);
+            }
+        }
+
         T* Get(EntityHandle handle) {
             if (m_sparse.size() < handle.GetId()
                 || m_sparse[handle.GetId()] == no_component) return nullptr;
