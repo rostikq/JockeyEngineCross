@@ -16,8 +16,10 @@
 #include "resource/Texture.h"
 #include "resource/Model.h"
 #include "resource/SkinnedModel.h"
+#include "scene/components/GlobalLightComponent.h"
 #include "scene/components/TransformComponent.h"
 #include "scene/components/renderable/BillboardRenderComponent.h"
+#include "scene/components/renderable/ModelRenderComponent.h"
 #include "scene/components/test/TestComponent.h"
 #include "scene/ui-components/UITransformComponent.h"
 #include "scene/ui-components/renderable/UITextComponent.h"
@@ -167,13 +169,55 @@ void GameState::Initialize() {
     m_world.CreateComponent<JE::ProjectionCameraComponent>(cameraHandle);
     m_worldRenderer.SetCamera(cameraHandle);
 
+    m_camera = cameraHandle;
+
     r_m.AddResource("f_galaferra", std::make_shared<JE::Font>("resources/fonts/DejaVuSans.ttf"));
     r_m.AddResource("t_background", JE::Texture::LoadFromFile("resources/textures/background.jpg"));
     r_m.AddResource("t_jockey_logo", JE::Texture::LoadFromFile("resources/textures/jockey_logo.png"));
 
+    r_m.AddResource("m_rem", JE::Model::LoadFromFile("resources/models/monkey.fbx"));
+    r_m.AddResource("t_rem", JE::Texture::LoadFromFile("resources/textures/cobblestone.jpg"));
+    r_m.GetResource<JE::Model>("m_rem")->SetTextureForAllMeshes(r_m.GetResource<JE::Texture>("t_rem"));
+
+    {
+        JE::EntityHandle handle = m_world.CreateEntity();
+        auto globalLightComponent = m_world.CreateComponent<JE::GlobalLightComponent>(handle);
+        globalLightComponent->SetIntensity(1);
+        globalLightComponent->SetColor(Vector3(1, 1, 1));
+
+        globalLightComponent->SetDirection(Vector3(-1, -1, -1));
+    }
+
     JE::EntityHandle handle = m_world.CreateEntity();
     auto transform2 = m_world.CreateComponent<JE::TransformComponent>(handle);
-    auto billboard = m_world.CreateComponent<JE::BillboardRenderComponent>(handle);
+    auto modelRender = m_world.CreateComponent<JE::ModelRenderComponent>(handle);
+    modelRender->SetShader(r_m.GetResource<JE::Shader>("default_lit"));
+    modelRender->SetModel(r_m.GetResource<JE::Model>("m_rem"));
+    transform2->SetLocalScale(Vector3(0.01f));
+    transform2->SetLocalRotation(Vector3(3.14f, 0, 0));
+    transform2->SetLocalPosition(Vector3(0, 0, 0));
+
+    JE::EntityHandle handle2 = m_world.CreateEntity();
+    auto transform3 = m_world.CreateComponent<JE::TransformComponent>(handle2);
+    auto modelRender2 = m_world.CreateComponent<JE::ModelRenderComponent>(handle2);
+    modelRender2->SetShader(r_m.GetResource<JE::Shader>("default_lit"));
+    modelRender2->SetModel(r_m.GetResource<JE::Model>("m_rem"));
+    transform3->SetLocalScale(Vector3(0.01f));
+    transform3->SetLocalRotation(Vector3(3.14f, 0, 0));
+    transform3->SetLocalPosition(Vector3(-2.50f, 0, 0));
+    modelRender2->SetColor(Vector3(0.0f, 1.0f, 0.0f));
+
+    JE::EntityHandle handle3 = m_world.CreateEntity();
+    auto transform4 = m_world.CreateComponent<JE::TransformComponent>(handle3);
+    auto modelRender3 = m_world.CreateComponent<JE::ModelRenderComponent>(handle3);
+    modelRender3->SetShader(r_m.GetResource<JE::Shader>("default_lit"));
+    modelRender3->SetModel(r_m.GetResource<JE::Model>("m_rem"));
+    transform4->SetLocalScale(Vector3(0.01f));
+    transform4->SetLocalRotation(Vector3(3.14f, 0, 0));
+    transform4->SetLocalPosition(Vector3(2.5f, 0, 0));
+    modelRender3->SetColor(Vector3(0.0f, 0.0f, 1.0f));
+
+    objRotation = handle;
 
     auto versionHandle = m_ui.CreateEntity();
     auto versionTransform = m_ui.CreateComponent<JE::UITransformComponent>(versionHandle);
@@ -182,16 +226,6 @@ void GameState::Initialize() {
     versionTransform->SetVerticalAlignment(2);
     versionText->SetColor(Vector4(1.0f, 165.0f / 255.0f, 0.0f, 1.0f));
     versionText->SetFontScale(0.4f);
-
-    auto authorHandle = m_ui.CreateEntity();
-    auto authorTransform = m_ui.CreateComponent<JE::UITransformComponent>(authorHandle);
-    auto authorText = m_ui.CreateComponent<JE::UITextComponent>(authorHandle);
-    authorText->SetText(U"by Янкун Р.");
-    authorTransform->SetVerticalAlignment(2);
-    authorTransform->SetHorizontalAlignment(2);
-    authorTransform->SetPosition(Vector2(480, 0));
-    authorText->SetColor(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
-    authorText->SetFontScale(0.4f);
 
 
     State::Initialize();
@@ -202,6 +236,12 @@ void GameState::Update(double deltaTime) {
     m_input.mouseInput = Vector2(0);
     //m_world.GetEntity(1).lock()->Move(Vector3(-deltaTime* 0.5,0,0));
 
+    //m_world.GetComponent<JE::TransformComponent>(objRotation)->SetLocalRotation(Vector3(3.14f, m_elapsedTime, 0));
+
+    m_world.GetComponent<JE::TransformComponent>(m_camera)->SetLocalPosition(
+        Vector3(std::sin(m_elapsedTime) * 10, 0, std::cos(m_elapsedTime) * 10));
+    m_world.GetComponent<JE::TransformComponent>(m_camera)->SetLocalRotation(
+        Vector3(0, m_elapsedTime, 0));
     m_world.Update(deltaTime);
     m_worldRenderer.Update(deltaTime);
     m_ui.Update(deltaTime);
