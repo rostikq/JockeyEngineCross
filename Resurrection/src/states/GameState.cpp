@@ -225,7 +225,7 @@ r_m.AddResource("t_hajime", JE::Texture::LoadFromFile("resources/textures/hajime
         auto modelRender2 = m_world.CreateComponent<JE::BillboardRenderComponent>(handle2);
         modelRender2->SetTexture(r_m.GetResource<JE::Texture>("t_hajime"));
         transform3->SetLocalPosition(Vector3(0.f, 0.7f, 0.f));
-        modelRender2->SetScale(Vector2(0.6f, 1.2f));
+        modelRender2->SetScale(Vector2(0.5f, 1.2f));
 
     }
 
