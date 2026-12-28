@@ -9,6 +9,7 @@
 namespace JE {
     void BillboardRenderComponent::Render(RenderContext &context) {
         auto m_transform = m_world.GetComponent<TransformComponent>(m_entityHandle);
+        if (!m_transform) return;
 
         if (!m_shader) {
             static bool alreadyWarned = false;
@@ -32,7 +33,8 @@ namespace JE {
         m_shader->Use();
         m_shader->SetUniformMat4x4("uProjectionMtx", context.projectionMatrix);
         m_shader->SetUniformMat4x4("uViewMtx", context.viewMatrix);
-        m_shader->SetUniformVec3("uCenterPosition", m_transform->GetWorldMatrix()[3]);
+        m_shader->SetUniformVec3("uCenterPosition", m_transform->GetPosition());
+        m_shader->SetUniformVec2("uBillboardScale", m_scale);
         m_shader->SetUniformVec3("uCameraRight", context.cameraRight);
         m_shader->SetUniformVec3("uCameraUp", context.cameraUp);
 

@@ -17,6 +17,8 @@ namespace JE {
     private:
         unsigned int m_vao = 0;
 
+        Vector2 m_scale{1, 1};
+
 
         std::shared_ptr<Shader> m_shader = ResourceManager::GetInstance().GetResource<Shader>("default_billboard");
         std::shared_ptr<Texture> m_texture = ResourceManager::GetInstance().GetResource<Texture>("t_placeholder_sprite");
@@ -33,5 +35,7 @@ namespace JE {
         void SetTexture(const std::shared_ptr<Texture>& texture) { m_texture = texture; }
 
         void Render(RenderContext &context) override;
+        void SetScale(Vector2 scale) { m_scale = scale; }
+        Vector2 GetScale() const { return m_scale; }
     };
 } // JE
