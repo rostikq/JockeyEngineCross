@@ -176,14 +176,33 @@ void GameState::Initialize() {
     r_m.AddResource("t_jockey_logo", JE::Texture::LoadFromFile("resources/textures/jockey_logo.png"));
 
     r_m.AddResource("m_rem", JE::Model::LoadFromFile("resources/models/monkey.fbx"));
-    r_m.AddResource("t_rem", JE::Texture::LoadFromFile("resources/textures/cobblestone.jpg"));
+    r_m.AddResource("m_room", JE::Model::LoadFromFile("resources/models/test_room.fbx"));
+
+
+    r_m.AddResource("t_floor", JE::Texture::LoadFromFile("resources/textures/floor.png"));
+    r_m.AddResource("t_walls", JE::Texture::LoadFromFile("resources/textures/conretewall01.png"));
+    r_m.AddResource("t_door", JE::Texture::LoadFromFile("resources/textures/door.png"));
+
+    r_m.AddResource("t_lamp", JE::Texture::LoadFromFile("resources/textures/lamp01.png"));
+
+    r_m.AddResource("t_cycle", JE::Texture::LoadFromFile("resources/textures/cycle.png"));
+r_m.AddResource("t_hajime", JE::Texture::LoadFromFile("resources/textures/hajime hiyata.png"));
+
+
     r_m.GetResource<JE::Model>("m_rem")->SetTextureForAllMeshes(r_m.GetResource<JE::Texture>("t_rem"));
+
+    r_m.GetResource<JE::Model>("m_room")->SetTextureForAllMeshes(r_m.GetResource<JE::Texture>("t_floor"));
+    r_m.GetResource<JE::Model>("m_room")->SetTextureForMesh(r_m.GetResource<JE::Texture>("t_walls"), "walls");
+    r_m.GetResource<JE::Model>("m_room")->SetTextureForMesh(r_m.GetResource<JE::Texture>("t_door"), "doors");
+    r_m.GetResource<JE::Model>("m_room")->SetTextureForMesh(r_m.GetResource<JE::Texture>("t_lamp"), "lamp");
+    r_m.GetResource<JE::Model>("m_room")->SetTextureForMesh(r_m.GetResource<JE::Texture>("t_cycle"), "cycle");
 
     {
         JE::EntityHandle handle = m_world.CreateEntity();
         auto globalLightComponent = m_world.CreateComponent<JE::GlobalLightComponent>(handle);
-        globalLightComponent->SetIntensity(1);
+        globalLightComponent->SetIntensity(0.2);
         globalLightComponent->SetColor(Vector3(1, 1, 1));
+        globalLightComponent->SetAmbientColor(Vector3(0.01, 0.01, 0.01));
 
         globalLightComponent->SetDirection(Vector3(-1, -1, -1));
     }
@@ -192,32 +211,23 @@ void GameState::Initialize() {
     auto transform2 = m_world.CreateComponent<JE::TransformComponent>(handle);
     auto modelRender = m_world.CreateComponent<JE::ModelRenderComponent>(handle);
     modelRender->SetShader(r_m.GetResource<JE::Shader>("default_lit"));
-    modelRender->SetModel(r_m.GetResource<JE::Model>("m_rem"));
+    modelRender->SetModel(r_m.GetResource<JE::Model>("m_room"));
     transform2->SetLocalScale(Vector3(0.01f));
     transform2->SetLocalRotation(Vector3(3.14f, 0, 0));
     transform2->SetLocalPosition(Vector3(0, 0, 0));
 
-    JE::EntityHandle handle2 = m_world.CreateEntity();
-    auto transform3 = m_world.CreateComponent<JE::TransformComponent>(handle2);
-    auto modelRender2 = m_world.CreateComponent<JE::ModelRenderComponent>(handle2);
-    modelRender2->SetShader(r_m.GetResource<JE::Shader>("default_lit"));
-    modelRender2->SetModel(r_m.GetResource<JE::Model>("m_rem"));
-    transform3->SetLocalScale(Vector3(0.01f));
-    transform3->SetLocalRotation(Vector3(3.14f, 0, 0));
-    transform3->SetLocalPosition(Vector3(-2.50f, 0, 0));
-    modelRender2->SetColor(Vector3(0.0f, 1.0f, 0.0f));
-
-    JE::EntityHandle handle3 = m_world.CreateEntity();
-    auto transform4 = m_world.CreateComponent<JE::TransformComponent>(handle3);
-    auto modelRender3 = m_world.CreateComponent<JE::ModelRenderComponent>(handle3);
-    modelRender3->SetShader(r_m.GetResource<JE::Shader>("default_lit"));
-    modelRender3->SetModel(r_m.GetResource<JE::Model>("m_rem"));
-    transform4->SetLocalScale(Vector3(0.01f));
-    transform4->SetLocalRotation(Vector3(3.14f, 0, 0));
-    transform4->SetLocalPosition(Vector3(2.5f, 0, 0));
-    modelRender3->SetColor(Vector3(0.0f, 0.0f, 1.0f));
 
     objRotation = handle;
+
+    {
+        JE::EntityHandle handle2 = m_world.CreateEntity();
+        auto transform3 = m_world.CreateComponent<JE::TransformComponent>(handle2);
+        auto modelRender2 = m_world.CreateComponent<JE::BillboardRenderComponent>(handle2);
+        modelRender2->SetTexture(r_m.GetResource<JE::Texture>("t_hajime"));
+        transform3->SetLocalPosition(Vector3(0.f, 0.7f, 0.f));
+        modelRender2->SetScale(Vector2(0.6f, 1.2f));
+
+    }
 
     auto versionHandle = m_ui.CreateEntity();
     auto versionTransform = m_ui.CreateComponent<JE::UITransformComponent>(versionHandle);
@@ -225,7 +235,7 @@ void GameState::Initialize() {
     versionText->SetText(U"Тестова сцена. Слава Україні! JE v0.0.18");
     versionTransform->SetVerticalAlignment(2);
     versionText->SetColor(Vector4(1.0f, 165.0f / 255.0f, 0.0f, 1.0f));
-    versionText->SetFontScale(0.4f);
+    versionText->SetFontScale(0.7f);
 
 
     State::Initialize();
@@ -239,7 +249,7 @@ void GameState::Update(double deltaTime) {
     //m_world.GetComponent<JE::TransformComponent>(objRotation)->SetLocalRotation(Vector3(3.14f, m_elapsedTime, 0));
 
     m_world.GetComponent<JE::TransformComponent>(m_camera)->SetLocalPosition(
-        Vector3(std::sin(m_elapsedTime) * 10, 0, std::cos(m_elapsedTime) * 10));
+        Vector3(std::sin(m_elapsedTime) * 5, 1, std::cos(m_elapsedTime) * 5));
     m_world.GetComponent<JE::TransformComponent>(m_camera)->SetLocalRotation(
         Vector3(0, m_elapsedTime, 0));
     m_world.Update(deltaTime);
