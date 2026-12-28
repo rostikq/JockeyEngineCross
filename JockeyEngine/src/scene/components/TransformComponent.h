@@ -18,6 +18,10 @@ namespace JE {
         Quaternion m_localRotation{Vector3{0}};
         Vector3 m_localScale{1};
 
+        Vector3 m_position{0};
+        Quaternion m_rotation{Vector3{0}};
+        Vector3 m_scale{1};
+
         Matrix4x4 m_worldMatrix{1};
 
         EntityHandle m_parent = EntityHandle::Null();
@@ -40,6 +44,8 @@ namespace JE {
 
             return translation * rotation * scale;
         }
+
+        void RecalculateWorldTransform();
 
     public:
         static constexpr const char* NAME = "TransformComponent";
@@ -79,6 +85,10 @@ namespace JE {
         void SetLocalScale(Vector3 scale);
 
         void SetParent(EntityHandle parent);
+
+        Vector3 GetPosition() const;
+        Quaternion GetRotation() const;
+        Vector3 GetScale() const;
 
     };
 } // JE

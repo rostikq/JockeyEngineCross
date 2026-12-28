@@ -7,6 +7,7 @@
 #include "TransformComponent.h"
 
 #include "core/Logger.h"
+#include "glm/gtx/matrix_decompose.hpp"
 #include "scene/Scene.h"
 
 namespace JE {
@@ -18,6 +19,13 @@ namespace JE {
 
     void TransformComponent::RemoveChild(EntityHandle removingChild) {
         std::erase(m_children, removingChild);
+    }
+
+    void TransformComponent::RecalculateWorldTransform() {
+        Vector3 skew;
+        Vector4 perspective;
+        glm::decompose(m_worldMatrix, m_scale, m_rotation, m_position,
+            skew, perspective);
     }
 
     void TransformComponent::PrintTransformGraph(unsigned int level) const {
@@ -42,6 +50,8 @@ namespace JE {
         else {
             m_worldMatrix = GetLocalMatrix();
         }
+        RecalculateWorldTransform();
+
         if (m_children.empty()) return;
 
         for (auto& child : m_children) {
@@ -91,5 +101,17 @@ namespace JE {
 
     void TransformComponent::SetParent(EntityHandle parent) {
         m_parent = parent;
+    }
+
+    Vector3 TransformComponent::GetPosition() const {
+        return m_position;
+    }
+
+    Quaternion TransformComponent::GetRotation() const {
+        return m_rotation;
+    }
+
+    Vector3 TransformComponent::GetScale() const {
+        return m_scale;
     }
 } // JE
