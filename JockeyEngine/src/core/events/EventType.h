@@ -21,5 +21,6 @@ namespace JE {
         POSITION_NEW_EVENT,
         ROTATION_NEW_EVENT,
         SCALE_NEW_EVENT,
+        TRANSFORM_MATRIX_CHANGE_EVENT,
     };
 } // JE

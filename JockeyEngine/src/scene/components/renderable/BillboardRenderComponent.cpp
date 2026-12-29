@@ -37,6 +37,18 @@ namespace JE {
         m_shader->SetUniformVec2("uBillboardScale", m_scale);
         m_shader->SetUniformVec3("uCameraRight", context.cameraRight);
         m_shader->SetUniformVec3("uCameraUp", context.cameraUp);
+        m_shader->SetUniformFloat("uTime", context.time);
+        m_shader->SetUniformVec3("uGlobalLightDirection", context.globalLightDirection);
+        m_shader->SetUniformVec3("uGlobalLightColor", context.globalLightColor);
+        m_shader->SetUniformFloat("uGlobalLightIntensity", context.globalLightIntensity);
+        m_shader->SetUniformVec3("uAmbientColor", context.ambientColor);
+
+        for (int i = 0; i < 8; i++) {
+            m_shader->SetUniformVec4("uPointLights[" + std::to_string(i) + "].positionAndDistance",
+                context.pointLightData[i].positionAndDistance);
+            m_shader->SetUniformVec4("uPointLights[" + std::to_string(i) + "].colorAndIntensity",
+                context.pointLightData[i].colorAndIntensity);
+        }
 
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, m_texture->GetId());
