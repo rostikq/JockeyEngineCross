@@ -24,4 +24,5 @@ namespace JE {
     template class JE_API JE::ComponentStorage<JE::ProjectionCameraComponent>;
     template class JE_API JE::ComponentStorage<JE::ModelRenderComponent>;
     template class JE_API ComponentStorage<JE::GlobalLightComponent>;
+    template class JE_API ComponentStorage<JE::PointLight>;
 } // JE
