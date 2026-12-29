@@ -44,6 +44,9 @@ namespace JE::Default {
         ResourceManager::GetInstance().AddResource("default_unlit",
             Shader::LoadFromFile("resources/shaders/default_unlit_vert.glsl",
                 "resources/shaders/default_unlit_frag.glsl"));
+        ResourceManager::GetInstance().AddResource("default_skybox_shader",
+            Shader::LoadFromFile("resources/shaders/default_skybox_vert.glsl",
+                "resources/shaders/default_skybox_frag.glsl"));
         ResourceManager::GetInstance().AddResource("default_billboard",
             Shader::LoadFromFile("resources/shaders/default_billboard_vert.glsl",
                 "resources/shaders/default_billboard_frag.glsl"));
