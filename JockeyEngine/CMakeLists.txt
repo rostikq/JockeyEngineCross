@@ -116,6 +116,8 @@ src/core/Engine.cpp
         src/scene/components/lighting/PointLight.h
         src/scene/events/TransformMatrixChangeEvent.h
         src/scene/events/TransformMatrixChangeEvent.h
+        src/scene/components/Skybox.cpp
+        src/scene/components/Skybox.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")

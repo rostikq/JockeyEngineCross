@@ -7,6 +7,7 @@
 #include "ComponentStorage.h"
 
 #include "components/GlobalLightComponent.h"
+#include "components/Skybox.h"
 #include "components/TransformComponent.h"
 #include "components/renderable/BillboardRenderComponent.h"
 #include "components/renderable/ModelRenderComponent.h"
@@ -25,4 +26,5 @@ namespace JE {
     template class JE_API JE::ComponentStorage<JE::ModelRenderComponent>;
     template class JE_API ComponentStorage<JE::GlobalLightComponent>;
     template class JE_API ComponentStorage<JE::PointLight>;
+    template class JE_API ComponentStorage<JE::Skybox>;
 } // JE
