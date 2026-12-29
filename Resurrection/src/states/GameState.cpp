@@ -17,6 +17,7 @@
 #include "resource/Model.h"
 #include "resource/SkinnedModel.h"
 #include "scene/components/GlobalLightComponent.h"
+#include "scene/components/Skybox.h"
 #include "scene/components/TransformComponent.h"
 #include "scene/components/lighting/PointLight.h"
 #include "scene/components/renderable/BillboardRenderComponent.h"
@@ -189,6 +190,13 @@ void GameState::Initialize() {
     r_m.AddResource("t_cycle", JE::Texture::LoadFromFile("resources/textures/cycle.png"));
 r_m.AddResource("t_hajime", JE::Texture::LoadFromFile("resources/textures/hajime hiyata.png"));
 
+    r_m.AddResource("t_skybox", JE::Texture::LoadCubemapFromFile(std::vector<std::string> {
+    "resources/textures/cubemaps/skybox2/right.jpg",
+    "resources/textures/cubemaps/skybox2/left.jpg",
+    "resources/textures/cubemaps/skybox2/up.jpg",
+    "resources/textures/cubemaps/skybox2/bottom.jpg",
+    "resources/textures/cubemaps/skybox2/front.jpg",
+    "resources/textures/cubemaps/skybox2/back.jpg"}, false));
 
     r_m.GetResource<JE::Model>("m_rem")->SetTextureForAllMeshes(r_m.GetResource<JE::Texture>("t_rem"));
 
@@ -208,6 +216,12 @@ r_m.AddResource("t_hajime", JE::Texture::LoadFromFile("resources/textures/hajime
         globalLightComponent->SetAmbientColor(Vector3(0.01, 0.01, 0.01));
 
         globalLightComponent->SetDirection(Vector3(-1, -1, -1));
+    }
+
+    {
+        JE::EntityHandle skyboxHandle = m_world.CreateEntity();
+        auto skyboxComponent = m_world.CreateComponent<JE::Skybox>(skyboxHandle);
+        skyboxComponent->SetTexture(r_m.GetResource<JE::Texture>("t_skybox"));
     }
 
     JE::EntityHandle handle = m_world.CreateEntity();
@@ -282,9 +296,9 @@ void GameState::Update(double deltaTime) {
     //m_world.GetComponent<JE::TransformComponent>(objRotation)->SetLocalRotation(Vector3(3.14f, m_elapsedTime, 0));
 
     m_world.GetComponent<JE::TransformComponent>(m_camera)->SetLocalPosition(
-        Vector3(std::sin(m_elapsedTime * 0.6) * 5, 1, std::cos(m_elapsedTime * 0.6) * 5));
-    m_world.GetComponent<JE::TransformComponent>(m_camera)->SetLocalRotation(
-        Vector3(0, m_elapsedTime * 0.6, 0));
+        Vector3(0, 3, 3));
+    m_world.GetComponent<JE::TransformComponent>(m_camera)->LookAt(
+        m_world.GetComponent<JE::TransformComponent>(objMoveTest)->GetPosition());
     m_world.GetComponent<JE::TransformComponent>(objMoveTest)->SetLocalPosition(
         Vector3(std::sin(m_elapsedTime) * 2, 0.7f, 0));
     m_world.Update(deltaTime);
