@@ -12,6 +12,7 @@
 #include "../resource/Shader.h"
 
 #include "misc/Vector.h"
+#include "scene/components/lighting/PointLight.h"
 
 namespace JE {
     struct JE_API RenderContext {
@@ -27,6 +28,8 @@ namespace JE {
         Vector3 globalLightColor{1};
         float globalLightIntensity = 1;
         Vector3 ambientColor{0.3843, 0.4118, 0.5961};
+
+        PointLight::PointLightData pointLightData[8] {};
 
         std::shared_ptr<Shader> shader;
         float time = 0;
