@@ -9,6 +9,7 @@
 #include "core/Logger.h"
 #include "glm/gtx/matrix_decompose.hpp"
 #include "scene/Scene.h"
+#include "scene/events/TransformMatrixChangeEvent.h"
 
 namespace JE {
     void TransformComponent::AddChild(EntityHandle pendingChild) {
@@ -51,6 +52,9 @@ namespace JE {
             m_worldMatrix = GetLocalMatrix();
         }
         RecalculateWorldTransform();
+
+        auto event = std::make_shared<TransformMatrixChangeEvent>(m_entityHandle, m_worldMatrix);
+        m_world.GetEventManager().PendEvent(event);
 
         if (m_children.empty()) return;
 
