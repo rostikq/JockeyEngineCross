@@ -35,6 +35,13 @@ namespace JE {
         m_shader->SetUniformFloat("uGlobalLightIntensity", ctx.globalLightIntensity);
         m_shader->SetUniformVec3("uAmbientColor", ctx.ambientColor);
 
+        for (int i = 0; i < 8; i++) {
+            m_shader->SetUniformVec4("uPointLights[" + std::to_string(i) + "].positionAndDistance",
+                ctx.pointLightData[i].positionAndDistance);
+            m_shader->SetUniformVec4("uPointLights[" + std::to_string(i) + "].colorAndIntensity",
+                ctx.pointLightData[i].colorAndIntensity);
+        }
+
         m_shader->SetUniformVec3("uCameraPosition", ctx.cameraPosition);
 
         glActiveTexture(GL_TEXTURE16);

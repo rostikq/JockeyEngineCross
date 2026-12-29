@@ -18,6 +18,7 @@
 #include "resource/SkinnedModel.h"
 #include "scene/components/GlobalLightComponent.h"
 #include "scene/components/TransformComponent.h"
+#include "scene/components/lighting/PointLight.h"
 #include "scene/components/renderable/BillboardRenderComponent.h"
 #include "scene/components/renderable/ModelRenderComponent.h"
 #include "scene/components/test/TestComponent.h"
@@ -197,6 +198,8 @@ r_m.AddResource("t_hajime", JE::Texture::LoadFromFile("resources/textures/hajime
     r_m.GetResource<JE::Model>("m_room")->SetTextureForMesh(r_m.GetResource<JE::Texture>("t_lamp"), "lamp");
     r_m.GetResource<JE::Model>("m_room")->SetTextureForMesh(r_m.GetResource<JE::Texture>("t_cycle"), "cycle");
 
+    m_eventManager.AddListener(&m_worldRenderer);
+
     {
         JE::EntityHandle handle = m_world.CreateEntity();
         auto globalLightComponent = m_world.CreateComponent<JE::GlobalLightComponent>(handle);
@@ -217,8 +220,6 @@ r_m.AddResource("t_hajime", JE::Texture::LoadFromFile("resources/textures/hajime
     transform2->SetLocalPosition(Vector3(0, 0, 0));
 
 
-    objRotation = handle;
-
     {
         JE::EntityHandle handle2 = m_world.CreateEntity();
         auto transform3 = m_world.CreateComponent<JE::TransformComponent>(handle2);
@@ -227,6 +228,38 @@ r_m.AddResource("t_hajime", JE::Texture::LoadFromFile("resources/textures/hajime
         transform3->SetLocalPosition(Vector3(0.f, 0.7f, 0.f));
         modelRender2->SetScale(Vector2(0.5f, 1.2f));
 
+        objMoveTest = handle2;
+
+    }
+
+    {
+        JE::EntityHandle lightHandle = m_world.CreateEntity();
+        auto lightTransform = m_world.CreateComponent<JE::TransformComponent>(lightHandle);
+        auto lightComponent = m_world.CreateComponent<JE::PointLight>(lightHandle);
+        lightTransform->SetLocalPosition(Vector3(0, 1, 0));
+        lightComponent->SetColor(Vector3(0.9804, 0.6784, 0.2549));
+        lightComponent->SetRadius(3);
+        lightComponent->SetIntensity(1);
+    }
+
+    {
+        JE::EntityHandle lightHandle = m_world.CreateEntity();
+        auto lightTransform = m_world.CreateComponent<JE::TransformComponent>(lightHandle);
+        auto lightComponent = m_world.CreateComponent<JE::PointLight>(lightHandle);
+        lightTransform->SetLocalPosition(Vector3(-3, 1, 0));
+        lightComponent->SetColor(Vector3(1, 0, 0));
+        lightComponent->SetRadius(3);
+        lightComponent->SetIntensity(1);
+    }
+
+    {
+        JE::EntityHandle lightHandle = m_world.CreateEntity();
+        auto lightTransform = m_world.CreateComponent<JE::TransformComponent>(lightHandle);
+        auto lightComponent = m_world.CreateComponent<JE::PointLight>(lightHandle);
+        lightTransform->SetLocalPosition(Vector3(3, 1, 0));
+        lightComponent->SetColor(Vector3(0, 0, 1));
+        lightComponent->SetRadius(3);
+        lightComponent->SetIntensity(1);
     }
 
     auto versionHandle = m_ui.CreateEntity();
@@ -249,9 +282,11 @@ void GameState::Update(double deltaTime) {
     //m_world.GetComponent<JE::TransformComponent>(objRotation)->SetLocalRotation(Vector3(3.14f, m_elapsedTime, 0));
 
     m_world.GetComponent<JE::TransformComponent>(m_camera)->SetLocalPosition(
-        Vector3(std::sin(m_elapsedTime) * 5, 1, std::cos(m_elapsedTime) * 5));
+        Vector3(std::sin(m_elapsedTime * 0.6) * 5, 1, std::cos(m_elapsedTime * 0.6) * 5));
     m_world.GetComponent<JE::TransformComponent>(m_camera)->SetLocalRotation(
-        Vector3(0, m_elapsedTime, 0));
+        Vector3(0, m_elapsedTime * 0.6, 0));
+    m_world.GetComponent<JE::TransformComponent>(objMoveTest)->SetLocalPosition(
+        Vector3(std::sin(m_elapsedTime) * 2, 0.7f, 0));
     m_world.Update(deltaTime);
     m_worldRenderer.Update(deltaTime);
     m_ui.Update(deltaTime);
@@ -265,6 +300,7 @@ void GameState::Render() {
 }
 
 GameState::~GameState() {
+    m_eventManager.RemoveListener(&m_worldRenderer);
 }
 
 void GameState::OnEvent(const JE::Event &event) {
