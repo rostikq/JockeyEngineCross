@@ -33,7 +33,7 @@ private:
     JE::WorldRenderer m_worldRenderer;
     JE::UIRenderer m_uiRenderer;
 
-    JE::EntityHandle objRotation = JE::EntityHandle::Null();
+    JE::EntityHandle objMoveTest = JE::EntityHandle::Null();
     JE::EntityHandle m_camera = JE::EntityHandle::Null();
 
 public:

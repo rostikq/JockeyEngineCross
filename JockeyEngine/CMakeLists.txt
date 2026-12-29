@@ -112,6 +112,10 @@ src/core/Engine.cpp
         src/scene/components/renderable/ModelRenderComponent.h
         src/scene/components/GlobalLightComponent.cpp
         src/scene/components/GlobalLightComponent.h
+        src/scene/components/lighting/PointLight.cpp
+        src/scene/components/lighting/PointLight.h
+        src/scene/events/TransformMatrixChangeEvent.h
+        src/scene/events/TransformMatrixChangeEvent.h
 )
 
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")
