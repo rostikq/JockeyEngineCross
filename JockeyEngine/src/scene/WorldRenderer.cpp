@@ -7,6 +7,7 @@
 #include "WorldRenderer.h"
 
 #include "components/GlobalLightComponent.h"
+#include "components/Skybox.h"
 #include "components/renderable/BillboardRenderComponent.h"
 #include "components/renderable/ModelRenderComponent.h"
 
@@ -50,6 +51,7 @@ namespace JE {
         m_renderContext.viewMatrix = m_cameraComponent->GetViewMatrix();
         m_renderContext.cameraUp = m_cameraComponent->GetUp();
         m_renderContext.cameraRight = m_cameraComponent->GetRight();
+        m_renderContext.cameraPosition = m_world.GetComponent<TransformComponent>(m_camera)->GetPosition();
 
         glEnable(GL_DEPTH_TEST);
         try {
@@ -59,6 +61,13 @@ namespace JE {
                 m_renderContext.globalLightDirection = light.GetDirection();
                 m_renderContext.globalLightColor = light.GetColor();
                 m_renderContext.ambientColor = light.GetAmbientColor();
+            }
+
+            if (!m_world.GetComponentsView<Skybox>().empty()) {
+                Skybox& skybox = m_world.GetComponentsView<Skybox>().front();
+                glDisable(GL_DEPTH_TEST);
+                skybox.Render(m_renderContext);
+                glEnable(GL_DEPTH_TEST);
             }
 
             if (!m_world.GetComponentsView<BillboardRenderComponent>().empty()) {
